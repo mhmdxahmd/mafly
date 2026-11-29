@@ -171,8 +171,14 @@ TG内置代理  1128
 TG内置代理  
 TG内打开  
 
+菲律宾IP
 https://t.me/socks?server=103.18.230.166&port=42000&user=um3v8zkl&pass=jpmqsctc    
 
+
+泰国IP
+https://t.me/socks?server=87.84.49.140&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4  
+
+https://t.me/socks?server=87.84.49.245&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4  
 
 影视APP  
 ==  

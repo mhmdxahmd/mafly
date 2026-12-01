@@ -52,8 +52,10 @@ DIRECT_GROUP_KEYWORDS = [
     "自建", "央视频自建", "CHC", "CHC家庭", "CHC动作",
 ]
 
-# 分组未命中任何关键词时【默认走代理】（按你的要求）
-DEFAULT_USE_PROXY = True
+# 分组未命中任何关键词时【默认直连】
+#   True  : 默认走代理
+#   False : 默认走直连（当前设定）
+DEFAULT_USE_PROXY = False
 
 SOCKS5_PROXIES = [
     "socks5://u8628475611:3e6nK5ESpJmSZ5sK@45.192.242.201:8888",

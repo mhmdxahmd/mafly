@@ -2,7 +2,6 @@
 import re
 import sys
 import time
-import base64
 import hashlib
 import requests
 import threading
@@ -13,15 +12,48 @@ from base.spider import Spider as BaseSpider
 sys.path.append('..')
 
 # ============================================================
-# 🌐 代理配置（从 youtube.py 移植）
+# 🌐 代理池配置
 # ============================================================
 USE_SOCKS5 = False
 
-# 非 m3u8 直播流(flv/ts直链)是否走本地"流式代理"
-#   True  : 通过本地代理流式转发，海外 flv/ts 也能走代理（推荐）
-#   False : 直接把原始 URL 交给播放器（最稳，但海外源需播放器能直连）
-#   若你的 TVBox 框架 localProxy 不支持返回生成器，请改为 False
+# 非 m3u8 直播流(flv/ts)是否走本地流式代理
+#   True  : 海外 flv/ts 也能走代理（推荐）
+#   False : 直接给播放器原始 URL（若框架 localProxy 不支持生成器时改这个）
 PROXY_LIVE_STREAM = True
+
+# ============================================================
+# 🔑 分组关键词 → 连接策略
+# ============================================================
+# 命中这些关键词 → 分组内所有频道【全程走代理】
+PROXY_GROUP_KEYWORDS = [
+    # 你提到的
+    "[挂梯]", "挂梯", "TikTok", "tiktok", "抖音海外","翻墙","臺灣", 
+    # 海外平台
+    "Twitch", "twitch", "YouTube", "youtube", "YTB",
+    "海外", "国外", "翻墙", "梯子", "VPN", "vpn", "代理", 
+    # 其他常见海外源标记（可自行增删）
+    "國際", "国际", "Global", "global", "TW", "HK", "US", "JP", "KR",
+]
+
+# 命中这些关键词 → 分组内所有频道【全程直连】
+DIRECT_GROUP_KEYWORDS = [
+    # 央视
+    "央视", "CCTV", "cctv", "央视频", "中央",
+    # 卫视 / 地方
+    "卫视", "衛視", "省市", "地方", "国内", "國內", "内地",
+    # 常见国内 IPTV 分组
+    "IPTV", "iptv", "咪咕", "移动", "电信", "联通",
+    "福建", "广东", "浙江", "江苏", "山东", "河南", "河北",
+    "湖南", "湖北", "四川", "安徽", "江西", "陕西", "山西",
+    "辽宁", "吉林", "黑龙江", "云南", "贵州", "广西", "海南",
+    "甘肃", "青海", "宁夏", "新疆", "西藏", "内蒙古", "北京",
+    "上海", "天津", "重庆", "深圳", "广州", "杭州", "南京",
+    # 常见国内自建
+    "自建", "央视频自建", "CHC", "CHC家庭", "CHC动作",
+]
+
+# 分组未命中任何关键词时【默认走代理】（按你的要求）
+DEFAULT_USE_PROXY = True
 
 SOCKS5_PROXIES = [
     "socks5://u8628475611:3e6nK5ESpJmSZ5sK@45.192.242.201:8888",
@@ -153,29 +185,50 @@ class Spider(BaseSpider):
         self.group_cache = {}
 
         # 本地 HLS 代理缓存
+        # key -> {'url','kind','mode'(proxy/direct),'expires'}
         self.hls_cache = {}
         self.hls_ttl = {
-            'master':      3600,   # 主 m3u8
-            'playlist':    3600,   # 子 playlist（每次请求刷新过期）
-            'media':       600,    # ts/aac 分片
-            'livestream':  3600,   # flv/ts 直链直播流（每次请求刷新过期）
+            'master':     3600,
+            'playlist':   3600,
+            'media':      600,
+            'livestream': 3600,
         }
 
-        # URL -> 是否 m3u8 的探测缓存
+        # URL -> 是否 m3u8（带缓存）
         self.m3u8_type_cache = {}
         self.m3u8_type_ttl = 600
 
-        # 直连可用性缓存（按 host）
-        self.direct_status = {}
-        self.direct_ttl = 300
-
-        # 代理池 + 异步延迟排序
+        # 代理池异步测速排序
         self.proxy_health_status = {}
         self.sorted_proxies = get_base_proxy_candidates()
         threading.Thread(target=self._check_proxies_async, daemon=True).start()
 
     # ============================================================
-    # 🚀 代理探测 / 排序 / fallback
+    # 🎯 分组策略判定（核心）
+    # ============================================================
+    def _decide_mode(self, group_name, channel_url):
+        """
+        返回 'proxy' 或 'direct'
+        优先级：直连关键词 > 代理关键词 > 默认
+        （直连关键词放前面，避免"央视频自建"里带"视"字被误判代理）
+        """
+        text = f"{group_name or ''} {channel_url or ''}"
+
+        # 1) 直连关键词优先
+        for kw in DIRECT_GROUP_KEYWORDS:
+            if kw and kw in text:
+                return 'direct'
+
+        # 2) 代理关键词
+        for kw in PROXY_GROUP_KEYWORDS:
+            if kw and kw in text:
+                return 'proxy'
+
+        # 3) 默认
+        return 'proxy' if DEFAULT_USE_PROXY else 'direct'
+
+    # ============================================================
+    # 🚀 代理池探测 / 排序
     # ============================================================
     def _check_proxies_async(self):
         try:
@@ -216,42 +269,30 @@ class Spider(BaseSpider):
         for p in pool:
             yield p
 
-    def _can_direct(self, url):
-        host = urlparse(url).netloc
-        st = self.direct_status.get(host)
-        if st and st['expire'] > time.time():
-            return st['ok']
-        return True
-
-    def _mark_direct(self, url, ok):
-        host = urlparse(url).netloc
-        self.direct_status[host] = {'ok': ok, 'expire': time.time() + self.direct_ttl}
-
-    def request_with_proxy_fallback(
-        self, method, url, try_direct=True,
-        direct_timeout=4, proxy_timeout=8,
-        max_proxy_tries=5, **kwargs
-    ):
+    # ============================================================
+    # 🌐 统一请求：mode='proxy' 全程走代理；mode='direct' 全程直连
+    # ============================================================
+    def request_by_mode(self, method, url, mode='proxy',
+                        direct_timeout=5, proxy_timeout=8,
+                        max_proxy_tries=6, **kwargs):
+        """
+        mode='direct' → 只直连，失败返回 (None, None)
+        mode='proxy'  → 只走代理池，绝不先试直连（避免播放器等待超时）
+        """
         headers = kwargs.pop('headers', None) or {}
         req_headers = self.headers.copy()
         req_headers.update(headers)
         kwargs['headers'] = req_headers
 
-        # 1) 直连优先
-        if try_direct and self._can_direct(url):
+        if mode == 'direct':
             try:
                 kwargs['timeout'] = direct_timeout
                 resp = self.session.request(method, url, **kwargs)
-                if resp.status_code == 200:
-                    self._mark_direct(url, True)
-                    return resp, None
-                if resp.status_code not in (408, 425, 429, 500, 502, 503, 504):
-                    return resp, None
+                return resp, None
             except Exception:
-                self._mark_direct(url, False)
+                return None, None
 
-        # 2) 代理池
-        retry_codes = {408, 425, 429, 500, 502, 503, 504}
+        # mode == 'proxy'
         last_exc = None
         for i, proxy in enumerate(self.iter_proxies_in_order()):
             if i >= max_proxy_tries:
@@ -260,9 +301,9 @@ class Spider(BaseSpider):
             kwargs['proxies'] = get_proxies_dict(proxy)
             try:
                 resp = self.session.request(method, url, **kwargs)
-                if resp.status_code == 200:
+                if resp.status_code in (200, 206):
                     return resp, proxy
-                if resp.status_code in retry_codes:
+                if resp.status_code in (408, 425, 429, 500, 502, 503, 504):
                     continue
                 return resp, proxy
             except Exception as e:
@@ -289,12 +330,16 @@ class Spider(BaseSpider):
         return False
 
     def _fetch_m3u(self, url):
+        # 列表拉取：优先直连（pages.dev 反代国内可达），失败再走代理
         try:
-            resp, _ = self.request_with_proxy_fallback(
-                'GET', url, try_direct=True,
-                direct_timeout=5, proxy_timeout=10, max_proxy_tries=5,
-            )
-            if resp and resp.status_code == 200:
+            resp, _ = self.request_by_mode('GET', url, mode='direct', direct_timeout=5)
+            if resp and resp.status_code in (200, 206):
+                return resp.text
+        except Exception:
+            pass
+        try:
+            resp, _ = self.request_by_mode('GET', url, mode='proxy', proxy_timeout=10, max_proxy_tries=4)
+            if resp and resp.status_code in (200, 206):
                 return resp.text
         except Exception:
             pass
@@ -359,23 +404,19 @@ class Spider(BaseSpider):
                 parts = tid.split("_")
                 if len(parts) != 2:
                     return {"list": [], "page": 1, "pagecount": 1, "limit": 0, "total": 0}
-
                 src_idx, group_idx = int(parts[0]), int(parts[1])
                 groups = self._load_groups(src_idx)
                 group_names = list(groups.keys())
                 if group_idx < 0 or group_idx >= len(group_names):
                     return {"list": [], "page": 1, "pagecount": 1, "limit": 0, "total": 0}
-
                 group_name = group_names[group_idx]
                 channels = groups[group_name]
-                items = []
-                for ch_idx, ch in enumerate(channels):
-                    items.append({
-                        "vod_id": f"{src_idx}_{group_idx}_{ch_idx}",
-                        "vod_name": ch["name"],
-                        "vod_pic": "",
-                        "vod_remarks": group_name,
-                    })
+                items = [{
+                    "vod_id": f"{src_idx}_{group_idx}_{ch_idx}",
+                    "vod_name": ch["name"],
+                    "vod_pic": "",
+                    "vod_remarks": group_name,
+                } for ch_idx, ch in enumerate(channels)]
                 return {"list": items, "page": 1, "pagecount": 1,
                         "limit": len(items), "total": len(items)}
 
@@ -447,17 +488,15 @@ class Spider(BaseSpider):
             return {"list": []}
 
     # ============================================================
-    # 🧠 判断目标 URL 是不是 m3u8（后缀 + 首字节探测，带缓存）
+    # 🧠 探测 URL 是否 m3u8（后缀 + 首字节，带缓存）
     # ============================================================
-    def _is_m3u8_url(self, url):
+    def _is_m3u8_url(self, url, mode):
         now = time.time()
         cached = self.m3u8_type_cache.get(url)
         if cached and cached['expire'] > now:
             return cached['ok']
 
         path = urlparse(url).path.lower()
-
-        # 明确后缀
         if path.endswith('.m3u8'):
             self.m3u8_type_cache[url] = {'ok': True, 'expire': now + self.m3u8_type_ttl}
             return True
@@ -465,11 +504,10 @@ class Spider(BaseSpider):
             self.m3u8_type_cache[url] = {'ok': False, 'expire': now + self.m3u8_type_ttl}
             return False
 
-        # 无后缀或 .ts/.m3u 等 → 探测首字节是否为 #EXTM3U
         ok = False
         try:
-            resp, _ = self.request_with_proxy_fallback(
-                'GET', url, try_direct=True,
+            resp, _ = self.request_by_mode(
+                'GET', url, mode=mode,
                 direct_timeout=3, proxy_timeout=6, max_proxy_tries=3,
                 stream=True,
             )
@@ -488,19 +526,19 @@ class Spider(BaseSpider):
         return ok
 
     # ============================================================
-    # ▶️ playerContent — 全是直播，区分 m3u8 / 流媒体
+    # ▶️ playerContent — 按分组策略决定 直连 or 代理
     # ============================================================
     def playerContent(self, flag, pid, vipFlags):
         try:
             if not pid:
-                return {"parse": 0, "jx": 0, "url": "", "header": self.headers,
-                        "format": ""}
+                return {"parse": 0, "jx": 0, "url": "", "header": self.headers, "format": ""}
 
             raw_pid = str(pid).split('$')[-1]
             if '@' in raw_pid:
                 raw_pid = raw_pid.rsplit('@', 1)[0]
 
             url = raw_pid
+            group_name = flag or ""
             if not raw_pid.startswith("http"):
                 parts = raw_pid.split("_")
                 if len(parts) == 3:
@@ -508,17 +546,20 @@ class Spider(BaseSpider):
                     groups = self._load_groups(src_idx)
                     group_names = list(groups.keys())
                     if 0 <= group_idx < len(group_names):
-                        channels = groups[group_names[group_idx]]
+                        group_name = group_names[group_idx]
+                        channels = groups[group_name]
                         if 0 <= ch_idx < len(channels):
                             url = channels[ch_idx]["url"]
 
             if not url or not url.startswith("http"):
-                return {"parse": 0, "jx": 0, "url": "", "header": self.headers,
-                        "format": ""}
+                return {"parse": 0, "jx": 0, "url": "", "header": self.headers, "format": ""}
 
-            # 1) m3u8 → 本地代理（文本可完整读取、重写）
-            if self._is_m3u8_url(url):
-                local_url = self._cache_hls_url(url, 'master')
+            # ★ 关键：根据分组/URL 关键词决定模式
+            mode = self._decide_mode(group_name, url)
+
+            # 1) m3u8 → 本地代理（无论 proxy/direct 都经本地代理转发，内部按 mode 请求）
+            if self._is_m3u8_url(url, mode=mode):
+                local_url = self._cache_hls_url(url, 'master', mode)
                 return {
                     "parse": 0, "jx": 0,
                     "url": local_url,
@@ -537,36 +578,35 @@ class Spider(BaseSpider):
             else:
                 fmt = ""
 
-            if PROXY_LIVE_STREAM:
-                # 流式转发（不能完整读取！否则直播流会阻塞）
-                local_url = self._cache_hls_url(url, 'livestream')
-                return {
-                    "parse": 0, "jx": 0,
-                    "url": local_url,
-                    "header": self.headers,
-                    "format": fmt,
-                }
-            else:
-                # 直接给原始 URL，播放器自行直连
+            if mode == 'direct' or not PROXY_LIVE_STREAM:
+                # 直连策略 / 框架不支持生成器 → 给原始 URL
                 return {
                     "parse": 0, "jx": 0,
                     "url": url,
                     "header": self.headers,
                     "format": fmt,
                 }
+            # 代理策略 → 本地流式代理
+            local_url = self._cache_hls_url(url, 'livestream', mode)
+            return {
+                "parse": 0, "jx": 0,
+                "url": local_url,
+                "header": self.headers,
+                "format": fmt,
+            }
 
         except Exception:
-            return {"parse": 0, "jx": 0, "url": "", "header": self.headers,
-                    "format": ""}
+            return {"parse": 0, "jx": 0, "url": "", "header": self.headers, "format": ""}
 
     # ============================================================
-    # 🔁 本地代理
+    # 🔁 本地代理：缓存 + 按 mode 请求 + m3u8 重写
     # ============================================================
-    def _cache_hls_url(self, target_url, kind='playlist'):
-        key = hashlib.md5(target_url.encode('utf-8')).hexdigest()
+    def _cache_hls_url(self, target_url, kind='playlist', mode='proxy'):
+        key = hashlib.md5(f"{mode}|{target_url}".encode('utf-8')).hexdigest()
         self.hls_cache[key] = {
             'url': target_url,
             'kind': kind,
+            'mode': mode,
             'expires': time.time() + self.hls_ttl.get(kind, 60),
         }
         if len(self.hls_cache) > 2048:
@@ -588,21 +628,21 @@ class Spider(BaseSpider):
         if not item or item.get('expires', 0) < time.time():
             return [404, 'text/plain', 'HLS Cache Expired']
 
-        # 每次访问续期，保证直播播放期间 key 不失效
         item['expires'] = time.time() + self.hls_ttl.get(item.get('kind'), 60)
         target_url = item.get('url') or ''
         kind = item.get('kind', 'media')
+        mode = item.get('mode', 'proxy')
 
         try:
             headers = self.headers.copy()
             headers['Accept'] = '*/*'
 
-            # ---------- 分支 A：flv/ts 直链直播流 → 流式转发 ----------
+            # ---------- 分支 A：flv/ts 直播流 → 流式转发 ----------
             if kind == 'livestream':
-                resp, _ = self.request_with_proxy_fallback(
-                    'GET', target_url, headers=headers,
-                    try_direct=True, direct_timeout=4, proxy_timeout=8,
-                    max_proxy_tries=5, stream=True,
+                resp, _ = self.request_by_mode(
+                    'GET', target_url, mode=mode, headers=headers,
+                    direct_timeout=5, proxy_timeout=10,
+                    max_proxy_tries=6, stream=True,
                 )
                 if not resp:
                     return [502, 'text/plain', 'live stream proxy failed']
@@ -622,10 +662,10 @@ class Spider(BaseSpider):
                 return [200, ct, gen(), {'Content-Type': ct, 'Cache-Control': 'no-cache'}]
 
             # ---------- 分支 B：m3u8 / ts 分片 → 完整读取 ----------
-            resp, _ = self.request_with_proxy_fallback(
-                'GET', target_url, headers=headers,
-                try_direct=True, direct_timeout=4, proxy_timeout=8,
-                max_proxy_tries=5, stream=True,
+            resp, _ = self.request_by_mode(
+                'GET', target_url, mode=mode, headers=headers,
+                direct_timeout=5, proxy_timeout=10,
+                max_proxy_tries=6, stream=True,
             )
             if not resp:
                 return [502, 'text/plain', 'HLS proxy failed']
@@ -639,15 +679,13 @@ class Spider(BaseSpider):
             )
 
             if is_m3u8:
-                # m3u8 是文本、有限大小 → 可安全完整读取并重写
                 text = resp.text
                 resp.close()
-                rewritten = self._rewrite_m3u8(text, target_url)
+                rewritten = self._rewrite_m3u8(text, target_url, mode)
                 return [200, 'application/vnd.apple.mpegurl', rewritten,
                         {'Content-Type': 'application/vnd.apple.mpegurl',
                          'Cache-Control': 'no-cache'}]
             else:
-                # ts / aac 分片（有限大小）→ 完整读取返回
                 content = resp.content
                 resp.close()
                 return [200, content_type or 'application/octet-stream', content,
@@ -656,7 +694,8 @@ class Spider(BaseSpider):
         except Exception as e:
             return [500, 'text/plain', f'Error: {str(e)}']
 
-    def _rewrite_m3u8(self, text, base_url):
+    def _rewrite_m3u8(self, text, base_url, mode):
+        """m3u8 内嵌 URL 继承父频道 mode，重写成本地代理链接"""
         output = []
         for line in (text or '').splitlines():
             stripped = line.strip()
@@ -672,13 +711,13 @@ class Spider(BaseSpider):
                 m = re.search(r'URI="([^"]+)"', stripped)
                 if m:
                     abs_url = urljoin(base_url, m.group(1))
-                    new_url = self._cache_hls_url(abs_url, 'media')
+                    new_url = self._cache_hls_url(abs_url, 'media', mode)
                     stripped = stripped.replace(m.group(1), new_url)
                 output.append(stripped)
                 continue
 
             abs_url = urljoin(base_url, stripped)
             kind = 'playlist' if abs_url.split('?')[0].endswith('.m3u8') else 'media'
-            output.append(self._cache_hls_url(abs_url, kind))
+            output.append(self._cache_hls_url(abs_url, kind, mode))
 
         return '\n'.join(output) + '\n'

@@ -368,6 +368,9 @@ def get_proxies_dict(proxy):
     return {'http': proxy, 'https': proxy}
 
 class Spider(BaseSpider):
+    # YouTube web 长期有效的 INNERTUBE_API_KEY，避免每次 GET watch 页面
+    DEFAULT_API_KEY = 'AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8'
+
     def getName(self):
         return 'YouTube直播点播'
 
@@ -382,6 +385,7 @@ class Spider(BaseSpider):
 
         self.hls_cache = {}
         self.hls_key_seq = 0
+        self._cache_add_count = 0
         self.hls_ttl = {
             'master': 6 * 3600,
             'playlist': 6 * 3600,
@@ -390,9 +394,12 @@ class Spider(BaseSpider):
         }
         self.proxy_health_status = {}
         self.sorted_proxies = get_base_proxy_candidates()
-        
+
         threading.Thread(target=self._check_proxies_async, daemon=True).start()
 
+    # ============================================================
+    # 代理健康检查
+    # ============================================================
     def _check_proxies_async(self):
         try:
             base_list = get_base_proxy_candidates()
@@ -411,7 +418,7 @@ class Spider(BaseSpider):
                             self.proxy_health_status[proxy] = {'ok': True, 'latency': lat}
                     except Exception:
                         pass
-            
+
             sorted_by_speed = sorted(base_list, key=lambda p: latencies.get(p, 999.0))
             if sorted_by_speed:
                 self.sorted_proxies = sorted_by_speed
@@ -434,7 +441,11 @@ class Spider(BaseSpider):
         for p in proxies_to_try:
             yield p
 
-    def request_with_proxy_fallback(self, method, url, **kwargs):
+    def request_with_proxy_fallback(self, method, url, preferred_proxy=None, **kwargs):
+        """
+        支持 preferred_proxy：优先用绑定代理（保证 googlevideo 签名 IP 一致），
+        失败后再按健康顺序 fallback。
+        """
         kwargs.setdefault('timeout', 5)
         headers = kwargs.pop('headers', None) or {}
         req_headers = self.headers.copy()
@@ -444,18 +455,27 @@ class Spider(BaseSpider):
         retry_status_codes = {408, 425, 429, 500, 502, 503, 504}
         last_exception = None
 
-        for proxy in self.iter_proxies_in_order():
+        proxies_to_try = []
+        if preferred_proxy:
+            proxies_to_try.append(preferred_proxy)
+        for p in self.iter_proxies_in_order():
+            if p != preferred_proxy:
+                proxies_to_try.append(p)
+
+        for proxy in proxies_to_try:
             proxies = get_proxies_dict(proxy)
             kwargs['proxies'] = proxies
             try:
                 response = self.session.request(method, url, **kwargs)
-                if response.status_code == 200:
+                if response.status_code in (200, 206):
                     return response, proxy
                 elif response.status_code in retry_status_codes:
                     continue
                 else:
                     return response, proxy
-            except (requests.exceptions.Timeout, requests.exceptions.ConnectionError, requests.exceptions.RequestException) as e:
+            except (requests.exceptions.Timeout,
+                    requests.exceptions.ConnectionError,
+                    requests.exceptions.RequestException) as e:
                 last_exception = e
                 continue
 
@@ -463,6 +483,9 @@ class Spider(BaseSpider):
             raise last_exception
         return None, None
 
+    # ============================================================
+    # 通用工具
+    # ============================================================
     def _get_current_date_str(self):
         return datetime.datetime.now().strftime("%Y.%m.%d")
 
@@ -494,6 +517,9 @@ class Spider(BaseSpider):
     def get_channel_logo(self, channel_id):
         return CHANNEL_LOGOS.get(channel_id, "").strip()
 
+    # ============================================================
+    # 首页 / 分类 / 详情
+    # ============================================================
     def homeContent(self, filter):
         classes = [{"type_id": name, "type_name": name} for name in CHANNEL_GROUPS.keys()]
         result = {
@@ -511,7 +537,7 @@ class Spider(BaseSpider):
         first_group = list(CHANNEL_GROUPS.keys())[0]
         category_res = self.categoryContent(first_group, "1", False, {})
         cat_list = category_res.get("list", [])
-        
+
         combined_list = promo_list + cat_list
         return {
             "list": combined_list,
@@ -527,7 +553,7 @@ class Spider(BaseSpider):
         for vid, name in channels:
             custom_logo = self.get_channel_logo(vid)
             pic_url = custom_logo if custom_logo else f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
-            
+
             items.append({
                 "vod_id": vid,
                 "vod_name": name,
@@ -564,7 +590,7 @@ class Spider(BaseSpider):
                 if ch_vid == vid:
                     name = ch_name
                     break
-        
+
         custom_logo = self.get_channel_logo(vid)
         pic_url = custom_logo if custom_logo else f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
 
@@ -576,6 +602,9 @@ class Spider(BaseSpider):
             "vod_play_url": f"直播点播线路${vid}@vod"
         }]}
 
+    # ============================================================
+    # 播放入口 —— 关键修复区
+    # ============================================================
     def playerContent(self, flag, pid, vipFlags):
         raw_pid = pid.split('$')[-1]
         video_id = raw_pid.rsplit('@', 1)[0] if '@' in raw_pid else raw_pid
@@ -589,18 +618,18 @@ class Spider(BaseSpider):
                 "logo": TV_LOGO_WATERMARK
             }
 
-        # 核心修复：无论是直播还是点播的直链，全部统一交由本地代理缓存（_cache_hls_url）包装！
-        # 这样播放器请求本地代理，由 Python 爬虫通过最佳代理去拉取外网数据，彻底解决播放器直连外网导致的连接超时！
-        media_url = self._get_video_url_with_proxy(video_id)
-        if media_url:
-            play_url = self._cache_hls_url(media_url, video_id, 'media')
-            is_m3u8 = '.m3u8' in media_url or 'manifest' in media_url or 'hls' in media_url
+        # 【核心修复】拿 (url, 绑定代理, 是否HLS)，而非裸 url
+        result = self._get_video_url_with_proxy(video_id)
+        if result:
+            media_url, bound_proxy, is_hls = result
+            kind = 'master' if is_hls else 'media'
+            play_url = self._cache_hls_url(media_url, video_id, kind, bound_proxy)
             return {
                 "parse": 0,
                 "jx": 0,
                 "url": play_url,
                 "header": self.headers,
-                "format": "application/x-mpegURL" if is_m3u8 else "",
+                "format": "application/x-mpegURL" if is_hls else "",
                 "logo": TV_LOGO_WATERMARK
             }
 
@@ -612,106 +641,192 @@ class Spider(BaseSpider):
         }
 
     def _get_video_url_with_proxy(self, video_id):
+        """
+        返回 (url, proxy, is_hls) 或 None。
+        同一视频后续所有 m3u8/分片请求都锁定同一代理，避免 googlevideo IP 签名失效。
+        """
         watch_url = f'https://www.youtube.com/watch?v={video_id}'
+        count = 0
         for proxy in self.iter_proxies_in_order():
+            count += 1
+            if count > 20:   # 最多试 20 个代理，避免慢代理无限阻塞
+                break
             proxies = get_proxies_dict(proxy)
-            res_url = self._try_player_api_with_single_proxy(video_id, watch_url, proxy, proxies)
-            if res_url:
-                return res_url
-            res_page = self._try_page_extract_with_single_proxy(watch_url, proxies)
-            if res_page:
-                return res_page
-        return ''
+
+            # 1) 优先 player API（能拿到 HLS）
+            result = self._try_player_api_with_single_proxy(video_id, watch_url, proxy, proxies)
+            if result:
+                return result
+
+            # 2) 兜底页面正则提取
+            result = self._try_page_extract_with_single_proxy(watch_url, proxies)
+            if result:
+                url, is_hls = result
+                return (url, proxy, is_hls)
+
+        return None
 
     def _try_player_api_with_single_proxy(self, video_id, watch_url, proxy, proxies):
-        try:
-            resp = self.session.get(watch_url, proxies=proxies, timeout=5)
-            if resp.status_code != 200:
-                return ''
-            page = resp.text
-            api_key_match = re.search(r'"INNERTUBE_API_KEY":"([^"]+)"', page)
-            if not api_key_match:
-                return ''
-            api_key = api_key_match.group(1)
-            api_url = f'https://www.youtube.com/youtubei/v1/player?key={api_key}'
+        # 先用固定 key 直接 POST，避免 GET watch 页面
+        result = self._post_player_api(video_id, self.DEFAULT_API_KEY, proxy, proxies)
+        if result:
+            return result
 
-            client_configs = [
-                ('web', {'clientName': 'WEB', 'clientVersion': '2.20240310.01.00'}),
-                ('android', {'clientName': 'ANDROID', 'clientVersion': '21.02.35', 'androidSdkVersion': 30}),
-                ('ios', {'clientName': 'IOS', 'clientVersion': '19.29.1'}),
-            ]
-            for _, config in client_configs:
-                try:
-                    payload = {
-                        'context': {'client': config},
-                        'videoId': video_id,
-                        'contentCheckOk': True,
-                        'racyCheckOk': True,
-                    }
-                    api_resp = self.session.post(api_url, json=payload, headers={'Content-Type': 'application/json'}, proxies=proxies, timeout=5)
-                    if api_resp.status_code == 200:
-                        data = api_resp.json()
-                        streaming_data = data.get('streamingData', {})
-                        
-                        # 1. 尝试获取直播 HLS
-                        hls = streaming_data.get('hlsManifestUrl', '')
-                        if hls:
-                            return hls
-                        
-                        # 2. 尝试获取点播视频直链 (formats / adaptiveFormats)
-                        formats = streaming_data.get('formats', []) + streaming_data.get('adaptiveFormats', [])
-                        for fmt in formats:
-                            url = fmt.get('url', '')
-                            if url:
-                                return url
-                except Exception:
-                    continue
+        # 固定 key 失效时，再 GET 拿新 key 重试
+        try:
+            resp = self.session.get(watch_url, proxies=proxies, timeout=6)
+            if resp.status_code == 200:
+                m = re.search(r'"INNERTUBE_API_KEY":"([^"]+)"', resp.text)
+                if m and m.group(1) != self.DEFAULT_API_KEY:
+                    return self._post_player_api(video_id, m.group(1), proxy, proxies)
         except Exception:
             pass
-        return ''
+        return None
+
+    def _post_player_api(self, video_id, api_key, proxy, proxies):
+        api_url = f'https://www.youtube.com/youtubei/v1/player?key={api_key}'
+
+        # iOS 优先：它是目前最稳定能返回 hlsManifestUrl / m3u8_native 的 client
+        client_configs = [
+            ('ios', {
+                'clientName': 'IOS',
+                'clientVersion': '19.45.4',
+                'deviceMake': 'Apple',
+                'deviceModel': 'iPhone16,2',
+                'osName': 'iPhone',
+                'osVersion': '18.1.0.22B83',
+                'hl': 'en',
+                'gl': 'US',
+            }),
+            ('android', {
+                'clientName': 'ANDROID',
+                'clientVersion': '21.02.35',
+                'androidSdkVersion': 30,
+                'osName': 'Android',
+                'osVersion': '11',
+                'hl': 'en',
+                'gl': 'US',
+            }),
+            ('web', {
+                'clientName': 'WEB',
+                'clientVersion': '2.20240310.01.00',
+                'hl': 'en',
+                'gl': 'US',
+            }),
+        ]
+
+        best_mp4 = None
+        for name, config in client_configs:
+            try:
+                payload = {
+                    'context': {'client': config},
+                    'videoId': video_id,
+                    'contentCheckOk': True,
+                    'racyCheckOk': True,
+                }
+                if name in ('ios', 'android'):
+                    # 该 params 会提示 YouTube 返回 HLS manifest
+                    payload['params'] = 'CgIQBg=='
+
+                api_resp = self.session.post(
+                    api_url, json=payload,
+                    headers={'Content-Type': 'application/json'},
+                    proxies=proxies, timeout=6
+                )
+                if api_resp.status_code != 200:
+                    continue
+
+                data = api_resp.json()
+                streaming_data = data.get('streamingData', {})
+
+                # ① 正式 HLS manifest（最优先，含音视频）
+                hls = streaming_data.get('hlsManifestUrl', '')
+                if hls:
+                    return (hls, proxy, True)
+
+                formats = streaming_data.get('formats', []) + streaming_data.get('adaptiveFormats', [])
+
+                # ② formats 中 protocol 明确是 m3u8 的
+                for fmt in formats:
+                    if fmt.get('protocol') in ('m3u8', 'm3u8_native'):
+                        url = fmt.get('url', '')
+                        if url:
+                            return (url, proxy, True)
+
+                # ③ 记录 progressive mp4 作为最后兜底（不要用 adaptiveFormats 的分片）
+                if not best_mp4:
+                    for fmt in streaming_data.get('formats', []):
+                        url = fmt.get('url', '')
+                        if url and 'googlevideo' in url:
+                            best_mp4 = (url, proxy, False)
+                            break
+            except Exception:
+                continue
+
+        return best_mp4
 
     def _try_page_extract_with_single_proxy(self, watch_url, proxies):
         try:
-            resp = self.session.get(watch_url, proxies=proxies, timeout=5)
+            resp = self.session.get(watch_url, proxies=proxies, timeout=6)
             if resp.status_code == 200:
                 return self._extract_urls_from_page(resp.text)
         except Exception:
             pass
-        return ''
+        return None
 
     def _extract_urls_from_page(self, page):
         if not page:
-            return ''
+            return None
+
         match = re.search(r'"hlsManifestUrl"\s*:\s*"(https:[^"]+)"', page)
         if match:
-            return match.group(1).replace(r'\/', '/')
-        
-        # 匹配点播谷歌视频直链
-        urls = re.findall(r'"url"\s*:\s*"(https://[^"]+?googlevideo\.com[^"]+)"', page)
-        if urls:
-            return urls[0].replace(r'\/', '/')
-            
+            return (match.group(1).replace(r'\/', '/'), True)
+
         matches = re.findall(r'"(https://[^"]*?\.m3u8[^"]*)"', page)
         if matches:
-            return matches[0].replace(r'\/', '/')
-        return ''
+            return (matches[0].replace(r'\/', '/'), True)
 
+        urls = re.findall(r'"url"\s*:\s*"(https://[^"]+?googlevideo\.com[^"]+)"', page)
+        if urls:
+            return (urls[0].replace(r'\/', '/'), False)
+        return None
+
+    # ============================================================
+    # 本地代理：图片 / HLS
+    # ============================================================
     def _get_proxy_pic_url(self, original_url):
         if not original_url:
             return ""
         encoded = base64.b64encode(original_url.encode('utf-8')).decode('utf-8')
         return f'http://127.0.0.1:9978/proxy?do=py&type=pic&url={encoded}'
 
-    def _cache_hls_url(self, target_url, video_id='', kind='media'):
+    def _cache_hls_url(self, target_url, video_id='', kind='media', proxy=None):
         self.hls_key_seq += 1
         key = f'{int(time.time() * 1000)}_{self.hls_key_seq}'
         self.hls_cache[key] = {
             'url': target_url,
             'video_id': video_id,
             'kind': kind,
+            'proxy': proxy,            # 【修复】把绑定代理存进缓存
             'expires': time.time() + self.hls_ttl.get(kind, 180)
         }
+        self._cache_add_count += 1
+        if self._cache_add_count % 50 == 0:
+            self._cleanup_cache()
         return f'http://127.0.0.1:9978/proxy?do=py&type=hls&key={quote(key)}'
+
+    def _cleanup_cache(self):
+        try:
+            now = time.time()
+            expired = [k for k, v in self.hls_cache.items() if v.get('expires', 0) < now]
+            for k in expired:
+                self.hls_cache.pop(k, None)
+            if len(self.hls_cache) > 1000:
+                sorted_keys = sorted(self.hls_cache.keys(), key=lambda k: self.hls_cache[k].get('expires', 0))
+                for k in sorted_keys[:len(self.hls_cache) - 600]:
+                    self.hls_cache.pop(k, None)
+        except Exception:
+            pass
 
     def localProxy(self, params):
         if params.get('do') != 'py':
@@ -757,21 +872,39 @@ class Spider(BaseSpider):
         if not item or item.get('expires', 0) < time.time():
             return [404, 'text/plain', 'HLS Cache Expired']
 
-        item['expires'] = time.time() + self.hls_ttl.get(item.get('kind'), 180)
+        kind = item.get('kind') or 'media'
+        item['expires'] = time.time() + self.hls_ttl.get(kind, 180)
         target_url = item.get('url') or ''
+        bound_proxy = item.get('proxy')
+
         try:
-            headers = self._hls_headers(item.get('kind'))
-            # 针对大文件点播流，采用流式传输(stream=True)并延长超时至 10 秒
-            resp, _ = self.request_with_proxy_fallback('GET', target_url, headers=headers, stream=True, timeout=10)
+            headers = self._hls_headers(kind)
+            # manifest 短超时，分片略长
+            timeout = 6 if kind in ('master', 'playlist') else 12
+
+            # 【修复】锁定绑定代理，IP 与获取 URL 时一致
+            resp, _ = self.request_with_proxy_fallback(
+                'GET', target_url,
+                preferred_proxy=bound_proxy,
+                headers=headers, timeout=timeout
+            )
             if not resp:
                 return [502, 'text/plain', 'HLS proxy failed']
 
             content_type = resp.headers.get('content-type') or ''
-            is_m3u8 = item.get('kind') in ('master', 'playlist') or 'mpegurl' in content_type.lower() or target_url.endswith('.m3u8')
-            
+            is_m3u8 = (
+                kind in ('master', 'playlist')
+                or 'mpegurl' in content_type.lower()
+                or '.m3u8' in target_url
+            )
+
             if is_m3u8:
                 text = resp.text
-                rewritten = self._rewrite_m3u8(text, target_url, item.get('video_id') or '')
+                rewritten = self._rewrite_m3u8(
+                    text, target_url,
+                    item.get('video_id') or '',
+                    bound_proxy, kind
+                )
                 return [resp.status_code, 'application/vnd.apple.mpegurl', rewritten,
                         {'Content-Type': 'application/vnd.apple.mpegurl', 'Cache-Control': 'no-cache'}]
             else:
@@ -792,14 +925,38 @@ class Spider(BaseSpider):
             headers.pop('Referer', None)
         return headers
 
-    def _rewrite_m3u8(self, text, base_url, video_id=''):
+    def _rewrite_m3u8(self, text, base_url, video_id='', proxy=None, parent_kind='master'):
+        """
+        【修复】
+        1. 层级依据 parent_kind 决定（master 的子行是 playlist；playlist 的子行是 media）
+        2. 每一条分片 URI 都带上 proxy，避免后续乱切代理
+        3. 处理 EXT-X-MAP 的初始化段
+        """
         output = []
         for line in (text or '').splitlines():
             stripped = line.strip()
-            if not stripped or stripped.startswith('#'):
+
+            if not stripped:
                 output.append(line)
                 continue
+
+            # EXT-X-MAP 初始化段
+            if stripped.startswith('#EXT-X-MAP:'):
+                m = re.search(r'URI="([^"]+)"', stripped)
+                if m:
+                    absolute = urljoin(base_url, m.group(1))
+                    new_url = self._cache_hls_url(absolute, video_id, 'media', proxy)
+                    stripped = stripped.replace(m.group(1), new_url)
+                output.append(stripped)
+                continue
+
+            if stripped.startswith('#'):
+                output.append(line)
+                continue
+
             absolute = urljoin(base_url, stripped)
-            kind = 'playlist' if stripped.endswith('.m3u8') else 'media'
-            output.append(self._cache_hls_url(absolute, video_id, kind))
+            # master 的子行是子 playlist；playlist 的子行是媒体分片
+            kind = 'playlist' if parent_kind == 'master' else 'media'
+            output.append(self._cache_hls_url(absolute, video_id, kind, proxy))
+
         return '\n'.join(output) + '\n'

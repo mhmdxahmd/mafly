@@ -17,6 +17,12 @@ sys.path.append('..')
 # ============================================================
 USE_SOCKS5 = False
 
+# 非 m3u8 直播流(flv/ts直链)是否走本地"流式代理"
+#   True  : 通过本地代理流式转发，海外 flv/ts 也能走代理（推荐）
+#   False : 直接把原始 URL 交给播放器（最稳，但海外源需播放器能直连）
+#   若你的 TVBox 框架 localProxy 不支持返回生成器，请改为 False
+PROXY_LIVE_STREAM = True
+
 SOCKS5_PROXIES = [
     "socks5://u8628475611:3e6nK5ESpJmSZ5sK@45.192.242.201:8888",
     "socks5://tvbox:a7dfcfd0372536bd@145.239.65.119:20137",
@@ -149,13 +155,18 @@ class Spider(BaseSpider):
         # 本地 HLS 代理缓存
         self.hls_cache = {}
         self.hls_ttl = {
-            'master':   3600,   # 主 m3u8
-            'playlist': 30,     # 直播子 playlist（需高频刷新）
-            'media':    600,    # ts/aac 分片
+            'master':      3600,   # 主 m3u8
+            'playlist':    3600,   # 子 playlist（每次请求刷新过期）
+            'media':       600,    # ts/aac 分片
+            'livestream':  3600,   # flv/ts 直链直播流（每次请求刷新过期）
         }
 
-        # 直连可用性缓存（按 host，避免每次都等超时）
-        self.direct_status = {}   # host -> {'ok': bool, 'expire': ts}
+        # URL -> 是否 m3u8 的探测缓存
+        self.m3u8_type_cache = {}
+        self.m3u8_type_ttl = 600
+
+        # 直连可用性缓存（按 host）
+        self.direct_status = {}
         self.direct_ttl = 300
 
         # 代理池 + 异步延迟排序
@@ -210,7 +221,7 @@ class Spider(BaseSpider):
         st = self.direct_status.get(host)
         if st and st['expire'] > time.time():
             return st['ok']
-        return True  # 首次默认先试直连
+        return True
 
     def _mark_direct(self, url, ok):
         host = urlparse(url).netloc
@@ -221,18 +232,12 @@ class Spider(BaseSpider):
         direct_timeout=4, proxy_timeout=8,
         max_proxy_tries=5, **kwargs
     ):
-        """
-        核心流程：
-          1. 若直连 host 标记为可用 → 直连（超时 4s）
-          2. 直连失败 → 标记 host 不可直连 → 依次尝试代理池前 N 个
-          返回 (response, proxy)，失败返回 (None, None)
-        """
         headers = kwargs.pop('headers', None) or {}
         req_headers = self.headers.copy()
         req_headers.update(headers)
         kwargs['headers'] = req_headers
 
-        # 1) 直连
+        # 1) 直连优先
         if try_direct and self._can_direct(url):
             try:
                 kwargs['timeout'] = direct_timeout
@@ -240,7 +245,6 @@ class Spider(BaseSpider):
                 if resp.status_code == 200:
                     self._mark_direct(url, True)
                     return resp, None
-                # 非 200 且非重试码（如 403/404），直接返回，不用代理
                 if resp.status_code not in (408, 425, 429, 500, 502, 503, 504):
                     return resp, None
             except Exception:
@@ -270,7 +274,7 @@ class Spider(BaseSpider):
         return None, None
 
     # ============================================================
-    # 📺 m3u 解析（保留原逻辑，仅 _fetch_m3u 走代理 fallback）
+    # 📺 m3u 解析
     # ============================================================
     def _should_filter(self, line):
         s = line.strip()
@@ -286,10 +290,9 @@ class Spider(BaseSpider):
 
     def _fetch_m3u(self, url):
         try:
-            resp, used_proxy = self.request_with_proxy_fallback(
+            resp, _ = self.request_with_proxy_fallback(
                 'GET', url, try_direct=True,
-                direct_timeout=5, proxy_timeout=10,
-                max_proxy_tries=5,
+                direct_timeout=5, proxy_timeout=10, max_proxy_tries=5,
             )
             if resp and resp.status_code == 200:
                 return resp.text
@@ -339,7 +342,7 @@ class Spider(BaseSpider):
         return f"{safe_name}${vid}@live"
 
     # ============================================================
-    # 📂 homeContent / categoryContent / detailContent（保持原样）
+    # 📂 homeContent / categoryContent / detailContent
     # ============================================================
     def homeContent(self, filter):
         classes = [{"type_id": str(idx), "type_name": name}
@@ -444,13 +447,54 @@ class Spider(BaseSpider):
             return {"list": []}
 
     # ============================================================
-    # ▶️ playerContent — 改为统一走本地代理
+    # 🧠 判断目标 URL 是不是 m3u8（后缀 + 首字节探测，带缓存）
+    # ============================================================
+    def _is_m3u8_url(self, url):
+        now = time.time()
+        cached = self.m3u8_type_cache.get(url)
+        if cached and cached['expire'] > now:
+            return cached['ok']
+
+        path = urlparse(url).path.lower()
+
+        # 明确后缀
+        if path.endswith('.m3u8'):
+            self.m3u8_type_cache[url] = {'ok': True, 'expire': now + self.m3u8_type_ttl}
+            return True
+        if path.endswith(('.flv', '.mp4', '.mp3', '.aac')):
+            self.m3u8_type_cache[url] = {'ok': False, 'expire': now + self.m3u8_type_ttl}
+            return False
+
+        # 无后缀或 .ts/.m3u 等 → 探测首字节是否为 #EXTM3U
+        ok = False
+        try:
+            resp, _ = self.request_with_proxy_fallback(
+                'GET', url, try_direct=True,
+                direct_timeout=3, proxy_timeout=6, max_proxy_tries=3,
+                stream=True,
+            )
+            if resp:
+                head = b''
+                for chunk in resp.iter_content(256):
+                    head += chunk
+                    if len(head) >= 32:
+                        break
+                resp.close()
+                ok = head.lstrip().startswith(b'#EXTM3U')
+        except Exception:
+            ok = False
+
+        self.m3u8_type_cache[url] = {'ok': ok, 'expire': now + self.m3u8_type_ttl}
+        return ok
+
+    # ============================================================
+    # ▶️ playerContent — 全是直播，区分 m3u8 / 流媒体
     # ============================================================
     def playerContent(self, flag, pid, vipFlags):
         try:
             if not pid:
                 return {"parse": 0, "jx": 0, "url": "", "header": self.headers,
-                        "format": "application/x-mpegURL"}
+                        "format": ""}
 
             raw_pid = str(pid).split('$')[-1]
             if '@' in raw_pid:
@@ -470,26 +514,53 @@ class Spider(BaseSpider):
 
             if not url or not url.startswith("http"):
                 return {"parse": 0, "jx": 0, "url": "", "header": self.headers,
-                        "format": "application/x-mpegURL"}
+                        "format": ""}
 
-            # 关键：统一走本地代理。直连/代理由 _proxy_hls 内部决策
-            is_m3u8 = ('.m3u8' in url) or ('mpegurl' in url.lower()) or ('hls' in url.lower())
-            kind = 'master' if is_m3u8 else 'media'
-            local_url = self._cache_hls_url(url, kind)
+            # 1) m3u8 → 本地代理（文本可完整读取、重写）
+            if self._is_m3u8_url(url):
+                local_url = self._cache_hls_url(url, 'master')
+                return {
+                    "parse": 0, "jx": 0,
+                    "url": local_url,
+                    "header": self.headers,
+                    "format": "application/x-mpegURL",
+                }
 
-            return {
-                "parse": 0,
-                "jx": 0,
-                "url": local_url,
-                "header": self.headers,
-                "format": "application/x-mpegURL" if is_m3u8 else "",
-            }
+            # 2) 非 m3u8（flv/ts/mp4 直链直播流）
+            path = urlparse(url).path.lower()
+            if path.endswith('.flv'):
+                fmt = "video/x-flv"
+            elif path.endswith('.ts'):
+                fmt = "video/mp2t"
+            elif path.endswith('.mp4'):
+                fmt = "video/mp4"
+            else:
+                fmt = ""
+
+            if PROXY_LIVE_STREAM:
+                # 流式转发（不能完整读取！否则直播流会阻塞）
+                local_url = self._cache_hls_url(url, 'livestream')
+                return {
+                    "parse": 0, "jx": 0,
+                    "url": local_url,
+                    "header": self.headers,
+                    "format": fmt,
+                }
+            else:
+                # 直接给原始 URL，播放器自行直连
+                return {
+                    "parse": 0, "jx": 0,
+                    "url": url,
+                    "header": self.headers,
+                    "format": fmt,
+                }
+
         except Exception:
             return {"parse": 0, "jx": 0, "url": "", "header": self.headers,
-                    "format": "application/x-mpegURL"}
+                    "format": ""}
 
     # ============================================================
-    # 🔁 本地代理：缓存 + 直连/代理 fallback + m3u8 重写
+    # 🔁 本地代理
     # ============================================================
     def _cache_hls_url(self, target_url, kind='playlist'):
         key = hashlib.md5(target_url.encode('utf-8')).hexdigest()
@@ -498,7 +569,6 @@ class Spider(BaseSpider):
             'kind': kind,
             'expires': time.time() + self.hls_ttl.get(kind, 60),
         }
-        # 顺带清理过期项，避免缓存无限膨胀
         if len(self.hls_cache) > 2048:
             now = time.time()
             for k in [k for k, v in self.hls_cache.items() if v.get('expires', 0) < now]:
@@ -518,20 +588,44 @@ class Spider(BaseSpider):
         if not item or item.get('expires', 0) < time.time():
             return [404, 'text/plain', 'HLS Cache Expired']
 
+        # 每次访问续期，保证直播播放期间 key 不失效
         item['expires'] = time.time() + self.hls_ttl.get(item.get('kind'), 60)
         target_url = item.get('url') or ''
+        kind = item.get('kind', 'media')
 
         try:
             headers = self.headers.copy()
             headers['Accept'] = '*/*'
-            resp, used_proxy = self.request_with_proxy_fallback(
-                'GET', target_url,
-                headers=headers,
-                try_direct=True,
-                direct_timeout=4,
-                proxy_timeout=8,
-                max_proxy_tries=5,
-                stream=True,
+
+            # ---------- 分支 A：flv/ts 直链直播流 → 流式转发 ----------
+            if kind == 'livestream':
+                resp, _ = self.request_with_proxy_fallback(
+                    'GET', target_url, headers=headers,
+                    try_direct=True, direct_timeout=4, proxy_timeout=8,
+                    max_proxy_tries=5, stream=True,
+                )
+                if not resp:
+                    return [502, 'text/plain', 'live stream proxy failed']
+                ct = resp.headers.get('content-type') or 'application/octet-stream'
+
+                def gen():
+                    try:
+                        for chunk in resp.iter_content(chunk_size=16384):
+                            if chunk:
+                                yield chunk
+                    finally:
+                        try:
+                            resp.close()
+                        except Exception:
+                            pass
+
+                return [200, ct, gen(), {'Content-Type': ct, 'Cache-Control': 'no-cache'}]
+
+            # ---------- 分支 B：m3u8 / ts 分片 → 完整读取 ----------
+            resp, _ = self.request_with_proxy_fallback(
+                'GET', target_url, headers=headers,
+                try_direct=True, direct_timeout=4, proxy_timeout=8,
+                max_proxy_tries=5, stream=True,
             )
             if not resp:
                 return [502, 'text/plain', 'HLS proxy failed']
@@ -541,10 +635,11 @@ class Spider(BaseSpider):
             is_m3u8 = (
                 'mpegurl' in content_type.lower()
                 or url_path.endswith('.m3u8')
-                or item.get('kind') in ('master', 'playlist')
+                or kind in ('master', 'playlist')
             )
 
             if is_m3u8:
+                # m3u8 是文本、有限大小 → 可安全完整读取并重写
                 text = resp.text
                 resp.close()
                 rewritten = self._rewrite_m3u8(text, target_url)
@@ -552,6 +647,7 @@ class Spider(BaseSpider):
                         {'Content-Type': 'application/vnd.apple.mpegurl',
                          'Cache-Control': 'no-cache'}]
             else:
+                # ts / aac 分片（有限大小）→ 完整读取返回
                 content = resp.content
                 resp.close()
                 return [200, content_type or 'application/octet-stream', content,
@@ -561,7 +657,6 @@ class Spider(BaseSpider):
             return [500, 'text/plain', f'Error: {str(e)}']
 
     def _rewrite_m3u8(self, text, base_url):
-        """把 m3u8 内所有分片/子 playlist/密钥全部重写成 127.0.0.1 代理链接"""
         output = []
         for line in (text or '').splitlines():
             stripped = line.strip()
@@ -569,12 +664,10 @@ class Spider(BaseSpider):
                 output.append(line)
                 continue
 
-            # 已经是本地代理 URL，跳过
             if '127.0.0.1:9978' in stripped or 'localhost:9978' in stripped:
                 output.append(line)
                 continue
 
-            # 处理带 URI="..." 的标签（EXT-X-KEY / EXT-X-MAP / EXT-X-MEDIA / EXT-X-I-FRAME-STREAM-INF）
             if stripped.startswith('#'):
                 m = re.search(r'URI="([^"]+)"', stripped)
                 if m:
@@ -584,7 +677,6 @@ class Spider(BaseSpider):
                 output.append(stripped)
                 continue
 
-            # 普通 URL 行（ts / aac / m3u8）
             abs_url = urljoin(base_url, stripped)
             kind = 'playlist' if abs_url.split('?')[0].endswith('.m3u8') else 'media'
             output.append(self._cache_hls_url(abs_url, kind))

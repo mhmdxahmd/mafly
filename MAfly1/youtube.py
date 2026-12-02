@@ -37,7 +37,7 @@ USE_SOCKS5 = False
 # 📺 YouTube 频道独立配置字典（完整恢复你原来的长字典，未压缩）
 # ============================================================
 CHANNEL_LOGOS = {
-    "promo_1": PROMO_LOGO_PIC,  
+    "promo_1": PROMO_LOGO_PIC,
     "promo_2": PROMO_LOGO_PIC,
     "Jxk39FR22so": "",
     "vYRfQo6JMxc": "",
@@ -175,8 +175,8 @@ CHANNEL_GROUPS = {
 # 🌐 YouTube 代理配置（完整恢复你原来的长列表，未压缩）
 # ============================================================
 SOCKS5_PROXIES = [
-    "socks5://u8628475611:3e6nK5ESpJmSZ5sK@45.192.242.201:8888", 
-    "socks5://tvbox:a7dfcfd0372536bd@145.239.65.119:20137",      
+    "socks5://u8628475611:3e6nK5ESpJmSZ5sK@45.192.242.201:8888",
+    "socks5://tvbox:a7dfcfd0372536bd@145.239.65.119:20137",
 ]
 
 PRIMARY_PROXIES = [
@@ -197,144 +197,144 @@ PRIMARY_PROXIES = [
 BACKUP_PROXIES = [
     "https://146.70.244.18:443",       # 奥地利_1
     "https://31.171.155.210:9443",     # 阿尔巴尼亚_1
-    "https://31.171.154.66:443",       # 阿尔巴尼亚_2
+    "https://31.171.154.66:443",      # 阿尔巴尼亚_2
     "https://18.200.158.139:443",     # 爱尔兰_1
-    "https://149.88.96.12:9443",       # 爱尔兰_2
+    "https://149.88.96.12:9443",      # 爱尔兰_2
     "https://146.70.123.98:443",      # 比利时_1
     "https://37.120.156.18:443",      # 波兰_1
-    "https://151.115.54.133:443",    # 波兰_2
-    "https://151.115.54.133:443",    # 波兰_3
-    "https://151.115.54.133:443",    # 波兰_4
-    "https://37.120.213.210:9443",   # 瑞士_1
-    "https://149.88.27.33:9443",     # 瑞士_2
-    "https://149.36.50.129:443",     # 德国_1
-    "https://149.36.50.157:443",     # 德国_2
-    "https://87.106.223.158:443",    # 德国_3
-    "https://158.173.154.3:9002",    # 德国_4
-    "https://158.173.154.5:9002",    # 德国_5
-    "https://158.173.154.4:9002",    # 德国_6
-    "https://193.233.75.115:443",    # 德国_7
-    "https://79.127.156.177:9443",   # 德国_8
-    "https://158.173.154.2:9002",    # 德国_9
-    "https://159.69.94.125:443",     # 德国_10
-    "https://193.233.75.115:443",    # 德国_11
-    "https://46.29.166.134:1446",    # 俄罗斯_1
-    "https://82.65.162.76:443",      # 法国_1
-    "https://87.98.174.157:6103",    # 法国_2
-    "https://80.124.109.22:8090",    # 法国_3
-    "https://213.139.9.142:9443",    # 法国_4
-    "https://83.206.1.225:8090",     # 法国_5
-    "https://87.98.174.157:6103",    # 法国_6
-    "https://51.158.243.91:443",    # 荷兰_1
-    "https://84.17.47.125:9002",    # 荷兰_2
-    "https://84.17.47.147:9002",    # 荷兰_3
-    "https://84.17.47.146:9002",    # 荷兰_4
-    "https://103.97.88.154:443",    # 荷兰_5
-    "https://84.17.47.149:9002",    # 荷兰_7
-    "https://51.158.243.91:443",    # 荷兰_8
-    "https://84.17.47.146:9002",    # 荷兰_9
-    "https://84.17.47.146:9002",    # 荷兰_10
-    "https://84.17.47.149:9002",    # 荷兰_11x
-    "https://149.36.51.129:443",    # 荷兰_12
-    "https://84.17.47.150:9002",    # 荷兰_13
-    "https://84.17.47.147:9002",    # 荷兰_14
-    "https://84.17.47.148:9002",    # 荷兰_15
-    "https://5.255.118.82:443",     # 荷兰_16
-    "https://51.159.225.197:19362", # 荷兰_18
-    "https://84.17.47.124:9002",    # 荷兰_19
-    "https://149.36.51.157:9443",   # 荷兰_20
-    "https://84.17.47.123:9002",    # 荷兰_21
-    "https://89.150.35.94:443",     # 荷兰_22
-    "https://185.53.129.141:9090",  # 荷兰_23
-    "https://185.140.209.235:443",  # 荷兰_25
-    "https://185.216.35.130:443",   # 捷克_1
-    "https://154.47.29.174:443",    # 克罗地亚_1
-    "https://154.47.29.161:443",    # 克罗地亚_2
-    "https://109.248.147.66:443",   # 拉脱维亚_1
-    "https://185.219.159.16:443",   # 拉脱维亚_2
-    "https://185.221.132.242:443",  # 卢森堡_1
-    "https://185.221.132.226:443",  # 卢森堡_2
-    "https://193.176.84.31:9002",   # 罗马尼亚_1
-    "https://193.176.84.26:9002",   # 罗马尼亚_2
-    "https://193.176.84.32:9002",   # 罗马尼亚_3
-    "https://193.176.84.38:9002",   # 罗马尼亚_4
-    "https://193.176.84.38:9002",   # 罗马尼亚_5
-    "https://193.176.84.16:9002",   # 罗马尼亚_6
-    "https://193.176.84.33:9002",   # 罗马尼亚_7
-    "https://193.176.84.24:9002",   # 罗马尼亚_8
-    "https://185.163.110.194:443",  # 罗马尼亚_9
-    "https://193.176.84.18:9002",   # 罗马尼亚_10
-    "https://193.176.84.22:9002",   # 罗马尼亚_11
-    "https://193.176.84.39:9002",   # 罗马尼亚_12
-    "https://193.176.84.17:9002",   # 罗马尼亚_13
-    "https://193.176.84.31:9002",   # 罗马尼亚_14
-    "https://193.176.84.21:9002",   # 罗马尼亚_15
-    "https://146.70.221.34:443",    # 塞尔维亚_1
-    "https://146.70.221.18:443",    # 塞尔维亚_2
-    "https://146.70.242.146:443",  # 瑞典_1
-    "https://185.245.84.50:9443",   # 丹麦_1
-    "https://138.199.35.211:9002",  # 美国_1
-    "https://138.199.35.200:9002",  # 美国_2
-    "https://138.199.35.206:9002",  # 美国_3
-    "https://138.199.35.203:9002",  # 美国_4
-    "https://138.199.35.195:9002",  # 美国_5
-    "https://138.199.35.195:9002",  # 美国_6
-    "https://138.199.35.207:9002",  # 美国_7
-    "https://138.199.35.201:9002",  # 美国_8
-    "https://138.199.35.210:9002",  # 美国_9
+    "https://151.115.54.133:443",     # 波兰_2
+    "https://151.115.54.133:443",     # 波兰_3
+    "https://151.115.54.133:443",     # 波兰_4
+    "https://37.120.213.210:9443",    # 瑞士_1
+    "https://149.88.27.33:9443",      # 瑞士_2
+    "https://149.36.50.129:443",      # 德国_1
+    "https://149.36.50.157:443",      # 德国_2
+    "https://87.106.223.158:443",     # 德国_3
+    "https://158.173.154.3:9002",     # 德国_4
+    "https://158.173.154.5:9002",     # 德国_5
+    "https://158.173.154.4:9002",     # 德国_6
+    "https://193.233.75.115:443",     # 德国_7
+    "https://79.127.156.177:9443",    # 德国_8
+    "https://158.173.154.2:9002",     # 德国_9
+    "https://159.69.94.125:443",      # 德国_10
+    "https://193.233.75.115:443",     # 德国_11
+    "https://46.29.166.134:1446",     # 俄罗斯_1
+    "https://82.65.162.76:443",       # 法国_1
+    "https://87.98.174.157:6103",     # 法国_2
+    "https://80.124.109.22:8090",     # 法国_3
+    "https://213.139.9.142:9443",     # 法国_4
+    "https://83.206.1.225:8090",      # 法国_5
+    "https://87.98.174.157:6103",     # 法国_6
+    "https://51.158.243.91:443",      # 荷兰_1
+    "https://84.17.47.125:9002",      # 荷兰_2
+    "https://84.17.47.147:9002",      # 荷兰_3
+    "https://84.17.47.146:9002",      # 荷兰_4
+    "https://103.97.88.154:443",      # 荷兰_5
+    "https://84.17.47.149:9002",      # 荷兰_7
+    "https://51.158.243.91:443",      # 荷兰_8
+    "https://84.17.47.146:9002",      # 荷兰_9
+    "https://84.17.47.146:9002",      # 荷兰_10
+    "https://84.17.47.149:9002",      # 荷兰_11x
+    "https://149.36.51.129:443",      # 荷兰_12
+    "https://84.17.47.150:9002",      # 荷兰_13
+    "https://84.17.47.147:9002",      # 荷兰_14
+    "https://84.17.47.148:9002",      # 荷兰_15
+    "https://5.255.118.82:443",       # 荷兰_16
+    "https://51.159.225.197:19362",   # 荷兰_18
+    "https://84.17.47.124:9002",      # 荷兰_19
+    "https://149.36.51.157:9443",     # 荷兰_20
+    "https://84.17.47.123:9002",      # 荷兰_21
+    "https://89.150.35.94:443",       # 荷兰_22
+    "https://185.53.129.141:9090",    # 荷兰_23
+    "https://185.140.209.235:443",    # 荷兰_25
+    "https://185.216.35.130:443",     # 捷克_1
+    "https://154.47.29.174:443",      # 克罗地亚_1
+    "https://154.47.29.161:443",      # 克罗地亚_2
+    "https://109.248.147.66:443",     # 拉脱维亚_1
+    "https://185.219.159.16:443",     # 拉脱维亚_2
+    "https://185.221.132.242:443",    # 卢森堡_1
+    "https://185.221.132.226:443",    # 卢森堡_2
+    "https://193.176.84.31:9002",     # 罗马尼亚_1
+    "https://193.176.84.26:9002",     # 罗马尼亚_2
+    "https://193.176.84.32:9002",     # 罗马尼亚_3
+    "https://193.176.84.38:9002",     # 罗马尼亚_4
+    "https://193.176.84.38:9002",     # 罗马尼亚_5
+    "https://193.176.84.16:9002",     # 罗马尼亚_6
+    "https://193.176.84.33:9002",     # 罗马尼亚_7
+    "https://193.176.84.24:9002",     # 罗马尼亚_8
+    "https://185.163.110.194:443",    # 罗马尼亚_9
+    "https://193.176.84.18:9002",     # 罗马尼亚_10
+    "https://193.176.84.22:9002",     # 罗马尼亚_11
+    "https://193.176.84.39:9002",     # 罗马尼亚_12
+    "https://193.176.84.17:9002",     # 罗马尼亚_13
+    "https://193.176.84.31:9002",     # 罗马尼亚_14
+    "https://193.176.84.21:9002",     # 罗马尼亚_15
+    "https://146.70.221.34:443",      # 塞尔维亚_1
+    "https://146.70.221.18:443",      # 塞尔维亚_2
+    "https://146.70.242.146:443",     # 瑞典_1
+    "https://185.245.84.50:9443",     # 丹麦_1
+    "https://138.199.35.211:9002",    # 美国_1
+    "https://138.199.35.200:9002",    # 美国_2
+    "https://138.199.35.206:9002",    # 美国_3
+    "https://138.199.35.203:9002",    # 美国_4
+    "https://138.199.35.195:9002",    # 美国_5
+    "https://138.199.35.195:9002",    # 美国_6
+    "https://138.199.35.207:9002",    # 美国_7
+    "https://138.199.35.201:9002",    # 美国_8
+    "https://138.199.35.210:9002",    # 美国_9
     "https://voteshirleysew.club:443", # 美国_10
-    "https://138.199.35.216:9002",  # 美国_11
-    "https://138.199.35.206:9002",  # 美国_12
-    "https://138.199.35.219:9002",  # 美国_13
-    "https://138.199.35.219:9002",  # 美国_14
-    "https://138.199.35.198:9002",  # 美国_15
-    "https://138.199.35.212:9002",  # 美国_16
-    "https://149.34.248.65:443",    # 美国_17
-    "https://138.199.35.202:9002",  # 美国_18
-    "https://44.217.145.28:8443",   # 美国_19
-    "https://129.153.93.183:443",   # 美国_21
-    "https://44.248.167.117:8443",  # 美国_22
-    "https://167.88.60.242:443",    # 美国_23
-    "https://154.47.25.78:9443",    # 美国_24
-    "https://68.235.56.59:443",     # 美国_25
-    "https://44.217.145.28:8443",   # 美国_26
-    "https://12.202.180.10:443",    # 美国_27
-    "https://23.133.176.14:443",    # 美国_28
-    "https://12.221.146.147:443",  # 美国_29
-    "https://18.206.28.143:8443",   # 美国_30
-    "https://162.244.227.36:443",  # 美国_31
-    "https://38.247.141.135:443",  # 美国_33
-    "https://173.42.49.102:8090",  # 美国_34
-    "https://44.248.167.117:8443", # 美国_35
-    "https://138.199.35.209:9002", # 美国_36
-    "https://138.199.35.217:9002", # 美国_37
-    "https://138.199.35.204:9002", # 美国_38
-    "https://138.199.35.202:9002", # 美国_39
-    "https://138.199.35.203:9002", # 美国_40
-    "https://138.199.35.207:9002", # 美国_41
-    "https://118.184.140.90:58764",# 美国_42
-    "https://138.199.35.216:9002", # 美国_43
-    "https://130.195.250.34:443",  # 西班牙_1
-    "https://82.102.17.178:443",   # 西班牙_2
-    "https://130.195.250.18:443",  # 西班牙_3
-    "https://119.28.24.235:3128",  # 香港_1
-    "https://120.232.204.58:31343",# 香港_2
-    "https://154.26.139.24:443",   # 新加坡_1
-    "https://23.169.224.34:9443",  # 加拿大_1
-    "https://206.223.183.16:443",  # 加拿大_2
-    "https://134.65.17.77:443",    # 巴西_1
-    "https://120.232.204.58:40583",# 日本_1
-    "https://149.22.85.78:443",    # 希腊_1
-    "https://103.86.116.118:443",  # 印度尼西亚_1
-    "https://212.102.63.61:443",   # 英国_1
-    "https://84.17.50.193:443",    # 英国_2
-    "https://212.102.63.31:443",   # 英国_3
-    "https://185.164.138.156:443", # 英国_4
-    "https://149.22.86.14:443",    # 葡萄牙_1
-    "https://185.183.105.130:443", # 意大利_1
-    "https://93.42.177.250:443",   # 意大利_2
-    "https://95.229.15.89:443",    # 意大利_3
-    "https://109.248.149.34:443",  # 其他_1
+    "https://138.199.35.216:9002",    # 美国_11
+    "https://138.199.35.206:9002",    # 美国_12
+    "https://138.199.35.219:9002",    # 美国_13
+    "https://138.199.35.219:9002",    # 美国_14
+    "https://138.199.35.198:9002",    # 美国_15
+    "https://138.199.35.212:9002",    # 美国_16
+    "https://149.34.248.65:443",      # 美国_17
+    "https://138.199.35.202:9002",    # 美国_18
+    "https://44.217.145.28:8443",     # 美国_19
+    "https://129.153.93.183:443",     # 美国_21
+    "https://44.248.167.117:8443",    # 美国_22
+    "https://167.88.60.242:443",      # 美国_23
+    "https://154.47.25.78:9443",      # 美国_24
+    "https://68.235.56.59:443",       # 美国_25
+    "https://44.217.145.28:8443",     # 美国_26
+    "https://12.202.180.10:443",      # 美国_27
+    "https://23.133.176.14:443",      # 美国_28
+    "https://12.221.146.147:443",     # 美国_29
+    "https://18.206.28.143:8443",     # 美国_30
+    "https://162.244.227.36:443",     # 美国_31
+    "https://38.247.141.135:443",     # 美国_33
+    "https://173.42.49.102:8090",     # 美国_34
+    "https://44.248.167.117:8443",    # 美国_35
+    "https://138.199.35.209:9002",    # 美国_36
+    "https://138.199.35.217:9002",    # 美国_37
+    "https://138.199.35.204:9002",    # 美国_38
+    "https://138.199.35.202:9002",    # 美国_39
+    "https://138.199.35.203:9002",    # 美国_40
+    "https://138.199.35.207:9002",    # 美国_41
+    "https://118.184.140.90:58764",   # 美国_42
+    "https://138.199.35.216:9002",    # 美国_43
+    "https://130.195.250.34:443",     # 西班牙_1
+    "https://82.102.17.178:443",      # 西班牙_2
+    "https://130.195.250.18:443",     # 西班牙_3
+    "https://119.28.24.235:3128",     # 香港_1
+    "https://120.232.204.58:31343",   # 香港_2
+    "https://154.26.139.24:443",      # 新加坡_1
+    "https://23.169.224.34:9443",     # 加拿大_1
+    "https://206.223.183.16:443",     # 加拿大_2
+    "https://134.65.17.77:443",       # 巴西_1
+    "https://120.232.204.58:40583",   # 日本_1
+    "https://149.22.85.78:443",       # 希腊_1
+    "https://103.86.116.118:443",     # 印度尼西亚_1
+    "https://212.102.63.61:443",      # 英国_1
+    "https://84.17.50.193:443",       # 英国_2
+    "https://212.102.63.31:443",      # 英国_3
+    "https://185.164.138.156:443",    # 英国_4
+    "https://149.22.86.14:443",       # 葡萄牙_1
+    "https://185.183.105.130:443",    # 意大利_1
+    "https://93.42.177.250:443",      # 意大利_2
+    "https://95.229.15.89:443",       # 意大利_3
+    "https://109.248.149.34:443",     # 其他_1
 ]
 
 def get_base_proxy_candidates():
@@ -384,19 +384,33 @@ class Spider(BaseSpider):
         self.session = requests.Session()
         self.session.headers.update(self.headers)
 
+        self._lock = threading.RLock()
         self.hls_cache = {}
         self.hls_key_seq = 0
         self._cache_add_count = 0
         self.hls_ttl = {
             'master': 6 * 3600,
             'playlist': 6 * 3600,
-            'media': 120,
+            'media': 180,
             'pic': 3600,
         }
         self.proxy_health_status = {}
+        self.proxy_cooldown_until = {}
         self.sorted_proxies = get_base_proxy_candidates()
 
         threading.Thread(target=self._auto_test_proxies, daemon=True).start()
+
+    def _mark_proxy_bad(self, proxy, cooldown=120):
+        if not proxy:
+            return
+        with self._lock:
+            self.proxy_cooldown_until[proxy] = time.time() + cooldown
+
+    def _mark_proxy_good(self, proxy):
+        if not proxy:
+            return
+        with self._lock:
+            self.proxy_cooldown_until.pop(proxy, None)
 
     def _auto_test_proxies(self):
         try:
@@ -413,13 +427,15 @@ class Spider(BaseSpider):
                         lat = future.result()
                         if lat is not None:
                             latencies[proxy] = lat
-                            self.proxy_health_status[proxy] = {'ok': True, 'latency': lat}
+                            with self._lock:
+                                self.proxy_health_status[proxy] = {'ok': True, 'latency': lat}
                     except Exception:
                         pass
 
             sorted_by_speed = sorted(base_list, key=lambda p: latencies.get(p, 999.0))
             if sorted_by_speed:
-                self.sorted_proxies = sorted_by_speed
+                with self._lock:
+                    self.sorted_proxies = sorted_by_speed
         except Exception:
             pass
 
@@ -435,11 +451,15 @@ class Spider(BaseSpider):
             return None
 
     def iter_proxies_in_order(self):
-        proxies_to_try = self.sorted_proxies if getattr(self, 'sorted_proxies', None) else get_base_proxy_candidates()
-        for p in proxies_to_try:
+        now = time.time()
+        with self._lock:
+            base = list(self.sorted_proxies) if getattr(self, 'sorted_proxies', None) else get_base_proxy_candidates()
+            healthy = [p for p in base if self.proxy_cooldown_until.get(p, 0) <= now]
+            cooling = [p for p in base if self.proxy_cooldown_until.get(p, 0) > now]
+        for p in healthy + cooling:
             yield p
 
-    def request_with_proxy_fallback(self, method, url, preferred_proxy=None, **kwargs):
+    def request_with_proxy_fallback(self, method, url, preferred_proxy=None, max_tries=None, **kwargs):
         kwargs.setdefault('timeout', 5)
         headers = kwargs.pop('headers', None) or {}
         req_headers = self.headers.copy()
@@ -448,6 +468,8 @@ class Spider(BaseSpider):
 
         retry_status_codes = {408, 425, 429, 500, 502, 503, 504}
         last_exception = None
+        last_response = None
+        last_proxy = None
 
         proxies_to_try = []
         if preferred_proxy:
@@ -455,15 +477,23 @@ class Spider(BaseSpider):
         for p in self.iter_proxies_in_order():
             if p != preferred_proxy:
                 proxies_to_try.append(p)
+        if max_tries is not None:
+            proxies_to_try = proxies_to_try[:max_tries]
 
-        for proxy in proxies_to_try:
+        for idx, proxy in enumerate(proxies_to_try):
             proxies = get_proxies_dict(proxy)
-            kwargs['proxies'] = proxies
+            req_kwargs = dict(kwargs)
+            req_kwargs['proxies'] = proxies
             try:
-                response = self.session.request(method, url, **kwargs)
+                response = self.session.request(method, url, **req_kwargs)
+                last_response = response
+                last_proxy = proxy
                 if response.status_code in (200, 206):
+                    self._mark_proxy_good(proxy)
                     return response, proxy
                 elif response.status_code in retry_status_codes:
+                    if idx == 0 and preferred_proxy == proxy:
+                        self._mark_proxy_bad(proxy, cooldown=60)
                     continue
                 else:
                     return response, proxy
@@ -471,8 +501,11 @@ class Spider(BaseSpider):
                     requests.exceptions.ConnectionError,
                     requests.exceptions.RequestException) as e:
                 last_exception = e
+                self._mark_proxy_bad(proxy, cooldown=90)
                 continue
 
+        if last_response is not None:
+            return last_response, last_proxy
         if last_exception:
             raise last_exception
         return None, None
@@ -608,12 +641,10 @@ class Spider(BaseSpider):
                 "parse": 0,
                 "jx": 0,
                 "url": video_id,
-                "header": self.headers,
+                "header": dict(self.headers),
                 "logo": TV_LOGO_WATERMARK
             }
 
-        # 直播走@vod代理（和你最新代码一致）
-        # 点播走Player API + 真实代理（修复崩溃）
         result = self._get_video_url_with_proxy(video_id)
         if result:
             media_url, bound_proxy, is_hls = result
@@ -623,7 +654,7 @@ class Spider(BaseSpider):
                 "parse": 0,
                 "jx": 0,
                 "url": play_url,
-                "header": self.headers,
+                "header": dict(self.headers),
                 "format": "application/x-mpegURL" if is_hls else "",
                 "logo": TV_LOGO_WATERMARK
             }
@@ -631,7 +662,7 @@ class Spider(BaseSpider):
         return {
             "parse": 1,
             "url": f'https://www.youtube.com/watch?v={video_id}',
-            "header": self.headers,
+            "header": dict(self.headers),
             "logo": TV_LOGO_WATERMARK
         }
 
@@ -644,8 +675,6 @@ class Spider(BaseSpider):
                 break
             proxies = get_proxies_dict(proxy)
 
-            # 直播走@vod代理（和你一致）
-            # 点播走Player API + 真实代理
             result = self._try_player_api_with_single_proxy(video_id, watch_url, proxy, proxies)
             if result:
                 return result
@@ -661,11 +690,11 @@ class Spider(BaseSpider):
         try:
             resp = self.session.get(watch_url, proxies=proxies, timeout=5)
             if resp.status_code != 200:
-                return ''
+                return None
             page = resp.text
             api_key_match = re.search(r'"INNERTUBE_API_KEY":"([^"]+)"', page)
             if not api_key_match:
-                return ''
+                return None
             api_key = api_key_match.group(1)
             api_url = f'https://www.youtube.com/youtubei/v1/player?key={api_key}'
 
@@ -682,15 +711,21 @@ class Spider(BaseSpider):
                         'contentCheckOk': True,
                         'racyCheckOk': True,
                     }
-                    api_resp = self.session.post(api_url, json=payload, headers={'Content-Type': 'application/json'}, proxies=proxies, timeout=5)
+                    api_resp = self.session.post(
+                        api_url,
+                        json=payload,
+                        headers={'Content-Type': 'application/json'},
+                        proxies=proxies,
+                        timeout=5
+                    )
                     if api_resp.status_code == 200:
                         data = api_resp.json()
                         streaming_data = data.get('streamingData', {})
-                        
+
                         hls = streaming_data.get('hlsManifestUrl', '')
                         if hls:
                             return (hls, proxy, True)
-                        
+
                         formats = streaming_data.get('formats', []) + streaming_data.get('adaptiveFormats', [])
                         for fmt in formats:
                             url = fmt.get('url', '')
@@ -735,21 +770,22 @@ class Spider(BaseSpider):
         return f'http://127.0.0.1:9978/proxy?do=py&type=pic&url={encoded}'
 
     def _cache_hls_url(self, target_url, video_id='', kind='media', proxy=None):
-        self.hls_key_seq += 1
-        key = f'{int(time.time() * 1000)}_{self.hls_key_seq}'
-        self.hls_cache[key] = {
-            'url': target_url,
-            'video_id': video_id,
-            'kind': kind,
-            'proxy': proxy,
-            'expires': time.time() + self.hls_ttl.get(kind, 180)
-        }
-        self._cache_add_count += 1
-        if self._cache_add_count % 50 == 0:
-            self._cleanup_cache()
+        with self._lock:
+            self.hls_key_seq += 1
+            key = f'{int(time.time() * 1000)}_{self.hls_key_seq}'
+            self.hls_cache[key] = {
+                'url': target_url,
+                'video_id': video_id,
+                'kind': kind,
+                'proxy': proxy,
+                'expires': time.time() + self.hls_ttl.get(kind, 180)
+            }
+            self._cache_add_count += 1
+            if self._cache_add_count % 50 == 0:
+                self._cleanup_cache_unlocked()
         return f'http://127.0.0.1:9978/proxy?do=py&type=hls&key={quote(key)}'
 
-    def _cleanup_cache(self):
+    def _cleanup_cache_unlocked(self):
         try:
             now = time.time()
             expired = [k for k, v in self.hls_cache.items() if v.get('expires', 0) < now]
@@ -761,6 +797,10 @@ class Spider(BaseSpider):
                     self.hls_cache.pop(k, None)
         except Exception:
             pass
+
+    def _cleanup_cache(self):
+        with self._lock:
+            self._cleanup_cache_unlocked()
 
     def localProxy(self, params):
         if params.get('do') != 'py':
@@ -780,21 +820,22 @@ class Spider(BaseSpider):
                 return [400, 'text/plain', 'Invalid Base64 URL']
 
             cache_key = f'pic_{encoded_url[:60]}'
-            if cache_key in self.hls_cache:
-                item = self.hls_cache[cache_key]
-                if item.get('expires', 0) > time.time():
+            with self._lock:
+                item = self.hls_cache.get(cache_key)
+                if item and item.get('expires', 0) > time.time():
                     return [200, item.get('content_type', 'image/jpeg'), item.get('content'),
                             {'Cache-Control': 'public, max-age=3600'}]
 
-            resp, _ = self.request_with_proxy_fallback('GET', original_url, timeout=5)
+            resp, _ = self.request_with_proxy_fallback('GET', original_url, timeout=5, max_tries=5)
             if resp and resp.status_code == 200:
                 content_type = resp.headers.get('content-type', 'image/jpeg')
                 content = resp.content
-                self.hls_cache[cache_key] = {
-                    'content': content,
-                    'content_type': content_type,
-                    'expires': time.time() + self.hls_ttl.get('pic', 3600)
-                }
+                with self._lock:
+                    self.hls_cache[cache_key] = {
+                        'content': content,
+                        'content_type': content_type,
+                        'expires': time.time() + self.hls_ttl.get('pic', 3600)
+                    }
                 return [200, content_type, content, {'Cache-Control': 'public, max-age=3600'}]
             return [404, 'text/plain', 'Image load failed']
         except Exception as e:
@@ -802,25 +843,43 @@ class Spider(BaseSpider):
 
     def _proxy_hls(self, params):
         key = params.get('key') or ''
-        item = self.hls_cache.get(key)
-        if not item or item.get('expires', 0) < time.time():
-            return [404, 'text/plain', 'HLS Cache Expired']
-
-        kind = item.get('kind') or 'media'
-        item['expires'] = time.time() + self.hls_ttl.get(kind, 180)
-        target_url = item.get('url') or ''
-        bound_proxy = item.get('proxy')
+        with self._lock:
+            item = self.hls_cache.get(key)
+            if not item or item.get('expires', 0) < time.time():
+                return [404, 'text/plain', 'HLS Cache Expired']
+            kind = item.get('kind') or 'media'
+            item['expires'] = time.time() + self.hls_ttl.get(kind, 180)
+            target_url = item.get('url') or ''
+            bound_proxy = item.get('proxy')
+            video_id = item.get('video_id') or ''
 
         try:
-            headers = self._hls_headers(kind)
-            timeout = 6 if kind in ('master', 'playlist') else 12
-            resp, _ = self.request_with_proxy_fallback(
-                'GET', target_url,
+            headers = self._hls_headers(kind, params)
+            if kind in ('master', 'playlist'):
+                timeout = 5
+                max_tries = 5
+            else:
+                timeout = 6
+                max_tries = 2
+
+            resp, used_proxy = self.request_with_proxy_fallback(
+                'GET',
+                target_url,
                 preferred_proxy=bound_proxy,
-                headers=headers, timeout=timeout
+                headers=headers,
+                timeout=timeout,
+                max_tries=max_tries
             )
             if not resp:
                 return [502, 'text/plain', 'HLS proxy failed']
+
+            if resp.status_code >= 400:
+                return [resp.status_code, 'text/plain', f'Upstream status {resp.status_code}']
+
+            if used_proxy and used_proxy != bound_proxy:
+                with self._lock:
+                    if key in self.hls_cache:
+                        self.hls_cache[key]['proxy'] = used_proxy
 
             content_type = resp.headers.get('content-type') or ''
             is_m3u8 = (
@@ -832,20 +891,26 @@ class Spider(BaseSpider):
             if is_m3u8:
                 text = resp.text
                 rewritten = self._rewrite_m3u8(
-                    text, target_url,
-                    item.get('video_id') or '',
-                    bound_proxy, kind
+                    text,
+                    target_url,
+                    video_id,
+                    used_proxy or bound_proxy,
+                    kind
                 )
                 return [resp.status_code, 'application/vnd.apple.mpegurl', rewritten,
                         {'Content-Type': 'application/vnd.apple.mpegurl', 'Cache-Control': 'no-cache'}]
             else:
-                return [resp.status_code, content_type or 'application/octet-stream', resp.content,
-                        {'Content-Type': content_type or 'application/octet-stream', 'Cache-Control': 'no-cache'}]
+                resp_headers = {'Cache-Control': 'no-cache'}
+                if resp.headers.get('Content-Range'):
+                    resp_headers['Content-Range'] = resp.headers['Content-Range']
+                if resp.headers.get('Accept-Ranges'):
+                    resp_headers['Accept-Ranges'] = resp.headers['Accept-Ranges']
+                return [resp.status_code, content_type or 'application/octet-stream', resp.content, resp_headers]
         except Exception as e:
             return [500, 'text/plain', f'Error: {str(e)}']
 
-    def _hls_headers(self, kind=None):
-        headers = self.headers.copy()
+    def _hls_headers(self, kind=None, params=None):
+        headers = dict(self.headers)
         headers['Accept'] = '*/*'
         if kind in ('master', 'playlist'):
             headers['Origin'] = 'https://www.youtube.com'
@@ -854,6 +919,8 @@ class Spider(BaseSpider):
             headers['User-Agent'] = 'com.google.android.youtube/21.02.35 (Linux; U; Android 11) gzip'
             headers.pop('Origin', None)
             headers.pop('Referer', None)
+            if params and params.get('range'):
+                headers['Range'] = params.get('range')
         return headers
 
     def _rewrite_m3u8(self, text, base_url, video_id='', proxy=None, parent_kind='master'):
@@ -865,11 +932,12 @@ class Spider(BaseSpider):
                 output.append(line)
                 continue
 
-            if stripped.startswith('#EXT-X-MAP:'):
+            if stripped.startswith('#EXT-X-MAP:') or stripped.startswith('#EXT-X-KEY:'):
                 m = re.search(r'URI="([^"]+)"', stripped)
                 if m:
                     absolute = urljoin(base_url, m.group(1))
-                    new_url = self._cache_hls_url(absolute, video_id, 'media', proxy)
+                    sub_kind = 'media' if stripped.startswith('#EXT-X-MAP:') else 'playlist'
+                    new_url = self._cache_hls_url(absolute, video_id, sub_kind, proxy)
                     stripped = stripped.replace(m.group(1), new_url)
                 output.append(stripped)
                 continue

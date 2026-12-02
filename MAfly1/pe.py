@@ -16,10 +16,13 @@ sys.path.append('..')
 # ============================================================
 USE_SOCKS5 = False
 
-# 非 m3u8 直播流(flv/ts)是否走本地流式代理
-#   True  : 海外 flv/ts 也能走代理（推荐）
-#   False : 直接给播放器原始 URL（若框架 localProxy 不支持生成器时改这个）
-PROXY_LIVE_STREAM = True
+# 非 m3u8 直播流(flv/ts/mp4)是否走本地流式代理
+# 重要：当前版本为兼容 Android 9 / NanoHTTPD，默认关闭。
+# 原因：旧版 Python Spider 的 localProxy 不一定支持 Generator 响应，
+# 可能导致 NanoHTTPD 报 sendResponse(): Status can't be null。
+# m3u8 主播放列表及其 TS 分片仍然通过本地代理处理。
+# 如确认你的 TVBox/OK影视内核支持 Generator 响应，再自行改为 True。
+PROXY_LIVE_STREAM = False
 
 # ============================================================
 # 🔑 分组关键词 → 连接策略
@@ -618,11 +621,21 @@ class Spider(BaseSpider):
         return f'http://127.0.0.1:9978/proxy?do=py&type=hls&key={quote(key)}'
 
     def localProxy(self, params):
-        if params.get('do') != 'py':
-            return None
-        if params.get('type') == 'hls':
-            return self._proxy_hls(params)
-        return None
+        """本地代理入口：只处理本爬虫自己的 HLS 请求，并保证异常有合法响应。"""
+        try:
+            if not isinstance(params, dict):
+                return [400, 'text/plain; charset=utf-8', 'Invalid proxy parameters']
+
+            if params.get('do') != 'py':
+                return None
+
+            if params.get('type') == 'hls':
+                return self._proxy_hls(params)
+
+            return [400, 'text/plain; charset=utf-8', 'Unsupported proxy type']
+        except Exception as e:
+            print('[MAFLYA本地代理入口异常] {}: {}'.format(type(e).__name__, e))
+            return [500, 'text/plain; charset=utf-8', 'Local proxy internal error']
 
     def _proxy_hls(self, params):
         key = params.get('key') or ''
@@ -639,38 +652,33 @@ class Spider(BaseSpider):
             headers = self.headers.copy()
             headers['Accept'] = '*/*'
 
-            # ---------- 分支 A：flv/ts 直播流 → 流式转发 ----------
+            # ---------- 兼容保护：禁止 Generator 直播流响应 ----------
+            # 部分旧版 TVBox / OK影视 的 NanoHTTPD 适配层不支持 Python Generator。
+            # playerContent 默认已让 FLV/TS/MP4 原始直连；这里再做一道保护，
+            # 防止旧缓存或外部请求误触发不兼容的流式响应。
             if kind == 'livestream':
-                resp, _ = self.request_by_mode(
-                    'GET', target_url, mode=mode, headers=headers,
-                    direct_timeout=5, proxy_timeout=10,
-                    max_proxy_tries=6, stream=True,
-                )
-                if not resp:
-                    return [502, 'text/plain', 'live stream proxy failed']
-                ct = resp.headers.get('content-type') or 'application/octet-stream'
+                return [
+                    415,
+                    'text/plain; charset=utf-8',
+                    'Live stream proxy is disabled for NanoHTTPD compatibility. Play the original URL directly.'
+                ]
 
-                def gen():
-                    try:
-                        for chunk in resp.iter_content(chunk_size=16384):
-                            if chunk:
-                                yield chunk
-                    finally:
-                        try:
-                            resp.close()
-                        except Exception:
-                            pass
-
-                return [200, ct, gen(), {'Content-Type': ct, 'Cache-Control': 'no-cache'}]
-
-            # ---------- 分支 B：m3u8 / ts 分片 → 完整读取 ----------
+            # ---------- m3u8 / ts 分片 → 完整读取 ----------
             resp, _ = self.request_by_mode(
                 'GET', target_url, mode=mode, headers=headers,
                 direct_timeout=5, proxy_timeout=10,
                 max_proxy_tries=6, stream=True,
             )
             if not resp:
-                return [502, 'text/plain', 'HLS proxy failed']
+                return [502, 'text/plain; charset=utf-8', 'HLS proxy failed']
+
+            if resp.status_code not in (200, 206):
+                status = int(resp.status_code) if resp.status_code else 502
+                try:
+                    resp.close()
+                except Exception:
+                    pass
+                return [status, 'text/plain; charset=utf-8', 'Upstream HTTP {}'.format(status)]
 
             content_type = resp.headers.get('content-type') or ''
             url_path = urlparse(target_url).path.lower()
@@ -694,7 +702,8 @@ class Spider(BaseSpider):
                         {'Content-Type': content_type or 'application/octet-stream',
                          'Cache-Control': 'no-cache'}]
         except Exception as e:
-            return [500, 'text/plain', f'Error: {str(e)}']
+            print('[MAFLYA HLS代理异常] {}: {}'.format(type(e).__name__, e))
+            return [500, 'text/plain; charset=utf-8', 'HLS proxy error: {}'.format(type(e).__name__)]
 
     def _rewrite_m3u8(self, text, base_url, mode):
         """m3u8 内嵌 URL 继承父频道 mode，重写成本地代理链接"""

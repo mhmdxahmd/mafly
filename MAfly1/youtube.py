@@ -31,8 +31,8 @@ TV_LOGO_WATERMARK = "https://seep.eu.org/https://www.maflya.com/MAfly1/pic/alien
 # ============================================================
 USE_SOCKS5 = False
 
-# 非直播点播单次本地代理最大读取字节数 (2MB)
-VOD_MAX_CHUNK_BYTES = 2 * 1024 * 1024
+# 单次拉取媒体字节数上限 (4MB)，兼顾响应速度与缓冲连续性
+VOD_MAX_CHUNK_BYTES = 4 * 1024 * 1024
 
 # ============================================================
 # 📺 YouTube 频道独立配置字典（显式展开）
@@ -436,7 +436,7 @@ class Spider(BaseSpider):
         try:
             start = time.time()
             proxies = get_proxies_dict(proxy)
-            resp = self.session.get('https://www.youtube.com/generate_204', proxies=proxies, timeout=3)
+            resp = self.session.get('https://www.youtube.com/generate_204', proxies=proxies, timeout=4)
             if resp.status_code == 204:
                 return time.time() - start
             return None
@@ -455,7 +455,7 @@ class Spider(BaseSpider):
                 yield p
 
     def request_with_proxy_fallback(self, method, url, preferred_proxy=None, max_proxies=None, **kwargs):
-        kwargs.setdefault('timeout', 4)
+        kwargs.setdefault('timeout', 8)
         headers = kwargs.pop('headers', None) or {}
         req_headers = self.headers.copy()
         req_headers.update(headers)
@@ -600,55 +600,6 @@ class Spider(BaseSpider):
             "vod_play_url": f"直播点播线路${vid}@vod"
         }]}
 
-    def _is_vod_url_reachable(self, url, ua, proxy=None):
-        """快速探活非直播 googlevideo 直链，不通时快速回退避免播放器长时间超时"""
-        if not url:
-            return False
-        headers = {
-            'User-Agent': ua or self.default_ua,
-            'Range': 'bytes=0-1023',
-            'Accept': '*/*',
-        }
-        # 1. 优先尝试带代理请求首段字节
-        if proxy:
-            try:
-                resp = requests.get(
-                    url,
-                    headers=headers,
-                    proxies=get_proxies_dict(proxy),
-                    stream=True,
-                    timeout=2.5
-                )
-                try:
-                    if resp.status_code in (200, 206):
-                        chunk = next(resp.iter_content(chunk_size=512), b'')
-                        if chunk:
-                            return True
-                finally:
-                    resp.close()
-            except Exception:
-                pass
-
-        # 2. 尝试直连探活首段字节
-        try:
-            resp = requests.get(
-                url,
-                headers=headers,
-                stream=True,
-                timeout=2.5
-            )
-            try:
-                if resp.status_code in (200, 206):
-                    chunk = next(resp.iter_content(chunk_size=512), b'')
-                    if chunk:
-                        return True
-            finally:
-                resp.close()
-        except Exception:
-            pass
-
-        return False
-
     def playerContent(self, flag, pid, vipFlags):
         raw_pid = pid.split('$')[-1]
         video_id = raw_pid.rsplit('@', 1)[0] if '@' in raw_pid else raw_pid
@@ -676,36 +627,25 @@ class Spider(BaseSpider):
         })
 
         if media_url:
+            # 统一经过 127.0.0.1:9978 本地代理中转（直播走 master，非直播走 vod）
+            kind = 'master' if is_live_hls else 'vod'
+            play_url = self._cache_hls_url(
+                media_url,
+                video_id=video_id,
+                kind=kind,
+                proxy=used_proxy,
+                user_agent=used_ua
+            )
             req_headers = self.headers.copy()
             req_headers['User-Agent'] = used_ua
-
-            # 实时直播 HLS 走本地重写代理
-            if is_live_hls:
-                play_url = self._cache_hls_url(
-                    media_url,
-                    video_id=video_id,
-                    kind='master',
-                    proxy=used_proxy,
-                    user_agent=used_ua
-                )
-                return {
-                    "parse": 0,
-                    "jx": 0,
-                    "url": play_url,
-                    "header": req_headers,
-                    "format": "application/x-mpegURL",
-                    "logo": TV_LOGO_WATERMARK
-                }
-
-            # 非直播点播：先快速探活，不通则直接走 parse=1 兜底，避免播放器长时间报连接超时
-            if self._is_vod_url_reachable(media_url, used_ua, proxy=used_proxy):
-                return {
-                    "parse": 0,
-                    "jx": 0,
-                    "url": media_url,
-                    "header": req_headers,
-                    "logo": TV_LOGO_WATERMARK
-                }
+            return {
+                "parse": 0,
+                "jx": 0,
+                "url": play_url,
+                "header": req_headers,
+                "format": "application/x-mpegURL" if is_live_hls else "",
+                "logo": TV_LOGO_WATERMARK
+            }
 
         debug_log(f"fallback parse=1 for vid={video_id}")
         return {
@@ -716,7 +656,7 @@ class Spider(BaseSpider):
         }
 
     def _pick_best_vod_url(self, streaming_data):
-        """优先挑选带音频的 progressive 完整流（最易直接播放），其次挑音频/MP4 流"""
+        """优先挑选带音频的 progressive 完整流，其次挑音频/MP4 流"""
         formats = streaming_data.get('formats') or []
         progressive_candidates = []
         for fmt in formats:
@@ -772,7 +712,7 @@ class Spider(BaseSpider):
 
     def _try_player_api_with_single_proxy(self, video_id, watch_url, proxy, proxies):
         try:
-            resp = self.session.get(watch_url, proxies=proxies, timeout=4)
+            resp = self.session.get(watch_url, proxies=proxies, timeout=8)
             if resp.status_code != 200:
                 return None
             page = resp.text
@@ -821,7 +761,7 @@ class Spider(BaseSpider):
                         json=payload,
                         headers=req_headers,
                         proxies=proxies,
-                        timeout=4
+                        timeout=8
                     )
                     if api_resp.status_code == 200:
                         data = api_resp.json()
@@ -860,7 +800,7 @@ class Spider(BaseSpider):
 
     def _try_page_extract_with_single_proxy(self, watch_url, proxies):
         try:
-            resp = self.session.get(watch_url, proxies=proxies, timeout=4)
+            resp = self.session.get(watch_url, proxies=proxies, timeout=8)
             if resp.status_code == 200:
                 return self._extract_urls_from_page(resp.text)
         except Exception:
@@ -926,7 +866,7 @@ class Spider(BaseSpider):
                     return [200, item.get('content_type', 'image/jpeg'), item.get('content'),
                             {'Cache-Control': 'public, max-age=3600'}]
 
-            resp, _ = self.request_with_proxy_fallback('GET', original_url, timeout=4, max_proxies=8)
+            resp, _ = self.request_with_proxy_fallback('GET', original_url, timeout=8)
             if resp and resp.status_code == 200:
                 content_type = resp.headers.get('content-type', 'image/jpeg')
                 content = resp.content
@@ -979,10 +919,9 @@ class Spider(BaseSpider):
                 'GET',
                 target_url,
                 preferred_proxy=preferred_proxy,
-                max_proxies=6,
                 headers=headers,
                 stream=True,
-                timeout=4
+                timeout=12
             )
             if not resp:
                 debug_log(f"_proxy_hls no resp ({kind}) for {target_url[:80]}")
@@ -1031,7 +970,7 @@ class Spider(BaseSpider):
                 'Accept-Ranges': 'bytes',
                 'Cache-Control': 'no-cache',
             }
-            return [200 if resp.status_code in (200, 206) else resp.status_code, mime, body, out_headers]
+            return [200 if resp.status_code in (200, 206) else resp_status_code, mime, body, out_headers]
         except Exception as e:
             debug_log(f"_proxy_hls error ({kind}) vid={item.get('video_id')}:", str(e))
             return [500, 'text/plain', f'Error: {str(e)}']

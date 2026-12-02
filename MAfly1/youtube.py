@@ -31,7 +31,7 @@ TV_LOGO_WATERMARK = "https://seep.eu.org/https://www.maflya.com/MAfly1/pic/alien
 # ============================================================
 USE_SOCKS5 = False
 
-# 非直播点播单次本地代理最大读取字节数 (2MB)，快速响应避免超时
+# 非直播点播单次本地代理最大读取字节数 (2MB)
 VOD_MAX_CHUNK_BYTES = 2 * 1024 * 1024
 
 # ============================================================
@@ -600,6 +600,55 @@ class Spider(BaseSpider):
             "vod_play_url": f"直播点播线路${vid}@vod"
         }]}
 
+    def _is_vod_url_reachable(self, url, ua, proxy=None):
+        """快速探活非直播 googlevideo 直链，不通时快速回退避免播放器长时间超时"""
+        if not url:
+            return False
+        headers = {
+            'User-Agent': ua or self.default_ua,
+            'Range': 'bytes=0-1023',
+            'Accept': '*/*',
+        }
+        # 1. 优先尝试带代理请求首段字节
+        if proxy:
+            try:
+                resp = requests.get(
+                    url,
+                    headers=headers,
+                    proxies=get_proxies_dict(proxy),
+                    stream=True,
+                    timeout=2.5
+                )
+                try:
+                    if resp.status_code in (200, 206):
+                        chunk = next(resp.iter_content(chunk_size=512), b'')
+                        if chunk:
+                            return True
+                finally:
+                    resp.close()
+            except Exception:
+                pass
+
+        # 2. 尝试直连探活首段字节
+        try:
+            resp = requests.get(
+                url,
+                headers=headers,
+                stream=True,
+                timeout=2.5
+            )
+            try:
+                if resp.status_code in (200, 206):
+                    chunk = next(resp.iter_content(chunk_size=512), b'')
+                    if chunk:
+                        return True
+            finally:
+                resp.close()
+        except Exception:
+            pass
+
+        return False
+
     def playerContent(self, flag, pid, vipFlags):
         raw_pid = pid.split('$')[-1]
         video_id = raw_pid.rsplit('@', 1)[0] if '@' in raw_pid else raw_pid
@@ -630,7 +679,7 @@ class Spider(BaseSpider):
             req_headers = self.headers.copy()
             req_headers['User-Agent'] = used_ua
 
-            # 直播 HLS 走本地重写代理；非直播点播直接返回直链（配合对应 UA），避免 127.0.0.1:9978 缓冲超时
+            # 实时直播 HLS 走本地重写代理
             if is_live_hls:
                 play_url = self._cache_hls_url(
                     media_url,
@@ -648,13 +697,15 @@ class Spider(BaseSpider):
                     "logo": TV_LOGO_WATERMARK
                 }
 
-            return {
-                "parse": 0,
-                "jx": 0,
-                "url": media_url,
-                "header": req_headers,
-                "logo": TV_LOGO_WATERMARK
-            }
+            # 非直播点播：先快速探活，不通则直接走 parse=1 兜底，避免播放器长时间报连接超时
+            if self._is_vod_url_reachable(media_url, used_ua, proxy=used_proxy):
+                return {
+                    "parse": 0,
+                    "jx": 0,
+                    "url": media_url,
+                    "header": req_headers,
+                    "logo": TV_LOGO_WATERMARK
+                }
 
         debug_log(f"fallback parse=1 for vid={video_id}")
         return {

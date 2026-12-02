@@ -31,7 +31,7 @@ TV_LOGO_WATERMARK = "https://seep.eu.org/https://www.maflya.com/MAfly1/pic/alien
 # ============================================================
 USE_SOCKS5 = False
 
-# 单次拉取媒体字节数上限 (4MB)，兼顾响应速度与缓冲连续性
+# 单次拉取媒体字节数上限 (4MB)
 VOD_MAX_CHUNK_BYTES = 4 * 1024 * 1024
 
 # ============================================================
@@ -185,6 +185,11 @@ SOCKS5_PROXIES = [
 ]
 
 PRIMARY_PROXIES = [
+    "https://119.28.24.235:3128",       # 香港_1
+    "https://103.86.116.118:443",       # 印度尼西亚_1
+    "https://118.184.140.90:58764",     # 美国_42
+    "https://138.199.35.206:9002",      # 美国_3
+    "https://138.199.35.219:9002",      # 美国_13
     "https://fan.240104.xyz:443",       # HK香港
     "https://fan.226278.xyz:443",       # US美国
     "https://103.86.117.202:443",       # 印尼
@@ -406,7 +411,7 @@ class Spider(BaseSpider):
         try:
             base_list = get_base_proxy_candidates()
             latencies = {}
-            with ThreadPoolExecutor(max_workers=20) as executor:
+            with ThreadPoolExecutor(max_workers=16) as executor:
                 future_to_proxy = {
                     executor.submit(self._test_proxy, proxy): proxy
                     for proxy in base_list
@@ -431,7 +436,12 @@ class Spider(BaseSpider):
         try:
             start = time.time()
             proxies = get_proxies_dict(proxy)
-            resp = self.session.get('https://www.youtube.com/generate_204', proxies=proxies, timeout=4)
+            resp = requests.get(
+                'https://www.youtube.com/generate_204',
+                headers={'User-Agent': self.default_ua},
+                proxies=proxies,
+                timeout=2.5
+            )
             if resp.status_code == 204:
                 return time.time() - start
             return None
@@ -450,7 +460,7 @@ class Spider(BaseSpider):
                 yield p
 
     def request_with_proxy_fallback(self, method, url, preferred_proxy=None, max_proxies=None, **kwargs):
-        kwargs.setdefault('timeout', 8)
+        kwargs.setdefault('timeout', 6)
         headers = kwargs.pop('headers', None) or {}
         req_headers = self.headers.copy()
         req_headers.update(headers)
@@ -622,7 +632,6 @@ class Spider(BaseSpider):
         })
 
         if media_url:
-            # 统一经过 127.0.0.1:9978 本地代理中转（直播走 master，非直播走 vod）
             kind = 'master' if is_live_hls else 'vod'
             play_url = self._cache_hls_url(
                 media_url,
@@ -707,7 +716,7 @@ class Spider(BaseSpider):
 
     def _try_player_api_with_single_proxy(self, video_id, watch_url, proxy, proxies):
         try:
-            resp = self.session.get(watch_url, proxies=proxies, timeout=8)
+            resp = self.session.get(watch_url, proxies=proxies, timeout=6)
             if resp.status_code != 200:
                 return None
             page = resp.text
@@ -756,7 +765,7 @@ class Spider(BaseSpider):
                         json=payload,
                         headers=req_headers,
                         proxies=proxies,
-                        timeout=8
+                        timeout=6
                     )
                     if api_resp.status_code == 200:
                         data = api_resp.json()
@@ -795,7 +804,7 @@ class Spider(BaseSpider):
 
     def _try_page_extract_with_single_proxy(self, watch_url, proxies):
         try:
-            resp = self.session.get(watch_url, proxies=proxies, timeout=8)
+            resp = self.session.get(watch_url, proxies=proxies, timeout=6)
             if resp.status_code == 200:
                 return self._extract_urls_from_page(resp.text)
         except Exception:
@@ -861,7 +870,7 @@ class Spider(BaseSpider):
                     return [200, item.get('content_type', 'image/jpeg'), item.get('content'),
                             {'Cache-Control': 'public, max-age=3600'}]
 
-            resp, _ = self.request_with_proxy_fallback('GET', original_url, timeout=8)
+            resp, _ = self.request_with_proxy_fallback('GET', original_url, timeout=6)
             if resp and resp.status_code == 200:
                 content_type = resp.headers.get('content-type', 'image/jpeg')
                 content = resp.content
@@ -916,7 +925,7 @@ class Spider(BaseSpider):
                 preferred_proxy=preferred_proxy,
                 headers=headers,
                 stream=True,
-                timeout=12
+                timeout=10
             )
             if not resp:
                 debug_log(f"_proxy_hls no resp ({kind}) for {target_url[:80]}")
@@ -965,7 +974,7 @@ class Spider(BaseSpider):
                 'Accept-Ranges': 'bytes',
                 'Cache-Control': 'no-cache',
             }
-            return [200 if resp.status_code in (200, 206) else resp_status_code, mime, body, out_headers]
+            return [200 if resp.status_code in (200, 206) else resp.status_code, mime, body, out_headers]
         except Exception as e:
             debug_log(f"_proxy_hls error ({kind}) vid={item.get('video_id')}:", str(e))
             return [500, 'text/plain', f'Error: {str(e)}']

@@ -29,7 +29,7 @@ TV_LOGO_WATERMARK = "https://seep.eu.org/https://www.maflya.com/MAfly1/pic/alien
 # ============================================================
 # ⚙️ 功能开关配置：S5 代理总开关 (True 为开启，False 为完全关闭)
 # ============================================================
-USE_SOCKS5 = True
+USE_SOCKS5 = False
 
 # 单次拉取媒体字节数上限 (4MB)
 VOD_MAX_CHUNK_BYTES = 4 * 1024 * 1024

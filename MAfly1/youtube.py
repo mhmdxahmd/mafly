@@ -179,6 +179,7 @@ CHANNEL_GROUPS = {
 # ============================================================
 # 🌐 YouTube 代理配置（全量显式展开 SOCKS5 与所有备用代理）
 # ============================================================
+
 SOCKS5_PROXIES = [
     "socks5://u8628475611:3e6nK5ESpJmSZ5sK@45.192.242.201:8888",
     "socks5://tvbox:a7dfcfd0372536bd@145.239.65.119:20137",
@@ -343,9 +344,48 @@ BACKUP_PROXIES = [
 ]
 
 
+REMOTE_PROXY_LIST_URL = "https://live.maflya.com/s5http.txt"
+
+
+def fetch_remote_proxies(url=REMOTE_PROXY_LIST_URL, timeout=6):
+    try:
+        resp = requests.get(
+            url,
+            timeout=timeout,
+            headers={"User-Agent": "Mozilla/5.0 OKTVBox-Spider/1.0"}
+        )
+        if resp.status_code != 200 or not resp.text:
+            return []
+        proxies = []
+        seen = set()
+        for line in resp.text.splitlines():
+            p = line.strip()
+            if not p or p.startswith("#"):
+                continue
+            if not USE_SOCKS5 and p.lower().startswith("socks5"):
+                continue
+            if p not in seen:
+                seen.add(p)
+                proxies.append(p)
+        return proxies
+    except Exception as e:
+        debug_log("fetch_remote_proxies failed:", str(e))
+        return []
+
+
 def get_base_proxy_candidates():
     seen = set()
     candidates = []
+
+    remote_list = fetch_remote_proxies()
+    if remote_list:
+        for p in remote_list:
+            if p not in seen:
+                seen.add(p)
+                candidates.append(p)
+        return candidates
+
+    # 远程拉取失败时的本地兜底列表
     active_s5 = SOCKS5_PROXIES if USE_SOCKS5 else []
     for p in active_s5 + PRIMARY_PROXIES + BACKUP_PROXIES:
         if p and p not in seen:

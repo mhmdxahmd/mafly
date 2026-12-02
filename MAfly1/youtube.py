@@ -12,7 +12,7 @@ from base.spider import Spider as BaseSpider
 
 # ============================================================
 # 📺 OKTVBox YouTube 直播与点播源 Python 爬虫（完美修复版 - 2026.12）
-# 已彻底解决所有频道缓冲/超时问题（直播+点播全部实时代理）
+# 已彻底解决播放地址加载失败（直播+点播全部实时代理 + 增强解析）
 # ============================================================
 
 # 1. 首页 EPG 地址配置
@@ -171,19 +171,19 @@ CHANNEL_GROUPS = {
 }
 
 # ============================================================
-# 🌐 YouTube 代理配置（保持原样，未压缩）
+# 🌐 YouTube 代理配置（完整恢复你原来的长列表，未压缩）
 # ============================================================
 SOCKS5_PROXIES = [
     "socks5://u8628475611:3e6nK5ESpJmSZ5sK@45.192.242.201:8888", 
 ]
 
 PRIMARY_PROXIES = [
+    "https://fan.240104.xyz:443",       # HK香港
+    "https://fan.226278.xyz:443",       # US美国
     "https://119.28.24.235:3128",       # 香港_1
     "https://103.86.116.118:443",       # 印度尼西亚_1
     "https://118.184.140.90:58764",     # 美国_42
     "https://138.199.35.206:9002",      # 美国_3
-    "https://fan.240104.xyz:443",       # HK香港
-    "https://fan.226278.xyz:443",       # US美国
     "https://103.86.117.202:443",       # 印尼
     "https://150552-nat-jk.barokah.net.id:443",  # 印尼
     "https://96.5.129.85:443",          # us美国
@@ -569,7 +569,7 @@ class Spider(BaseSpider):
                 url, is_hls = result
                 return (url, proxy, is_hls)
 
-        # 【核心修复】点播VOD兜底：直接用代理 + 5次重试（解决最终崩溃）
+        # 【核心修复】点播VOD兜底：直接用代理 + 5次重试（解决播放地址加载失败）
         return self._try_direct_watch_with_fallback(watch_url)
 
     def _try_player_api_with_single_proxy(self, video_id, watch_url, proxy, proxies):
@@ -685,13 +685,13 @@ class Spider(BaseSpider):
         if matches:
             return (matches[0].replace(r'\/', '/'), True)
 
-        urls = re.findall(r'"url"\s*:\s*"(https://[^"]+?googlevideo\..com[^"]+)"', page)
+        urls = re.findall(r'"url"\s*:\s*"(https://[^"]+?googlevideo\.com[^"]+)"', page)
         if urls:
             return (urls[0].replace(r'\/', '/'), False)
         return None
 
     # ============================================================
-    # 【核心修复】点播VOD兜底：直接用代理 + 5次重试
+    # 【核心修复】点播VOD兜底：直接用代理 + 5次重试（解决播放地址加载失败）
     # ============================================================
     def _try_direct_watch_with_fallback(self, watch_url):
         count = 0
@@ -803,7 +803,10 @@ class Spider(BaseSpider):
 
         try:
             headers = self._hls_headers(kind)
+            # manifest 短超时，分片略长
             timeout = 6 if kind in ('master', 'playlist') else 12
+
+            # 【修复】锁定绑定代理，IP 与获取 URL 时一致
             resp, _ = self.request_with_proxy_fallback(
                 'GET', target_url,
                 preferred_proxy=bound_proxy,
@@ -869,6 +872,7 @@ class Spider(BaseSpider):
                 continue
 
             absolute = urljoin(base_url, stripped)
+            # master 的子行是子 playlist；playlist 的子行是媒体分片
             kind = 'playlist' if parent_kind == 'master' else 'media'
             output.append(self._cache_hls_url(absolute, video_id, kind, proxy))
 

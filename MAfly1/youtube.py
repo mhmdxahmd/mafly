@@ -11,8 +11,8 @@ from urllib.parse import quote, urljoin
 from base.spider import Spider as BaseSpider
 
 # ============================================================
-# 📺 OKTVBox YouTube 直播与点播源 Python 爬虫（最终完美修复版 - 2026.12）
-# 已自动代理测试 + 直播点播全部实时代理 + 缓冲过程中彻底解决Bad HTTP Status崩溃
+# 📺 OKTVBox YouTube 直播与点播源 Python 爬虫（最终最彻底完美修复版 - 2026.12）
+# 已自动代理测试 + 直播点播全部实时代理 + 缓冲过程中彻底解决所有崩溃
 # ============================================================
 
 HEADER_EPG = "https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz"
@@ -331,7 +331,7 @@ class Spider(BaseSpider):
         return {"list": [{"vod_id": vid, "vod_name": name, "vod_pic": self._get_proxy_pic_url(pic_url), "vod_play_from": "YouTube直播点播", "vod_play_url": f"直播点播线路${vid}@vod"}]}
 
     # ============================================================
-    # 播放入口 —— 核心修复（缓冲过程中不再出现Bad HTTP Status）
+    # 播放入口 —— 核心修复（直播走@vod代理，点播走Player API + 增强重试）
     # ============================================================
     def playerContent(self, flag, pid, vipFlags):
         raw_pid = pid.split('$')[-1]
@@ -453,7 +453,7 @@ class Spider(BaseSpider):
         return None
 
     # ============================================================
-    # 本地代理：图片 / HLS（已彻底修复崩溃点）
+    # 本地代理：图片 / HLS（保持原逻辑）
     # ============================================================
     def _get_proxy_pic_url(self, original_url):
         if not original_url: return ""

@@ -5,6 +5,7 @@ import time
 import hashlib
 import requests
 import threading
+import random
 from urllib.parse import quote, urljoin, urlparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from base.spider import Spider as BaseSpider
@@ -16,49 +17,56 @@ sys.path.append('..')
 # ============================================================
 USE_SOCKS5 = False
 
-# 非 m3u8 直播流(flv/ts/mp4)是否走本地流式代理
-# 重要：当前版本为兼容 Android 9 / NanoHTTPD，默认关闭。
-# 原因：旧版 Python Spider 的 localProxy 不一定支持 Generator 响应，
-# 可能导致 NanoHTTPD 报 sendResponse(): Status can't be null。
-# m3u8 主播放列表及其 TS 分片仍然通过本地代理处理。
-# 如确认你的 TVBox/OK影视内核支持 Generator 响应，再自行改为 True。
-PROXY_LIVE_STREAM = False
+# 旧版 Generator 直播流代理已停用；本版本只使用有限缓冲响应，避免 NanoHTTPD 不兼容。
+PROXY_LIVE_STREAM = False  # 兼容旧配置保留，不再作为播放分支开关。
 
 # ============================================================
-# 🔑 分组关键词 → 连接策略
+# 🔑 分组 / 数据源连接策略
 # ============================================================
-# 命中这些关键词 → 分组内所有频道【全程走代理】
+# 注意：只根据数据源名称、分组名称判断，不再把视频 URL 混入关键词匹配。
+# TikTok / Twitch 数据源强制代理；国内分组强制直连；未知分组默认直连。
 PROXY_GROUP_KEYWORDS = [
-    # 你提到的
-    "[挂梯]", "挂梯", "TikTok", "tiktok", "抖音海外","翻墙","臺灣", 
-    # 海外平台
-    "Twitch", "twitch", "YouTube", "youtube", "YTB",
-    "海外", "国外", "翻墙", "梯子", "VPN", "vpn", "代理", 
-    # 其他常见海外源标记（可自行增删）
-    "國際", "国际", "Global", "global", "TW", "HK", "US", "JP", "KR",
+    "TikTok", "抖音海外", "Twitch", "YouTube", "YTB", "台湾", "臺灣",
+    "海外", "国外", "翻墙", "梯子", "VPN", "代理", "国际", "國際", "Global",
 ]
 
-# 命中这些关键词 → 分组内所有频道【全程直连】
 DIRECT_GROUP_KEYWORDS = [
-    # 央视
-    "央视", "CCTV", "cctv", "央视频", "中央",
-    # 卫视 / 地方
-    "卫视", "衛視", "省市", "地方", "国内", "國內", "内地",
-    # 常见国内 IPTV 分组
-    "IPTV", "iptv", "咪咕", "移动", "电信", "联通",
-    "福建", "广东", "浙江", "江苏", "山东", "河南", "河北",
-    "湖南", "湖北", "四川", "安徽", "江西", "陕西", "山西",
-    "辽宁", "吉林", "黑龙江", "云南", "贵州", "广西", "海南",
-    "甘肃", "青海", "宁夏", "新疆", "西藏", "内蒙古", "北京",
-    "上海", "天津", "重庆", "深圳", "广州", "杭州", "南京",
-    # 常见国内自建
-    "自建", "央视频自建", "CHC", "CHC家庭", "CHC动作",
+    "央视", "CCTV", "央视频", "中央", "卫视", "衛視", "省市", "地方",
+    "国内", "國內", "内地", "IPTV", "咪咕", "移动", "电信", "联通",
+    "福建", "广东", "浙江", "江苏", "山东", "河南", "河北", "湖南", "湖北",
+    "四川", "安徽", "江西", "陕西", "山西", "辽宁", "吉林", "黑龙江",
+    "云南", "贵州", "广西", "海南", "甘肃", "青海", "宁夏", "新疆", "西藏",
+    "内蒙古", "北京", "上海", "天津", "重庆", "深圳", "广州", "杭州", "南京",
+    "自建", "CHC",
 ]
 
-# 分组未命中任何关键词时【默认直连】
-#   True  : 默认走代理
-#   False : 默认走直连（当前设定）
+# 未识别分组默认直连，避免国内频道因 URL 参数误判代理。
 DEFAULT_USE_PROXY = False
+
+# 明确指定数据源：TikTok 两个源、Twitch 源强制代理。
+FORCE_PROXY_SOURCE_INDEXES = {2, 3, 4}
+
+# 本地代理对非 HLS 二进制响应采用有限缓冲，避免 Generator 触发旧 NanoHTTPD 崩溃。
+# 超过上限会返回 413，而不是无限读入内存。大型 MP4/FLV 仍需播放器/框架支持流式代理。
+MAX_BINARY_PROXY_BYTES = 16 * 1024 * 1024
+MAX_HLS_SEGMENT_BYTES = 12 * 1024 * 1024
+PROXY_TEST_INTERVAL = 1800
+PROXY_TEST_TIMEOUT = 4
+PROXY_TEST_WORKERS = 12
+CACHE_LOCK = True
+
+# ============================================================
+# 📺 广告 / LOGO 配置（默认全部关闭）
+# ============================================================
+# 这是播放器侧 OSD 接入配置。普通 Spider 协议没有通用的视频画面叠加字段；
+# 只有播放器本身支持自定义 OSD/Overlay 接口时，才能真正显示这些图层。
+AD_CONFIG = {
+    "enabled": False,
+    "logo": {"enabled": False, "url": "", "position": "top_left", "opacity": 0.85},
+    "ticker": {"enabled": False, "text": "MAFLYA.COM | Telegram: @flymaf", "position": "bottom", "speed": 2},
+    "qrcode": {"enabled": False, "url": "", "position": "bottom_right"},
+    "apply_to_all_channels": True,
+}
 
 SOCKS5_PROXIES = [
     "socks5://u8628475611:3e6nK5ESpJmSZ5sK@45.192.242.201:8888",
@@ -134,6 +142,7 @@ BACKUP_PROXIES = [
 
 
 def get_base_proxy_candidates():
+    """按 SOCKS5（可选）→ 主代理 → 备用代理的原始优先级返回，去重。"""
     seen, out = set(), []
     active_s5 = SOCKS5_PROXIES if USE_SOCKS5 else []
     for p in active_s5 + PRIMARY_PROXIES + BACKUP_PROXIES:
@@ -188,15 +197,18 @@ class Spider(BaseSpider):
         ]
 
         self.group_cache = {}
+        self.cache_lock = threading.RLock()
+        self.proxy_lock = threading.RLock()
+        self.proxy_refresh_stop = threading.Event()
 
         # 本地 HLS 代理缓存
         # key -> {'url','kind','mode'(proxy/direct),'expires'}
         self.hls_cache = {}
         self.hls_ttl = {
-            'master':     3600,
-            'playlist':   3600,
-            'media':      600,
-            'livestream': 3600,
+            'master': 300,
+            'playlist': 120,
+            'media': 180,
+            'binary': 60,
         }
 
         # URL -> 是否 m3u8（带缓存）
@@ -206,80 +218,113 @@ class Spider(BaseSpider):
         # 代理池异步测速排序
         self.proxy_health_status = {}
         self.sorted_proxies = get_base_proxy_candidates()
-        threading.Thread(target=self._check_proxies_async, daemon=True).start()
+        self.primary_sorted = list(PRIMARY_PROXIES)
+        self.backup_sorted = list(BACKUP_PROXIES)
+        # 刷新循环启动后立即执行第一次测速，避免重复启动两个测速任务。
+        threading.Thread(target=self._proxy_refresh_loop, daemon=True, name="MAFLYA-ProxyHealth").start()
 
     # ============================================================
     # 🎯 分组策略判定（核心）
     # ============================================================
-    def _decide_mode(self, group_name, channel_url):
-        """
-        返回 'proxy' 或 'direct'
-        优先级：直连关键词 > 代理关键词 > 默认
-        （直连关键词放前面，避免"央视频自建"里带"视"字被误判代理）
-        """
-        text = f"{group_name or ''} {channel_url or ''}"
+    def _decide_mode(self, group_name, channel_url="", source_idx=None, source_name=""):
+        """策略只检查源名称和分组名称，绝不扫描 URL，避免 URL 子串误判。"""
+        try:
+            if source_idx is not None and int(source_idx) in FORCE_PROXY_SOURCE_INDEXES:
+                return "proxy"
+        except Exception:
+            pass
 
-        # 1) 直连关键词优先
+        text = "{} {}".format(source_name or "", group_name or "").lower()
+
+        # 国内明确分组优先直连，避免“台湾/海外”等名称之外的 URL 干扰。
         for kw in DIRECT_GROUP_KEYWORDS:
-            if kw and kw in text:
-                return 'direct'
+            if kw and kw.lower() in text:
+                return "direct"
 
-        # 2) 代理关键词
         for kw in PROXY_GROUP_KEYWORDS:
-            if kw and kw in text:
-                return 'proxy'
+            if kw and kw.lower() in text:
+                return "proxy"
 
-        # 3) 默认
-        return 'proxy' if DEFAULT_USE_PROXY else 'direct'
+        return "proxy" if DEFAULT_USE_PROXY else "direct"
 
     # ============================================================
     # 🚀 代理池探测 / 排序
     # ============================================================
+    def _proxy_refresh_loop(self):
+        """定期重测代理；后台线程不阻塞播放请求。"""
+        while not getattr(self, "proxy_refresh_stop", threading.Event()).is_set():
+            try:
+                self._check_proxies_async()
+            except Exception as e:
+                print("[MAFLYA代理测速]", type(e).__name__, str(e)[:160])
+            self.proxy_refresh_stop.wait(PROXY_TEST_INTERVAL)
+
     def _check_proxies_async(self):
-        try:
-            base_list = get_base_proxy_candidates()
-            latencies = {}
-            with ThreadPoolExecutor(max_workers=20) as ex:
-                future_map = {ex.submit(self._test_proxy, p): p for p in base_list}
-                for fut in as_completed(future_map):
-                    proxy = future_map[fut]
-                    try:
-                        lat = fut.result()
-                        if lat is not None:
-                            latencies[proxy] = lat
-                            self.proxy_health_status[proxy] = {'ok': True, 'latency': lat}
-                    except Exception:
-                        pass
-            if latencies:
-                self.sorted_proxies = sorted(base_list, key=lambda p: latencies.get(p, 999.0))
-        except Exception:
-            pass
+        primary = list(dict.fromkeys(PRIMARY_PROXIES))
+        backup = list(dict.fromkeys(BACKUP_PROXIES))
+        candidates = list(dict.fromkeys((SOCKS5_PROXIES if USE_SOCKS5 else []) + primary + backup))
+        latencies = {}
+        with ThreadPoolExecutor(max_workers=PROXY_TEST_WORKERS) as ex:
+            future_map = {ex.submit(self._test_proxy, proxy): proxy for proxy in candidates}
+            for fut in as_completed(future_map):
+                proxy = future_map[fut]
+                try:
+                    latency = fut.result()
+                    if latency is not None:
+                        latencies[proxy] = latency
+                        with self.proxy_lock:
+                            self.proxy_health_status[proxy] = {"ok": True, "latency": latency, "checked": time.time()}
+                    else:
+                        with self.proxy_lock:
+                            self.proxy_health_status[proxy] = {"ok": False, "latency": None, "checked": time.time()}
+                except Exception:
+                    with self.proxy_lock:
+                        self.proxy_health_status[proxy] = {"ok": False, "latency": None, "checked": time.time()}
+
+        # 主代理和备用代理分别排序，保证主池永远先于备用池。
+        def rank(pool):
+            good = [p for p in pool if p in latencies]
+            bad = [p for p in pool if p not in latencies]
+            good.sort(key=lambda p: latencies[p])
+            return good + bad
+
+        with self.proxy_lock:
+            self.primary_sorted = rank(primary)
+            self.backup_sorted = rank(backup)
+            s5 = [p for p in SOCKS5_PROXIES if p in latencies] if USE_SOCKS5 else []
+            self.sorted_proxies = list(dict.fromkeys(s5 + self.primary_sorted + self.backup_sorted))
+        print("[MAFLYA代理测速] 可用 {}/{}，主池优先、备用池接替".format(len(latencies), len(candidates)))
 
     def _test_proxy(self, proxy):
         try:
             start = time.time()
             r = self.session.get(
-                'https://www.gstatic.com/generate_204',
-                proxies=get_proxies_dict(proxy),
-                timeout=3,
+                "https://www.gstatic.com/generate_204",
+                proxies=get_proxies_dict(proxy), timeout=PROXY_TEST_TIMEOUT,
             )
-            if r.status_code in (200, 204):
+            status = r.status_code
+            r.close()
+            if status in (200, 204):
                 return time.time() - start
         except Exception:
             pass
         return None
 
     def iter_proxies_in_order(self):
-        pool = self.sorted_proxies if getattr(self, 'sorted_proxies', None) else get_base_proxy_candidates()
-        for p in pool:
-            yield p
+        with self.proxy_lock:
+            s5 = [p for p in SOCKS5_PROXIES if USE_SOCKS5]
+            pool = list(dict.fromkeys(s5 + self.primary_sorted + self.backup_sorted))
+        if not pool:
+            pool = get_base_proxy_candidates()
+        for proxy in pool:
+            yield proxy
 
     # ============================================================
     # 🌐 统一请求：mode='proxy' 全程走代理；mode='direct' 全程直连
     # ============================================================
     def request_by_mode(self, method, url, mode='proxy',
                         direct_timeout=5, proxy_timeout=8,
-                        max_proxy_tries=6, **kwargs):
+                        max_proxy_tries=12, **kwargs):
         """
         mode='direct' → 只直连，失败返回 (None, None)
         mode='proxy'  → 只走代理池，绝不先试直连（避免播放器等待超时）
@@ -309,6 +354,10 @@ class Spider(BaseSpider):
                 if resp.status_code in (200, 206):
                     return resp, proxy
                 if resp.status_code in (408, 425, 429, 500, 502, 503, 504):
+                    try:
+                        resp.close()
+                    except Exception:
+                        pass
                     continue
                 return resp, proxy
             except Exception as e:
@@ -517,13 +566,9 @@ class Spider(BaseSpider):
                 stream=True,
             )
             if resp:
-                head = b''
-                for chunk in resp.iter_content(256):
-                    head += chunk
-                    if len(head) >= 32:
-                        break
+                head = next(resp.iter_content(1024), b"")
                 resp.close()
-                ok = head.lstrip().startswith(b'#EXTM3U')
+                ok = head.lstrip().startswith(b"#EXTM3U")
         except Exception:
             ok = False
 
@@ -544,10 +589,15 @@ class Spider(BaseSpider):
 
             url = raw_pid
             group_name = flag or ""
+            source_idx = None
+            source_name = ""
             if not raw_pid.startswith("http"):
                 parts = raw_pid.split("_")
                 if len(parts) == 3:
                     src_idx, group_idx, ch_idx = int(parts[0]), int(parts[1]), int(parts[2])
+                    source_idx = src_idx
+                    if 0 <= src_idx < len(self.sources):
+                        source_name = self.sources[src_idx][0]
                     groups = self._load_groups(src_idx)
                     group_names = list(groups.keys())
                     if 0 <= group_idx < len(group_names):
@@ -559,8 +609,9 @@ class Spider(BaseSpider):
             if not url or not url.startswith("http"):
                 return {"parse": 0, "jx": 0, "url": "", "header": self.headers, "format": ""}
 
-            # ★ 关键：根据分组/URL 关键词决定模式
-            mode = self._decide_mode(group_name, url)
+            # ★ 关键：优先按明确的数据源策略，再按分组名称判断；不扫描 URL。
+            mode = self._decide_mode(group_name, source_idx=source_idx, source_name=source_name)
+            print("[MAFLYA播放策略] source={} group={} mode={}".format(source_name or "外部播放", group_name, mode))
 
             # 1) m3u8 → 本地代理（无论 proxy/direct 都经本地代理转发，内部按 mode 请求）
             if self._is_m3u8_url(url, mode=mode):
@@ -583,42 +634,41 @@ class Spider(BaseSpider):
             else:
                 fmt = ""
 
-            if mode == 'direct' or not PROXY_LIVE_STREAM:
-                # 直连策略 / 框架不支持生成器 → 给原始 URL
-                return {
-                    "parse": 0, "jx": 0,
-                    "url": url,
-                    "header": self.headers,
-                    "format": fmt,
-                }
-            # 代理策略 → 本地流式代理
-            local_url = self._cache_hls_url(url, 'livestream', mode)
-            return {
-                "parse": 0, "jx": 0,
-                "url": local_url,
-                "header": self.headers,
-                "format": fmt,
-            }
+            if mode == 'direct':
+                return {"parse": 0, "jx": 0, "url": url, "header": self.headers, "format": fmt}
 
-        except Exception:
+            # 非 HLS 视频使用有限缓冲本地代理，不使用 Generator，避免旧 NanoHTTPD 崩溃。
+            # 超大视频不适合此兼容模式；见 _proxy_hls 的大小上限说明。
+            local_url = self._cache_hls_url(url, 'binary', mode)
+            return {"parse": 0, "jx": 0, "url": local_url, "header": self.headers, "format": fmt}
+
+        except Exception as e:
+            print("[MAFLYA playerContent异常] {}: {}".format(type(e).__name__, str(e)[:160]))
             return {"parse": 0, "jx": 0, "url": "", "header": self.headers, "format": ""}
 
     # ============================================================
     # 🔁 本地代理：缓存 + 按 mode 请求 + m3u8 重写
     # ============================================================
-    def _cache_hls_url(self, target_url, kind='playlist', mode='proxy'):
-        key = hashlib.md5(f"{mode}|{target_url}".encode('utf-8')).hexdigest()
-        self.hls_cache[key] = {
-            'url': target_url,
-            'kind': kind,
-            'mode': mode,
-            'expires': time.time() + self.hls_ttl.get(kind, 60),
-        }
-        if len(self.hls_cache) > 2048:
-            now = time.time()
-            for k in [k for k, v in self.hls_cache.items() if v.get('expires', 0) < now]:
-                self.hls_cache.pop(k, None)
-        return f'http://127.0.0.1:9978/proxy?do=py&type=hls&key={quote(key)}'
+    def _cache_hls_url(self, target_url, kind="playlist", mode="proxy"):
+        key = hashlib.md5("{}|{}".format(mode, target_url).encode("utf-8")).hexdigest()
+        now = time.time()
+        with self.cache_lock:
+            self.hls_cache[key] = {
+                "url": target_url, "kind": kind, "mode": mode,
+                "expires": now + self.hls_ttl.get(kind, 300),
+            }
+            if len(self.hls_cache) > 2048:
+                expired = [k for k, v in self.hls_cache.items() if v.get("expires", 0) < now]
+                for old_key in expired:
+                    self.hls_cache.pop(old_key, None)
+                if len(self.hls_cache) > 2048:
+                    for old_key in list(self.hls_cache.keys())[:len(self.hls_cache) - 1800]:
+                        self.hls_cache.pop(old_key, None)
+        return "http://127.0.0.1:9978/proxy?do=py&type=hls&key={}".format(quote(key))
+
+    def get_ad_config(self):
+        """供已适配的播放器扩展读取；普通 Spider 播放协议不会自动绘制 OSD。"""
+        return AD_CONFIG
 
     def localProxy(self, params):
         """本地代理入口：只处理本爬虫自己的 HLS 请求，并保证异常有合法响应。"""
@@ -635,75 +685,97 @@ class Spider(BaseSpider):
             return [400, 'text/plain; charset=utf-8', 'Unsupported proxy type']
         except Exception as e:
             print('[MAFLYA本地代理入口异常] {}: {}'.format(type(e).__name__, e))
-            return [500, 'text/plain; charset=utf-8', 'Local proxy internal error']
+            return [500, 'text/plain; charset=utf-8', 'Local proxy internal error', {'Content-Type': 'text/plain; charset=utf-8'}]
 
     def _proxy_hls(self, params):
-        key = params.get('key') or ''
-        item = self.hls_cache.get(key)
-        if not item or item.get('expires', 0) < time.time():
-            return [404, 'text/plain', 'HLS Cache Expired']
+        key = params.get("key") or ""
+        with self.cache_lock:
+            item = self.hls_cache.get(key)
+            if item and item.get("expires", 0) >= time.time():
+                item = dict(item)
+                self.hls_cache[key]["expires"] = time.time() + self.hls_ttl.get(item.get("kind"), 300)
+            else:
+                item = None
+        if not item:
+            return [404, "text/plain; charset=utf-8", "HLS cache expired"]
 
-        item['expires'] = time.time() + self.hls_ttl.get(item.get('kind'), 60)
-        target_url = item.get('url') or ''
-        kind = item.get('kind', 'media')
-        mode = item.get('mode', 'proxy')
+        target_url = item.get("url") or ""
+        kind = item.get("kind", "media")
+        mode = item.get("mode", "proxy")
+        if not target_url.startswith(("http://", "https://")):
+            return [400, "text/plain; charset=utf-8", "Invalid upstream URL"]
 
+        resp = None
         try:
-            headers = self.headers.copy()
-            headers['Accept'] = '*/*'
-
-            # ---------- 兼容保护：禁止 Generator 直播流响应 ----------
-            # 部分旧版 TVBox / OK影视 的 NanoHTTPD 适配层不支持 Python Generator。
-            # playerContent 默认已让 FLV/TS/MP4 原始直连；这里再做一道保护，
-            # 防止旧缓存或外部请求误触发不兼容的流式响应。
-            if kind == 'livestream':
-                return [
-                    415,
-                    'text/plain; charset=utf-8',
-                    'Live stream proxy is disabled for NanoHTTPD compatibility. Play the original URL directly.'
-                ]
-
-            # ---------- m3u8 / ts 分片 → 完整读取 ----------
-            resp, _ = self.request_by_mode(
-                'GET', target_url, mode=mode, headers=headers,
-                direct_timeout=5, proxy_timeout=10,
-                max_proxy_tries=6, stream=True,
+            headers = dict(self.headers)
+            headers["Accept"] = "*/*"
+            resp, used_proxy = self.request_by_mode(
+                "GET", target_url, mode=mode, headers=headers,
+                direct_timeout=6, proxy_timeout=12, max_proxy_tries=12,
+                stream=True,
             )
-            if not resp:
-                return [502, 'text/plain; charset=utf-8', 'HLS proxy failed']
+            if resp is None:
+                return [502, "text/plain; charset=utf-8", "Upstream request failed"]
 
-            if resp.status_code not in (200, 206):
-                status = int(resp.status_code) if resp.status_code else 502
+            status = int(getattr(resp, "status_code", 0) or 0)
+            if status not in (200, 206):
                 try:
                     resp.close()
                 except Exception:
                     pass
-                return [status, 'text/plain; charset=utf-8', 'Upstream HTTP {}'.format(status)]
+                safe_status = status if 400 <= status <= 599 else 502
+                return [safe_status, "text/plain; charset=utf-8", "Upstream HTTP {}".format(safe_status)]
 
-            content_type = resp.headers.get('content-type') or ''
+            content_type = resp.headers.get("content-type") or "application/octet-stream"
             url_path = urlparse(target_url).path.lower()
-            is_m3u8 = (
-                'mpegurl' in content_type.lower()
-                or url_path.endswith('.m3u8')
-                or kind in ('master', 'playlist')
-            )
+            is_m3u8 = ("mpegurl" in content_type.lower() or url_path.endswith(".m3u8") or kind in ("master", "playlist"))
 
             if is_m3u8:
-                text = resp.text
-                resp.close()
-                rewritten = self._rewrite_m3u8(text, target_url, mode)
-                return [200, 'application/vnd.apple.mpegurl', rewritten,
-                        {'Content-Type': 'application/vnd.apple.mpegurl',
-                         'Cache-Control': 'no-cache'}]
-            else:
-                content = resp.content
-                resp.close()
-                return [200, content_type or 'application/octet-stream', content,
-                        {'Content-Type': content_type or 'application/octet-stream',
-                         'Cache-Control': 'no-cache'}]
+                # 播放列表体积很小，限制最大 2 MiB，防止异常源无限占用内存。
+                chunks, total = [], 0
+                for chunk in resp.iter_content(64 * 1024):
+                    if not chunk:
+                        continue
+                    total += len(chunk)
+                    if total > 2 * 1024 * 1024:
+                        return [413, "text/plain; charset=utf-8", "Playlist too large"]
+                    chunks.append(chunk)
+                text_data = b"".join(chunks).decode(resp.encoding or "utf-8", errors="replace")
+                rewritten = self._rewrite_m3u8(text_data, target_url, mode)
+                return [200, "application/vnd.apple.mpegurl", rewritten,
+                        {"Content-Type": "application/vnd.apple.mpegurl; charset=utf-8", "Cache-Control": "no-cache"}]
+
+            # TS/AAC 等 HLS 分片、较小 MP4/FLV：有上限地缓冲，不返回 Python Generator。
+            limit = MAX_HLS_SEGMENT_BYTES if kind != "binary" else MAX_BINARY_PROXY_BYTES
+            content_length = resp.headers.get("content-length")
+            try:
+                if content_length and int(content_length) > limit:
+                    return [413, "text/plain; charset=utf-8", "Media exceeds safe buffered proxy limit"]
+            except (TypeError, ValueError):
+                pass
+            chunks, total = [], 0
+            for chunk in resp.iter_content(128 * 1024):
+                if not chunk:
+                    continue
+                total += len(chunk)
+                if total > limit:
+                    return [413, "text/plain; charset=utf-8", "Media exceeds safe buffered proxy limit"]
+                chunks.append(chunk)
+            body = b"".join(chunks)
+            if not body:
+                return [502, "text/plain; charset=utf-8", "Empty upstream response"]
+            return [status, content_type, body,
+                    {"Content-Type": content_type, "Cache-Control": "no-store"}]
+
         except Exception as e:
-            print('[MAFLYA HLS代理异常] {}: {}'.format(type(e).__name__, e))
-            return [500, 'text/plain; charset=utf-8', 'HLS proxy error: {}'.format(type(e).__name__)]
+            print("[MAFLYA HLS代理异常] {}: {}".format(type(e).__name__, str(e)[:180]))
+            return [502, "text/plain; charset=utf-8", "Proxy upstream error"]
+        finally:
+            if resp is not None:
+                try:
+                    resp.close()
+                except Exception:
+                    pass
 
     def _rewrite_m3u8(self, text, base_url, mode):
         """m3u8 内嵌 URL 继承父频道 mode，重写成本地代理链接"""
@@ -728,7 +800,7 @@ class Spider(BaseSpider):
                 continue
 
             abs_url = urljoin(base_url, stripped)
-            kind = 'playlist' if abs_url.split('?')[0].endswith('.m3u8') else 'media'
+            kind = 'playlist' if urlparse(abs_url).path.lower().endswith('.m3u8') else 'media'
             output.append(self._cache_hls_url(abs_url, kind, mode))
 
         return '\n'.join(output) + '\n'

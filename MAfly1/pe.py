@@ -21,30 +21,46 @@ USE_SOCKS5 = False
 PROXY_LIVE_STREAM = False  # 兼容旧配置保留，不再作为播放分支开关。
 
 # ============================================================
-# 🔑 分组 / 数据源连接策略
+# 🔑 分组 / 平台连接策略（严格区分国内与海外）
 # ============================================================
-# 注意：只根据数据源名称、分组名称判断，不再把视频 URL 混入关键词匹配。
-# TikTok / Twitch 数据源强制代理；国内分组强制直连；未知分组默认直连。
-PROXY_GROUP_KEYWORDS = [
-    "TikTok", "抖音海外", "Twitch", "YouTube", "YTB", "台湾", "臺灣",
-    "海外", "国外", "翻墙", "梯子", "VPN", "代理", "国际", "國際", "Global",
+# 规则优先级：
+# 1. Twitch 和明确的国内平台/国内频道：强制直连。
+# 2. 明确海外平台（TikTok 国际版、YouTube、Google）：强制代理。
+# 3. 分组名带 [挂梯] / 挂梯：强制代理（但国内平台/国内省台优先直连）。
+# 4. 普通香港/台湾字样不自动代理，只有明确标记 [挂梯] 才代理。
+# 5. 未识别分组默认直连。
+# 注意：不使用 TW/HK/US/JP 等短字符串模糊匹配，也不因 URL 普通字符误判。
+
+INTERNATIONAL_PLATFORM_KEYWORDS = [
+    "tiktok", "抖音国际", "抖音国际版", "国际抖音",
+    "youtube", "youtu.be", "ytb", "google", "谷歌",
 ]
 
-DIRECT_GROUP_KEYWORDS = [
-    "央视", "CCTV", "央视频", "中央", "卫视", "衛視", "省市", "地方",
-    "国内", "國內", "内地", "IPTV", "咪咕", "移动", "电信", "联通",
+DOMESTIC_PLATFORM_KEYWORDS = [
+    "国内抖音", "抖音直播", "抖音平台", "抖音",
+    "快手", "kuaishou", "虎牙", "斗鱼", "酷狗", "来疯", "yy直播", "欢聚",
+    "央视", "cctv", "央视频", "中央", "卫视", "衛視", "省市", "地方",
+    "国内", "國內", "内地", "中国大陆", "中國大陸", "大陆频道", "內地",
+    "iptv", "咪咕", "移动", "电信", "联通", "广电",
     "福建", "广东", "浙江", "江苏", "山东", "河南", "河北", "湖南", "湖北",
     "四川", "安徽", "江西", "陕西", "山西", "辽宁", "吉林", "黑龙江",
     "云南", "贵州", "广西", "海南", "甘肃", "青海", "宁夏", "新疆", "西藏",
     "内蒙古", "北京", "上海", "天津", "重庆", "深圳", "广州", "杭州", "南京",
-    "自建", "CHC",
+    "自建", "chc",
 ]
 
-# 未识别分组默认直连，避免国内频道因 URL 参数误判代理。
-DEFAULT_USE_PROXY = False
+# Twitch 按用户要求始终直连，不属于海外代理平台。
+DIRECT_PLATFORM_KEYWORDS = ["twitch"]
 
-# 明确指定数据源：TikTok 两个源、Twitch 源强制代理。
-FORCE_PROXY_SOURCE_INDEXES = {2, 3, 4}
+# 数据源索引 2、3 是 TikTok 国际直播源；索引 4 是 Twitch，必须直连。
+FORCE_PROXY_SOURCE_INDEXES = {2, 3}
+FORCE_DIRECT_SOURCE_INDEXES = {4}
+
+# 只有明确出现这些海外标识才按海外频道处理；普通“香港/台湾”不自动代理。
+EXPLICIT_PROXY_GROUP_MARKERS = ["[挂梯]", "挂梯", "海外", "国外", "国际", "國際", "翻墙", "翻牆", "梯子", "vpn", "代理"]
+
+# 未识别分组默认直连，确保国内频道不会因为模糊关键词进入代理。
+DEFAULT_USE_PROXY = False
 
 # 本地代理对非 HLS 二进制响应采用有限缓冲，避免 Generator 触发旧 NanoHTTPD 崩溃。
 # 超过上限会返回 413，而不是无限读入内存。大型 MP4/FLV 仍需播放器/框架支持流式代理。
@@ -227,23 +243,54 @@ class Spider(BaseSpider):
     # 🎯 分组策略判定（核心）
     # ============================================================
     def _decide_mode(self, group_name, channel_url="", source_idx=None, source_name=""):
-        """策略只检查源名称和分组名称，绝不扫描 URL，避免 URL 子串误判。"""
+        """严格分类：先看具体分组，再看数据源；国内频道不会被源名称覆盖。"""
+        group = str(group_name or "").strip().lower()
+        source = str(source_name or "").strip().lower()
+
         try:
-            if source_idx is not None and int(source_idx) in FORCE_PROXY_SOURCE_INDEXES:
+            idx = int(source_idx) if source_idx is not None else None
+        except (TypeError, ValueError):
+            idx = None
+
+        # 1) Twitch 永远直连。
+        if idx in FORCE_DIRECT_SOURCE_INDEXES or "twitch" in group or "twitch" in source:
+            return "direct"
+
+        # 2) 具体分组中的国际平台标记优先于普通“抖音”直连词。
+        if any(k in group for k in INTERNATIONAL_PLATFORM_KEYWORDS):
+            return "proxy"
+
+        # 3) 具体分组命中国内平台/省市频道，绝对直连。
+        if any(k in group for k in DOMESTIC_PLATFORM_KEYWORDS):
+            return "direct"
+
+        # 4) 具体分组明确标记挂梯/海外，才代理。
+        if any(k in group for k in EXPLICIT_PROXY_GROUP_MARKERS):
+            return "proxy"
+
+        # 5) 没有具体分组规则时，再参考数据源名称。
+        if any(k in source for k in INTERNATIONAL_PLATFORM_KEYWORDS):
+            return "proxy"
+        if any(k in source for k in DOMESTIC_PLATFORM_KEYWORDS):
+            return "direct"
+        if any(k in source for k in EXPLICIT_PROXY_GROUP_MARKERS):
+            return "proxy"
+
+        # 6) TikTok 两个专用数据源作为兜底；具体国内分组已在前面直连返回。
+        if idx in FORCE_PROXY_SOURCE_INDEXES:
+            return "proxy"
+
+        # 7) URL 只检查明确海外平台域名，不扫描任意 URL 子串。
+        try:
+            host = (urlparse(str(channel_url or "")).hostname or "").lower().rstrip(".")
+            overseas_domains = (
+                "tiktok.com", "tiktokcdn.com", "tiktokv.com", "byteoversea.com",
+                "youtube.com", "youtu.be", "googlevideo.com", "google.com", "googleapis.com",
+            )
+            if any(host == d or host.endswith("." + d) for d in overseas_domains):
                 return "proxy"
         except Exception:
             pass
-
-        text = "{} {}".format(source_name or "", group_name or "").lower()
-
-        # 国内明确分组优先直连，避免“台湾/海外”等名称之外的 URL 干扰。
-        for kw in DIRECT_GROUP_KEYWORDS:
-            if kw and kw.lower() in text:
-                return "direct"
-
-        for kw in PROXY_GROUP_KEYWORDS:
-            if kw and kw.lower() in text:
-                return "proxy"
 
         return "proxy" if DEFAULT_USE_PROXY else "direct"
 
@@ -609,8 +656,9 @@ class Spider(BaseSpider):
             if not url or not url.startswith("http"):
                 return {"parse": 0, "jx": 0, "url": "", "header": self.headers, "format": ""}
 
-            # ★ 关键：优先按明确的数据源策略，再按分组名称判断；不扫描 URL。
-            mode = self._decide_mode(group_name, source_idx=source_idx, source_name=source_name)
+            # ★ 关键：国内平台/频道优先直连；国际平台及明确挂梯分组代理。
+            # URL 仅识别明确海外平台域名，不做 TW/HK 等模糊子串匹配。
+            mode = self._decide_mode(group_name, channel_url=url, source_idx=source_idx, source_name=source_name)
             print("[MAFLYA播放策略] source={} group={} mode={}".format(source_name or "外部播放", group_name, mode))
 
             # 1) m3u8 → 本地代理（无论 proxy/direct 都经本地代理转发，内部按 mode 请求）

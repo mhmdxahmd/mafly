@@ -41,8 +41,8 @@ PROXY_GROUP_KEYWORDS = [
 # 明确不代理的分组关键词（只用于 Twitch 例外）
 FORCE_DIRECT_GROUP_KEYWORDS = ["twitch"]
 
-# 未命中代理关键词一律直连；保留该变量兼容旧代码配置，但固定为 False。
-DEFAULT_USE_PROXY = False
+# 未命中代理关键词一律直连；保留该变量兼容旧代码配置，但固定为 False，True。
+DEFAULT_USE_PROXY = True
 
 # 本地代理对非 HLS 二进制响应采用有限缓冲，避免 Generator 触发旧 NanoHTTPD 崩溃。
 # 超过上限会返回 413，而不是无限读入内存。大型 MP4/FLV 仍需播放器/框架支持流式代理。
@@ -57,7 +57,7 @@ CACHE_LOCK = True
 # 📺 广告 / LOGO 配置（默认全部关闭）
 # ============================================================
 # 这是播放器侧 OSD 接入配置。普通 Spider 协议没有通用的视频画面叠加字段；
-# 只有播放器本身支持自定义 OSD/Overlay 接口时，才能真正显示这些图层。
+# 只有播放器本身支持自定义 OSD/Overlay 接口时，open: True ， close  False才能真正显示这些图层。
 AD_CONFIG = {
     "enabled": False,
     "logo": {"enabled": False, "url": "", "position": "top_left", "opacity": 0.85},

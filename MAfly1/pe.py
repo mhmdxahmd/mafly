@@ -17,7 +17,7 @@ sys.path.append('..')
 # ============================================================
 USE_SOCKS5 = False
 
-# 旧版 Generator 直播流代理已停用；本版本只使用有限缓冲响应，False or True,避免 NanoHTTPD 不兼容。
+# 旧版 Generator 直播流代理已停用；本版本只使用有限缓冲响应，False or True 避免 NanoHTTPD 不兼容。
 PROXY_LIVE_STREAM = True  # 兼容旧配置保留，不再作为播放分支开关。
 
 # ============================================================
@@ -31,22 +31,17 @@ PROXY_LIVE_STREAM = True  # 兼容旧配置保留，不再作为播放分支开�
 # 5. 如需某个组代理，只需在“分组名称”中加入 [挂梯]。
 
 PROXY_GROUP_KEYWORDS = [
-    "[挂梯]", "挂梯","🇭🇰香港频道[挂梯]","🇹🇼台湾频道[挂梯]","🇲🇴澳门频道[挂梯]",
-    "tiktok","TikTok直播",
+    "[挂梯]", "挂梯",
+    "tiktok",
     "youtube", "youtu.be", "ytb",
     "google", "谷歌",
     "海外", "国外", "翻墙", "翻牆", "梯子", "vpn", "代理",
 ]
 
 # 明确不代理的分组关键词（只用于 Twitch 例外）
-FORCE_DIRECT_GROUP_KEYWORDS = ["twitch","央视", "CCTV", "cctv", "央视频", "中央","卫视", "衛視", "省市", "地方", "国内", "國內", "内地","IPTV", "iptv", "咪咕", "移动", "电信", "联通",
-    "福建", "广东", "浙江", "江苏", "山东", "河南", "河北",
-    "湖南", "湖北", "四川", "安徽", "江西", "陕西", "山西",
-    "辽宁", "吉林", "黑龙江", "云南", "贵州", "广西", "海南",
-    "甘肃", "青海", "宁夏", "新疆", "西藏", "内蒙古", "北京",
-    "上海", "天津", "重庆", "深圳", "广州", "杭州", "南京",]
+FORCE_DIRECT_GROUP_KEYWORDS = ["twitch"]
 
-# 未命中代理关键词一律直连；保留该变量兼容旧代码配置，但固定为 False or True。
+# 未命中代理关键词一律直连；保留该变量兼容旧代码配置，但固定为 False。
 DEFAULT_USE_PROXY = False
 
 # 本地代理对非 HLS 二进制响应采用有限缓冲，避免 Generator 触发旧 NanoHTTPD 崩溃。
@@ -602,23 +597,14 @@ class Spider(BaseSpider):
                 return {"parse": 0, "jx": 0, "url": "", "header": self.headers, "format": ""}
 
             # ★ 唯一判断依据：直播分组名称中的代理关键词。
-            # 不允许数据源名称、视频 URL、IP 或频道内容改变分组策略。
+            # 未命中关键词时，必须直接把原始 URL 交给播放器；禁止进入 127.0.0.1 本地代理。
             mode = self._decide_mode(group_name)
             print("[MAFLYA播放策略] group={} mode={}".format(group_name, mode))
 
-            # 1) m3u8 → 本地代理（无论 proxy/direct 都经本地代理转发，内部按 mode 请求）
-            if self._is_m3u8_url(url, mode=mode):
-                local_url = self._cache_hls_url(url, 'master', mode)
-                return {
-                    "parse": 0, "jx": 0,
-                    "url": local_url,
-                    "header": self.headers,
-                    "format": "application/x-mpegURL",
-                }
-
-            # 2) 非 m3u8（flv/ts/mp4 直链直播流）
             path = urlparse(url).path.lower()
-            if path.endswith('.flv'):
+            if path.endswith('.m3u8'):
+                fmt = "application/x-mpegURL"
+            elif path.endswith('.flv'):
                 fmt = "video/x-flv"
             elif path.endswith('.ts'):
                 fmt = "video/mp2t"
@@ -627,12 +613,25 @@ class Spider(BaseSpider):
             else:
                 fmt = ""
 
+            # ★ 关键修复：直连组不做 m3u8 探测、不创建本地代理缓存、不重写分片。
+            # m3u8、TS、MP4、FLV 全部直接返回源站地址。
             if mode == 'direct':
                 return {"parse": 0, "jx": 0, "url": url, "header": self.headers, "format": fmt}
 
-            # 非 HLS 视频使用有限缓冲本地代理，不使用 Generator，避免旧 NanoHTTPD 崩溃。
-            # 超大视频不适合此兼容模式；见 _proxy_hls 的大小上限说明。
-            local_url = self._cache_hls_url(url, 'binary', mode)
+            # 只有明确命中分组代理关键词的频道，才进入本地代理。
+            # 无 .m3u8 后缀的代理源才进行内容探测，识别隐藏扩展名的 HLS。
+            is_m3u8 = self._is_m3u8_url(url, mode='proxy')
+            if is_m3u8:
+                local_url = self._cache_hls_url(url, 'master', 'proxy')
+                return {
+                    "parse": 0, "jx": 0,
+                    "url": local_url,
+                    "header": self.headers,
+                    "format": "application/x-mpegURL",
+                }
+
+            # 代理组的非 HLS 视频使用有限缓冲本地代理，避免不兼容 Generator。
+            local_url = self._cache_hls_url(url, 'binary', 'proxy')
             return {"parse": 0, "jx": 0, "url": local_url, "header": self.headers, "format": fmt}
 
         except Exception as e:

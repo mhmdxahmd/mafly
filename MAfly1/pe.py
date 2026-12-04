@@ -471,8 +471,14 @@ class Spider(BaseSpider):
         # 只注入到解析后的每个组，不把 #EXTM3U 头重复插入频道数据。
         if groups:
             promos = self._promotion_channels()
+            # 每个原有分组都保留宣传频道。
             for group_name in list(groups.keys()):
                 groups[group_name] = [dict(item) for item in promos] + groups[group_name]
+
+            # 另外建立一个独立的宣传分组，和各频道组内的宣传条目并存。
+            # 用户指定的分组名称：✈️TG频道@flymaf
+            promo_group_name = "✈️TG频道@flymaf"
+            groups[promo_group_name] = [dict(item) for item in promos]
         return groups
 
     def _load_groups(self, src_idx):
@@ -864,8 +870,10 @@ class Spider(BaseSpider):
                     pass
 
     def _rewrite_m3u8(self, text, base_url, mode, allow_x_cloud=False):
-        """m3u8 内嵌 URL 继承父频道 mode，重写成本地代理链接"""
+        """重写 HLS 子链接；兼容没有 .m3u8 后缀的子播放列表地址。"""
         output = []
+        next_uri_is_playlist = False
+
         for line in (text or '').splitlines():
             stripped = line.strip()
             if not stripped:
@@ -877,16 +885,32 @@ class Spider(BaseSpider):
                 continue
 
             if stripped.startswith('#'):
+                # EXT-X-STREAM-INF 后面的下一条 URI 一定是子播放列表，
+                # 即使地址没有 .m3u8 扩展名（例如 /163189/hoy）。
+                if stripped.upper().startswith('#EXT-X-STREAM-INF:'):
+                    next_uri_is_playlist = True
+
                 m = re.search(r'URI="([^"]+)"', stripped)
                 if m:
-                    abs_url = urljoin(base_url, m.group(1))
-                    new_url = self._cache_hls_url(abs_url, 'media', mode, allow_x_cloud)
-                    stripped = stripped.replace(m.group(1), new_url)
+                    raw_uri = m.group(1)
+                    abs_url = urljoin(base_url, raw_uri)
+                    tag = stripped.split(':', 1)[0].upper()
+                    if tag in ('#EXT-X-MEDIA', '#EXT-X-I-FRAME-STREAM-INF', '#EXT-X-RENDITION-REPORT'):
+                        uri_kind = 'playlist'
+                    else:
+                        uri_kind = 'media'  # KEY、MAP 等仍由媒体代理处理
+                    new_url = self._cache_hls_url(abs_url, uri_kind, mode, allow_x_cloud)
+                    stripped = stripped.replace(raw_uri, new_url)
                 output.append(stripped)
                 continue
 
             abs_url = urljoin(base_url, stripped)
-            kind = 'playlist' if urlparse(abs_url).path.lower().endswith('.m3u8') else 'media'
+            path = urlparse(abs_url).path.lower()
+            if next_uri_is_playlist or path.endswith('.m3u8'):
+                kind = 'playlist'
+            else:
+                kind = 'media'
             output.append(self._cache_hls_url(abs_url, kind, mode, allow_x_cloud))
+            next_uri_is_playlist = False
 
         return '\n'.join(output) + '\n'

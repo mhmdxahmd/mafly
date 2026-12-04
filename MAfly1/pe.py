@@ -28,10 +28,10 @@ PROXY_LIVE_STREAM = False  # 兼容旧配置保留，不再作为播放分支开
 # 2. 分组名称不包含任何代理关键词 -> 整个分组全部直连。
 # 3. 不检查视频 URL、IP 地址、数据源名称、数据源索引或频道平台名称。
 # 4. Twitch 明确排除，不作为代理关键词；即使分组名称同时包含海外字样也直连。
-# 5. 如需某个组代理，只需在“分组名称”中加入 [挂梯]。
+# 5. 分组命中代理关键词后自动显示“已转发”，无需保留“挂梯”提示。
 
 PROXY_GROUP_KEYWORDS = [
-    "[挂梯]", "挂梯",
+    "[挂梯]", "挂梯", "已转发",
     "tiktok", "抖音国际", "抖音国际版", "国际抖音",
     "youtube", "youtu.be", "ytb",
     "google", "谷歌",
@@ -288,12 +288,11 @@ class Spider(BaseSpider):
     # ============================================================
     def request_by_mode(self, method, url, mode='proxy',
                         direct_timeout=5, proxy_timeout=8,
-                        max_proxy_tries=12, **kwargs):
+                        max_proxy_tries=12, allow_x_cloud=False, **kwargs):
         """
         direct：只请求原始源站。
-        proxy：本地代理启用时，先尝试主代理池、再尝试备用代理池，
-               全部失败后才尝试 X 云端代理。
-               本地代理关闭时，如果 X 云端开启，则直接通过 X API 请求。
+        proxy：先尝试内置代理池。只有 allow_x_cloud=True 的授权源
+               （当前仅 TikTok）在内置代理失败后才允许回退 X 云端。
         """
         headers = kwargs.pop('headers', None) or {}
         req_headers = self.headers.copy()
@@ -310,7 +309,7 @@ class Spider(BaseSpider):
                 return None, None
 
         def request_x_cloud():
-            if not X_CLOUD_PROXY_ENABLED:
+            if not (allow_x_cloud and X_CLOUD_PROXY_ENABLED):
                 return None, None
             api_url = FIRST_BACKUP_PROXY_API + quote(url, safe='')
             api_kwargs = dict(kwargs)
@@ -328,9 +327,17 @@ class Spider(BaseSpider):
                 print('[MAFLYA X云端代理] {}: {}'.format(type(exc).__name__, str(exc)[:120]))
             return None, None
 
-        # 本地代理关闭：不创建/使用 127.0.0.1 播放地址，直接由 X 云端接管。
+        # 本地代理关闭时，不允许非授权源进入 X 云端；授权 TikTok 才可使用 X。
         if not LOCAL_PROXY_ENABLED:
-            return request_x_cloud()
+            if allow_x_cloud:
+                return request_x_cloud()
+            try:
+                direct_kwargs = dict(kwargs)
+                direct_kwargs['timeout'] = direct_timeout
+                direct_kwargs.pop('proxies', None)
+                return self.session.request(method, url, **direct_kwargs), None
+            except Exception:
+                return None, None
 
         # 本地代理开启：先尝试本地 Python 代理所使用的出口代理池。
         # 主代理池和备用代理池分开排序，确保主池全部尝试完才进入备用池。
@@ -359,7 +366,7 @@ class Spider(BaseSpider):
                 print('[MAFLYA本地代理出口] {} 失败：{}'.format(proxy, type(exc).__name__))
                 continue
 
-        # 本地出口全部失败后，才尝试 X 云端备用代理。
+        # 内置代理池全部失败后，仅授权 TikTok 源允许尝试 X 云端。
         cloud_resp, cloud_name = request_x_cloud()
         if cloud_resp is not None:
             return cloud_resp, cloud_name
@@ -399,6 +406,27 @@ class Spider(BaseSpider):
             pass
         return ""
 
+    def _normalize_group_name(self, group_name):
+        """清理需要代理提示的分组名称，统一显示为“已转发”。"""
+        original = str(group_name or "未分组").strip()
+        lower = original.lower()
+        markers = [
+            "[挂梯]", "（挂梯）", "(挂梯)", "挂梯",
+            "[翻墙]", "（翻墙）", "(翻墙)", "翻墙", "翻牆",
+            "[科学上网]", "（科学上网）", "(科学上网)", "科学上网",
+            "[梯子]", "（梯子）", "(梯子)", "梯子",
+            "[vpn]", "（vpn）", "(vpn)", "vpn",
+        ]
+        needs_proxy_label = any(mark.lower() in lower for mark in markers)
+        cleaned = original
+        for mark in markers:
+            cleaned = re.sub(re.escape(mark), "", cleaned, flags=re.IGNORECASE)
+        cleaned = re.sub(r"[\s\-—_·|]+$", "", cleaned).strip()
+        cleaned = re.sub(r"\s+", " ", cleaned)
+        if needs_proxy_label and not cleaned.endswith("已转发"):
+            cleaned = (cleaned + "-已转发") if cleaned else "已转发"
+        return cleaned or "未分组"
+
     def _parse_groups(self, m3u_text):
         groups = {}
         lines = [ln.strip() for ln in m3u_text.splitlines() if not self._should_filter(ln)]
@@ -409,6 +437,7 @@ class Spider(BaseSpider):
                 name = ln.split(",")[-1].strip() if "," in ln else "未知频道"
                 m = re.search(r'group-title="([^"]*)"', ln)
                 group = m.group(1).strip() if m and m.group(1).strip() else "未分组"
+                group = self._normalize_group_name(group)
                 j = i + 1
                 while j < len(lines) and not lines[j].startswith("http"):
                     j += 1
@@ -626,48 +655,31 @@ class Spider(BaseSpider):
             if mode == 'direct':
                 return {"parse": 0, "jx": 0, "url": url, "header": self.headers, "format": fmt}
 
-            # 本地代理关闭时，不输出 127.0.0.1 地址。
-            # 代理组直接把完整原始 URL 编码后交给 X 云端代理。
-            # 注意：如果源是 HLS，X Worker 必须支持重写 m3u8 内的子播放列表、
-            # TS 分片及 KEY 地址；否则需保持 LOCAL_PROXY_ENABLED=True。
+            # TikTok 是唯一获得 X 云端授权的来源；其他源一律禁止请求 X 云端。
+            host = (urlparse(url).hostname or "").lower()
+            is_tiktok = (
+                "tiktok" in host or "tiktokcdn" in host
+                or "tiktok" in str(group_name or "").lower()
+                or "抖音国际" in str(group_name or "")
+            )
+            allow_x_cloud = bool(is_tiktok and X_CLOUD_PROXY_ENABLED)
+
+            # 本地代理关闭时：TikTok 才可走授权 X 云端；其他来源直接返回源地址。
             if not LOCAL_PROXY_ENABLED:
-                if X_CLOUD_PROXY_ENABLED:
+                if allow_x_cloud:
                     cloud_url = FIRST_BACKUP_PROXY_API + quote(url, safe='')
-                    return {
-                        "parse": 0, "jx": 0,
-                        "url": cloud_url,
-                        "header": self.headers,
-                        "format": fmt,
-                    }
-                # 两个出口都关闭时回退原始地址直连。
-                return {"parse": 0, "jx": 0, "url": url, "header": self.headers, "format": fmt}
+                    return {"parse": 0, "jx": 0, "url": cloud_url,
+                            "header": self.headers, "format": fmt}
+                return {"parse": 0, "jx": 0, "url": url,
+                        "header": self.headers, "format": fmt}
 
-            # 本地代理开启：只有明确命中分组代理关键词的频道才进入代理处理。
-            # 重要兼容规则：当前 Spider localProxy 接口返回的是完整 body，
-            # 并不具备可靠的持续 InputStream 回传能力。因此 FLV 直播和无扩展名
-            # 的未知流地址不能交给本地有限缓冲代理，否则容易卡住、超时或触发内存问题。
-            # 这两类地址优先交给 X 云端代理，由 Worker 负责真正的流式透传；
-            # 若 X 云端关闭，则退回原始源站直连，绝不再用本地缓冲冒险。
+            # 无论是否有扩展名，都探测真实响应内容。
+            # 香港 /163189/hoy 实际返回 #EXTM3U，因此应走内置 HLS 代理并重写子链接。
             is_flv = path.endswith('.flv') or 'video/x-flv' in fmt.lower()
-            has_known_format = any(path.endswith(ext) for ext in ('.m3u8', '.ts', '.mp4', '.aac', '.mp3'))
-            is_m3u8 = self._is_m3u8_url(url, mode='proxy') if not is_flv and has_known_format else False
-
-            if is_flv or (not has_known_format and not is_m3u8):
-                if X_CLOUD_PROXY_ENABLED:
-                    cloud_url = FIRST_BACKUP_PROXY_API + quote(url, safe='')
-                    print('[MAFLYA播放策略] FLV/未知格式使用 X 云端流式代理：{}'.format(urlparse(url).netloc))
-                    return {
-                        "parse": 0, "jx": 0,
-                        "url": cloud_url,
-                        "header": self.headers,
-                        "format": "video/x-flv" if is_flv else fmt,
-                    }
-                print('[MAFLYA播放策略] FLV/未知格式：X云端关闭，退回源站直连')
-                return {"parse": 0, "jx": 0, "url": url, "header": self.headers,
-                        "format": "video/x-flv" if is_flv else fmt}
+            is_m3u8 = False if is_flv else self._is_m3u8_url(url, mode='proxy')
 
             if is_m3u8:
-                local_url = self._cache_hls_url(url, 'master', 'proxy')
+                local_url = self._cache_hls_url(url, 'master', 'proxy', allow_x_cloud)
                 return {
                     "parse": 0, "jx": 0,
                     "url": local_url,
@@ -675,10 +687,15 @@ class Spider(BaseSpider):
                     "format": "application/x-mpegURL",
                 }
 
-            # 只有已知且非持续直播的有限媒体类型才允许走本地缓冲代理。
-            # FLV 和无扩展名未知流已在上方转交云端/直连，不会进入 16MiB 缓冲。
-            local_url = self._cache_hls_url(url, 'binary', 'proxy')
-            return {"parse": 0, "jx": 0, "url": local_url, "header": self.headers, "format": fmt}
+            # FLV（包括 TikTok）和非 HLS 无扩展名流也先进入内置代理。
+            # 只有 TikTok 的本地上游请求失败时，request_by_mode 才允许 X 云端接管。
+            # 普通香港/台湾源永远不会向 X 云端发送请求。
+            local_kind = 'binary'
+            local_url = self._cache_hls_url(url, local_kind, 'proxy', allow_x_cloud)
+            print('[MAFLYA播放策略] 内置代理优先；X备用授权={}'.format('TikTok' if allow_x_cloud else '关闭'))
+            return {"parse": 0, "jx": 0, "url": local_url,
+                    "header": self.headers,
+                    "format": "video/x-flv" if is_flv else fmt}
 
         except Exception as e:
             print("[MAFLYA playerContent异常] {}: {}".format(type(e).__name__, str(e)[:160]))
@@ -687,12 +704,13 @@ class Spider(BaseSpider):
     # ============================================================
     # 🔁 本地代理：缓存 + 按 mode 请求 + m3u8 重写
     # ============================================================
-    def _cache_hls_url(self, target_url, kind="playlist", mode="proxy"):
+    def _cache_hls_url(self, target_url, kind="playlist", mode="proxy", allow_x_cloud=False):
         key = hashlib.md5("{}|{}".format(mode, target_url).encode("utf-8")).hexdigest()
         now = time.time()
         with self.cache_lock:
             self.hls_cache[key] = {
                 "url": target_url, "kind": kind, "mode": mode,
+                "allow_x_cloud": bool(allow_x_cloud),
                 "expires": now + self.hls_ttl.get(kind, 300),
             }
             if len(self.hls_cache) > 2048:
@@ -752,6 +770,7 @@ class Spider(BaseSpider):
             resp, used_proxy = self.request_by_mode(
                 "GET", target_url, mode=mode, headers=headers,
                 direct_timeout=6, proxy_timeout=12, max_proxy_tries=12,
+                allow_x_cloud=bool(item.get("allow_x_cloud", False)),
                 stream=True,
             )
             if resp is None:
@@ -781,7 +800,7 @@ class Spider(BaseSpider):
                         return [413, "text/plain; charset=utf-8", "Playlist too large"]
                     chunks.append(chunk)
                 text_data = b"".join(chunks).decode(resp.encoding or "utf-8", errors="replace")
-                rewritten = self._rewrite_m3u8(text_data, target_url, mode)
+                rewritten = self._rewrite_m3u8(text_data, target_url, mode, bool(item.get("allow_x_cloud", False)))
                 return [200, "application/vnd.apple.mpegurl", rewritten,
                         {"Content-Type": "application/vnd.apple.mpegurl; charset=utf-8", "Cache-Control": "no-cache"}]
 
@@ -817,7 +836,7 @@ class Spider(BaseSpider):
                 except Exception:
                     pass
 
-    def _rewrite_m3u8(self, text, base_url, mode):
+    def _rewrite_m3u8(self, text, base_url, mode, allow_x_cloud=False):
         """m3u8 内嵌 URL 继承父频道 mode，重写成本地代理链接"""
         output = []
         for line in (text or '').splitlines():
@@ -834,13 +853,13 @@ class Spider(BaseSpider):
                 m = re.search(r'URI="([^"]+)"', stripped)
                 if m:
                     abs_url = urljoin(base_url, m.group(1))
-                    new_url = self._cache_hls_url(abs_url, 'media', mode)
+                    new_url = self._cache_hls_url(abs_url, 'media', mode, allow_x_cloud)
                     stripped = stripped.replace(m.group(1), new_url)
                 output.append(stripped)
                 continue
 
             abs_url = urljoin(base_url, stripped)
             kind = 'playlist' if urlparse(abs_url).path.lower().endswith('.m3u8') else 'media'
-            output.append(self._cache_hls_url(abs_url, kind, mode))
+            output.append(self._cache_hls_url(abs_url, kind, mode, allow_x_cloud))
 
         return '\n'.join(output) + '\n'

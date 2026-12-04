@@ -17,7 +17,7 @@ sys.path.append('..')
 # ============================================================
 USE_SOCKS5 = False
 
-# 旧版 Generator 直播流代理已停用；本版本只使用有限缓冲响应，False or True 避免 NanoHTTPD 不兼容。
+# 旧版 Generator 直播流代理已停用True；本版本只使用有限缓冲响应，避免 NanoHTTPD 不兼容。
 PROXY_LIVE_STREAM = True  # 兼容旧配置保留，不再作为播放分支开关。
 
 # ============================================================
@@ -32,7 +32,7 @@ PROXY_LIVE_STREAM = True  # 兼容旧配置保留，不再作为播放分支开�
 
 PROXY_GROUP_KEYWORDS = [
     "[挂梯]", "挂梯",
-    "tiktok",
+    "tiktok", "抖音国际", "抖音国际版", "国际抖音",
     "youtube", "youtu.be", "ytb",
     "google", "谷歌",
     "海外", "国外", "翻墙", "翻牆", "梯子", "vpn", "代理",
@@ -41,7 +41,7 @@ PROXY_GROUP_KEYWORDS = [
 # 明确不代理的分组关键词（只用于 Twitch 例外）
 FORCE_DIRECT_GROUP_KEYWORDS = ["twitch"]
 
-# 未命中代理关键词一律直连；保留该变量兼容旧代码配置，但固定为 False，True。
+# 未命中代理关键词一律直连；保留该变量兼容旧代码配置，但固定为 False/True。
 DEFAULT_USE_PROXY = True
 
 # 本地代理对非 HLS 二进制响应采用有限缓冲，避免 Generator 触发旧 NanoHTTPD 崩溃。
@@ -57,7 +57,7 @@ CACHE_LOCK = True
 # 📺 广告 / LOGO 配置（默认全部关闭）
 # ============================================================
 # 这是播放器侧 OSD 接入配置。普通 Spider 协议没有通用的视频画面叠加字段；
-# 只有播放器本身支持自定义 OSD/Overlay 接口时，open: True ， close  False才能真正显示这些图层。
+# 只有播放器本身支持自定义 OSD/Overlay 接口时，才能真正显示这些图层。
 AD_CONFIG = {
     "enabled": False,
     "logo": {"enabled": False, "url": "", "position": "top_left", "opacity": 0.85},
@@ -65,6 +65,9 @@ AD_CONFIG = {
     "qrcode": {"enabled": False, "url": "", "position": "bottom_right"},
     "apply_to_all_channels": True,
 }
+
+# 第一备用代理 API：将原始视频源 URL 编码后放在 target 参数中。
+FIRST_BACKUP_PROXY_API = "https://x.maflya.com/api/proxy?target="
 
 SOCKS5_PROXIES = [
     "socks5://u8628475611:3e6nK5ESpJmSZ5sK@45.192.242.201:8888",
@@ -74,19 +77,19 @@ SOCKS5_PROXIES = [
 PRIMARY_PROXIES = [
     "https://fan.240104.xyz:443",       # HK香港
     "https://fan.226278.xyz:443",       # US美国
-     "https://103.97.88.154:443",       # 荷兰_1
-    "https://137.175.22.88:443",       # US美国2
+    "https://103.97.88.154:443",        # 荷兰_1
+    "https://137.175.22.88:443",        # US美国2
 ]
 
 BACKUP_PROXIES = [
-    "https://102.244.78.61:8086",     # 喀麦隆-02
-    "https://24.142.229.178:8090 ",      # 美国_3
+    "https://102.244.78.61:8086",       # 喀麦隆-02
+    "https://24.142.229.178:8090",      # 美国_3
     "https://138.199.35.219:9002",      # 美国_13
 ]
 
 
 def get_base_proxy_candidates():
-    """按 SOCKS5（可选）→ 主代理 → 备用代理的原始优先级返回，去重。"""
+    """按 SOCKS5（可选）→ 主代理 → 备用代理的顺序返回；x.maflya.com API 在 request_by_mode 内优先尝试。"""
     seen, out = set(), []
     active_s5 = SOCKS5_PROXIES if USE_SOCKS5 else []
     for p in active_s5 + PRIMARY_PROXIES + BACKUP_PROXIES:
@@ -118,7 +121,7 @@ class Spider(BaseSpider):
         self.sources = [
             ("IPTV直播", "https://jsnzkpg4.pages.dev/https://iptv.445569.xyz/live.m3u"),
             ("央视频自建", "https://jsnzkpg4.pages.dev/https://yshipin.pages.dev/live.m3u"),
-            ("TikTok直播源[免翻]", "https://x.maflya.com/api/proxy?target=https://tiktok.445569.xyz/live.m3u"),
+            ("TikTok直播源[免翻]", "https://tiktok.445569.xyz/live.m3u"),
             ("TikTok直播源[免翻1]", "https://cf.subcf.kdns.fr/api/proxy?target=https://tiktok.445569.xyz/live.m3u"),
             ("Twitch直播源", "https://jsnzkpg4.pages.dev/https://twitch.445569.xyz/live.m3u"),
             ("咖啡体育直播", "https://jsnzkpg4.pages.dev/https://jsnzkpg.de5.net/all.m3u"),
@@ -138,6 +141,11 @@ class Spider(BaseSpider):
             ("说球帝体育直播", "https://jsnzkpg4.pages.dev/https://stymei13.pages.dev/live.m3u"),
             ("海星体育直播", "https://jsnzkpg4.pages.dev/https://stymei14.pages.dev/live.m3u"),
             ("U球体育直播", "https://jsnzkpg4.pages.dev/https://stymei15.pages.dev/live.m3u"),
+            ("球迷会体育直播", "https://jsnzkpg4.pages.dev/https://stymei16.pages.dev/live.m3u"),
+            ("环球体育直播", "https://jsnzkpg4.pages.dev/https://stymei17.pages.dev/live.m3u"),
+            ("198体育直播", "https://jsnzkpg4.pages.dev/https://stymei18.pages.dev/live.m3u"),
+            ("360吧体育直播", "https://jsnzkpg4.pages.dev/https://stymei19.pages.dev/live.m3u"),
+            ("嗨球体育直播", "https://jsnzkpg4.pages.dev/https://stymei20.pages.dev/live.m3u"),
         ]
 
         self.group_cache = {}
@@ -265,7 +273,8 @@ class Spider(BaseSpider):
                         max_proxy_tries=12, **kwargs):
         """
         mode='direct' → 只直连，失败返回 (None, None)
-        mode='proxy'  → 只走代理池，绝不先试直连（避免播放器等待超时）
+        mode='proxy'  → 第一优先使用 x.maflya.com 流式代理 API；失败后依次尝试主代理池、备用代理池。
+        所有代理请求保留 stream=True，交由上层按播放列表/分片处理。
         """
         headers = kwargs.pop('headers', None) or {}
         req_headers = self.headers.copy()
@@ -275,29 +284,53 @@ class Spider(BaseSpider):
         if mode == 'direct':
             try:
                 kwargs['timeout'] = direct_timeout
+                kwargs.pop('proxies', None)
                 resp = self.session.request(method, url, **kwargs)
                 return resp, None
             except Exception:
                 return None, None
 
-        # mode == 'proxy'
+        # 第一备份：通过 x.maflya.com 转发原始目标 URL。
+        # target 使用完整 URL 编码，避免目标地址自身的 ? / & 被误解析为外层参数。
         last_exc = None
-        for i, proxy in enumerate(self.iter_proxies_in_order()):
-            if i >= max_proxy_tries:
-                break
-            kwargs['timeout'] = proxy_timeout
-            kwargs['proxies'] = get_proxies_dict(proxy)
+        api_url = FIRST_BACKUP_PROXY_API + quote(url, safe='')
+        api_kwargs = dict(kwargs)
+        api_kwargs['timeout'] = (6, proxy_timeout)
+        api_kwargs.pop('proxies', None)
+        try:
+            api_resp = self.session.request(method, api_url, **api_kwargs)
+            if api_resp.status_code in (200, 206):
+                return api_resp, 'x.maflya.com/api/proxy'
+            last_status = api_resp.status_code
             try:
-                resp = self.session.request(method, url, **kwargs)
+                api_resp.close()
+            except Exception:
+                pass
+            print('[MAFLYA第一备用代理] HTTP {}，切换代理池'.format(last_status))
+        except Exception as e:
+            last_exc = e
+            print('[MAFLYA第一备用代理] {}，切换代理池'.format(type(e).__name__))
+
+        # 第二阶段：主代理池全部尝试，再进入备用代理池；max_proxy_tries 不再截断短列表。
+        pool = list(self.iter_proxies_in_order())
+        if max_proxy_tries and max_proxy_tries > 0:
+            # 当前新配置只有 4 个主代理 + 3 个备用代理，全部尝试。
+            pool = pool[:max(max_proxy_tries, len(PRIMARY_PROXIES) + len(BACKUP_PROXIES))]
+        for proxy in pool:
+            try:
+                proxy_kwargs = dict(kwargs)
+                proxy_kwargs['timeout'] = (6, proxy_timeout)
+                proxy_kwargs['proxies'] = get_proxies_dict(proxy)
+                resp = self.session.request(method, url, **proxy_kwargs)
                 if resp.status_code in (200, 206):
                     return resp, proxy
-                if resp.status_code in (408, 425, 429, 500, 502, 503, 504):
-                    try:
-                        resp.close()
-                    except Exception:
-                        pass
-                    continue
-                return resp, proxy
+                status = resp.status_code
+                try:
+                    resp.close()
+                except Exception:
+                    pass
+                if status not in (408, 425, 429, 500, 502, 503, 504):
+                    return None, proxy
             except Exception as e:
                 last_exc = e
                 continue

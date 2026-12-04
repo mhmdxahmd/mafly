@@ -164,6 +164,11 @@ class Spider(BaseSpider):
             ("说球帝体育直播", "https://jsnzkpg4.pages.dev/https://stymei13.pages.dev/live.m3u"),
             ("海星体育直播", "https://jsnzkpg4.pages.dev/https://stymei14.pages.dev/live.m3u"),
             ("U球体育直播", "https://jsnzkpg4.pages.dev/https://stymei15.pages.dev/live.m3u"),
+            ("球迷会体育直播", "https://jsnzkpg4.pages.dev/https://stymei16.pages.dev/live.m3u"),
+            ("环球体育直播", "https://jsnzkpg4.pages.dev/https://stymei17.pages.dev/live.m3u"),
+            ("198体育直播", "https://jsnzkpg4.pages.dev/https://stymei18.pages.dev/live.m3u"),
+            ("360吧体育直播", "https://jsnzkpg4.pages.dev/https://stymei19.pages.dev/live.m3u"),
+            ("嗨球体育直播", "https://jsnzkpg4.pages.dev/https://stymei20.pages.dev/live.m3u"),
         ]
 
         self.group_cache = {}
@@ -179,6 +184,7 @@ class Spider(BaseSpider):
             'playlist': 120,
             'media': 180,
             'binary': 60,
+            'auto': 120,
         }
 
         # URL -> 是否 m3u8（带缓存）
@@ -341,8 +347,25 @@ class Spider(BaseSpider):
             except Exception:
                 return None, None
 
-        # 本地代理开启：先尝试本地 Python 代理所使用的出口代理池。
-        # 主代理池和备用代理池分开排序，确保主池全部尝试完才进入备用池。
+        # 本地代理开启时，先用设备当前网络/VPN 直连上游。
+        # 重要：播放器原始地址可通过设备 VPN 播放时，Python 本地代理也应先复用同一网络出口，
+        # 不应一开始就强制经过一组可能不可用的远端代理，否则会出现 127.0.0.1 已建立但最终超时。
+        try:
+            direct_kwargs = dict(kwargs)
+            direct_kwargs['timeout'] = (6, direct_timeout)
+            direct_kwargs.pop('proxies', None)
+            direct_resp = self.session.request(method, url, **direct_kwargs)
+            if direct_resp.status_code in (200, 206):
+                print('[MAFLYA本地代理] 上游通过设备网络/VPN直连成功')
+                return direct_resp, 'device-network'
+            direct_status = direct_resp.status_code
+            direct_resp.close()
+            print('[MAFLYA本地代理] 设备网络/VPN直连返回 HTTP {}，改试内置出口池'.format(direct_status))
+        except Exception as direct_exc:
+            print('[MAFLYA本地代理] 设备网络/VPN直连失败：{}，改试内置出口池'.format(type(direct_exc).__name__))
+
+        # 设备网络/VPN 直连失败后，再按主代理池、备用代理池顺序尝试。
+        # 主代理池和备用代理池分开排序，确保主池永远先于备用池。
         last_exc = None
         pool = list(self.iter_proxies_in_order())
         # 不能因为 max_proxy_tries 较小而跳过用户配置的主/备用代理。
@@ -471,14 +494,18 @@ class Spider(BaseSpider):
         # 只注入到解析后的每个组，不把 #EXTM3U 头重复插入频道数据。
         if groups:
             promos = self._promotion_channels()
-            # 每个原有分组都保留宣传频道。
+            # 每个原有分组的宣传频道都放在该组第一位。
             for group_name in list(groups.keys()):
                 groups[group_name] = [dict(item) for item in promos] + groups[group_name]
 
-            # 另外建立一个独立的宣传分组，和各频道组内的宣传条目并存。
-            # 用户指定的分组名称：✈️TG频道@flymaf
+            # 独立宣传分组也放在整个数据源分组列表的最前面，不能排到最后。
+            # 各普通分组内仍然保留宣传频道，独立分组与组内宣传互不替代。
             promo_group_name = "✈️TG频道@flymaf"
-            groups[promo_group_name] = [dict(item) for item in promos]
+            ordered_groups = {promo_group_name: [dict(item) for item in promos]}
+            for group_name, channels in groups.items():
+                if group_name != promo_group_name:
+                    ordered_groups[group_name] = channels
+            groups = ordered_groups
         return groups
 
     def _load_groups(self, src_idx):
@@ -697,7 +724,17 @@ class Spider(BaseSpider):
             )
             allow_x_cloud = bool(is_tiktok and X_CLOUD_PROXY_ENABLED)
 
-            # 本地代理关闭时：TikTok 才可走授权 X 云端；其他来源直接返回源地址。
+            # TikTok 明确直接使用 X 云端授权转发，不再先经过 127.0.0.1 或本地出口池。
+            # 这样避免直播 FLV 被本地有限缓冲读取到结束，导致直播连接超时。
+            if is_tiktok and X_CLOUD_PROXY_ENABLED:
+                cloud_url = FIRST_BACKUP_PROXY_API + quote(url, safe='')
+                print('[MAFLYA播放策略] TikTok 直接使用 X 云端授权转发')
+                return {
+                    "parse": 0, "jx": 0, "url": cloud_url,
+                    "header": self.headers, "format": "video/x-flv" if path.endswith('.flv') else fmt,
+                }
+
+            # 本地代理关闭时：仅授权 TikTok 可走 X 云端；其他来源直接返回源地址。
             if not LOCAL_PROXY_ENABLED:
                 if allow_x_cloud:
                     cloud_url = FIRST_BACKUP_PROXY_API + quote(url, safe='')
@@ -706,29 +743,28 @@ class Spider(BaseSpider):
                 return {"parse": 0, "jx": 0, "url": url,
                         "header": self.headers, "format": fmt}
 
-            # 无论是否有扩展名，都探测真实响应内容。
-            # 香港 /163189/hoy 实际返回 #EXTM3U，因此应走内置 HLS 代理并重写子链接。
+            # 入口只按明确的文件后缀分类；无扩展名地址不能预先当作二进制文件。
+            # 例如香港 /163189/hoy 虽然没有 .m3u8，但上游响应正文是 #EXTM3U。
+            # 这类地址标记为 auto，由本地代理读取响应头和正文前缀后再决定是否重写 HLS。
             is_flv = path.endswith('.flv') or 'video/x-flv' in fmt.lower()
-            is_m3u8 = False if is_flv else self._is_m3u8_url(url, mode='proxy')
+            if path.endswith('.m3u8'):
+                local_kind = 'master'
+                output_fmt = 'application/x-mpegURL'
+            elif path.endswith('.ts'):
+                local_kind = 'media'
+                output_fmt = fmt
+            elif path.endswith(('.flv', '.mp4', '.mp3', '.aac')):
+                local_kind = 'binary'
+                output_fmt = 'video/x-flv' if is_flv else fmt
+            else:
+                local_kind = 'auto'
+                output_fmt = fmt
 
-            if is_m3u8:
-                local_url = self._cache_hls_url(url, 'master', 'proxy', allow_x_cloud)
-                return {
-                    "parse": 0, "jx": 0,
-                    "url": local_url,
-                    "header": self.headers,
-                    "format": "application/x-mpegURL",
-                }
-
-            # FLV（包括 TikTok）和非 HLS 无扩展名流也先进入内置代理。
-            # 只有 TikTok 的本地上游请求失败时，request_by_mode 才允许 X 云端接管。
-            # 普通香港/台湾源永远不会向 X 云端发送请求。
-            local_kind = 'binary'
             local_url = self._cache_hls_url(url, local_kind, 'proxy', allow_x_cloud)
-            print('[MAFLYA播放策略] 内置代理优先；X备用授权={}'.format('TikTok' if allow_x_cloud else '关闭'))
+            print('[MAFLYA播放策略] 内置代理；入口类型={}；X备用授权={}'.format(
+                local_kind, 'TikTok' if allow_x_cloud else '关闭'))
             return {"parse": 0, "jx": 0, "url": local_url,
-                    "header": self.headers,
-                    "format": "video/x-flv" if is_flv else fmt}
+                    "header": self.headers, "format": output_fmt}
 
         except Exception as e:
             print("[MAFLYA playerContent异常] {}: {}".format(type(e).__name__, str(e)[:160]))
@@ -738,7 +774,9 @@ class Spider(BaseSpider):
     # 🔁 本地代理：缓存 + 按 mode 请求 + m3u8 重写
     # ============================================================
     def _cache_hls_url(self, target_url, kind="playlist", mode="proxy", allow_x_cloud=False):
-        key = hashlib.md5("{}|{}".format(mode, target_url).encode("utf-8")).hexdigest()
+        # kind / X 授权标志必须参与缓存键，避免同一 URL 被不同用途注册时互相覆盖。
+        key_source = "{}|{}|{}|{}".format(mode, kind, int(bool(allow_x_cloud)), target_url)
+        key = hashlib.md5(key_source.encode("utf-8")).hexdigest()
         now = time.time()
         with self.cache_lock:
             self.hls_cache[key] = {
@@ -820,25 +858,47 @@ class Spider(BaseSpider):
 
             content_type = resp.headers.get("content-type") or "application/octet-stream"
             url_path = urlparse(target_url).path.lower()
-            is_m3u8 = ("mpegurl" in content_type.lower() or url_path.endswith(".m3u8") or kind in ("master", "playlist"))
+
+            # 先读取响应正文的第一个非空块。无扩展名 HLS（如 /163189/hoy）
+            # 只有看见 #EXTM3U 才能可靠识别，不能只依赖 URL 后缀或服务器 Content-Type。
+            iterator = resp.iter_content(64 * 1024)
+            first_chunk = b""
+            for candidate in iterator:
+                if candidate:
+                    first_chunk = candidate
+                    break
+
+            sniff = first_chunk.lstrip(b"\xef\xbb\xbf\x00\t\r\n ")[:32].upper()
+            is_m3u8 = (
+                "mpegurl" in content_type.lower()
+                or url_path.endswith(".m3u8")
+                or kind in ("master", "playlist")
+                or (kind == "auto" and sniff.startswith(b"#EXTM3U"))
+            )
 
             if is_m3u8:
-                # 播放列表通常很小；放宽至 4 MiB，避免较大的主/子列表被误拒绝。
+                # 播放列表通常很小；首块也要计入总长度，再继续读取剩余内容。
                 chunks, total = [], 0
-                for chunk in resp.iter_content(64 * 1024):
+                if first_chunk:
+                    chunks.append(first_chunk)
+                    total += len(first_chunk)
+                for chunk in iterator:
                     if not chunk:
                         continue
                     total += len(chunk)
                     if total > MAX_PLAYLIST_PROXY_BYTES:
                         return [413, "text/plain; charset=utf-8", "Playlist too large"]
                     chunks.append(chunk)
+                if total > MAX_PLAYLIST_PROXY_BYTES:
+                    return [413, "text/plain; charset=utf-8", "Playlist too large"]
                 text_data = b"".join(chunks).decode(resp.encoding or "utf-8", errors="replace")
                 rewritten = self._rewrite_m3u8(text_data, target_url, mode, bool(item.get("allow_x_cloud", False)))
+                print('[MAFLYA HLS识别] {} -> HLS playlist (kind={}, content-type={})'.format(target_url, kind, content_type))
                 return [200, "application/vnd.apple.mpegurl", rewritten,
                         {"Content-Type": "application/vnd.apple.mpegurl; charset=utf-8", "Cache-Control": "no-cache"}]
 
-            # HLS 分片与 FLV/MP4 仍采用有限缓冲响应；提高上限但不伪装成真正实时流式传输。
-            limit = MAX_HLS_SEGMENT_BYTES if kind != "binary" else MAX_BINARY_PROXY_BYTES
+            # 非播放列表才按媒体文件缓冲；第一个数据块不能丢弃。
+            limit = MAX_BINARY_PROXY_BYTES if kind == "binary" else MAX_HLS_SEGMENT_BYTES
             content_length = resp.headers.get("content-length")
             try:
                 if content_length and int(content_length) > limit:
@@ -846,7 +906,10 @@ class Spider(BaseSpider):
             except (TypeError, ValueError):
                 pass
             chunks, total = [], 0
-            for chunk in resp.iter_content(128 * 1024):
+            if first_chunk:
+                chunks.append(first_chunk)
+                total += len(first_chunk)
+            for chunk in iterator:
                 if not chunk:
                     continue
                 total += len(chunk)

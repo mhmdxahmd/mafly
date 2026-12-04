@@ -32,7 +32,7 @@ PROXY_LIVE_STREAM = True  # 兼容旧配置保留，不再作为播放分支开�
 
 PROXY_GROUP_KEYWORDS = [
     "[挂梯]", "挂梯",
-    "tiktok", "抖音国际", "抖音国际版", "国际抖音",
+    "tiktok", "TikTok直播", "🇭🇰香港频道[挂梯]", "🇹🇼台湾频道[挂梯]",
     "youtube", "youtu.be", "ytb",
     "google", "谷歌",
     "海外", "国外", "翻墙", "翻牆", "梯子", "vpn", "代理",
@@ -119,7 +119,7 @@ class Spider(BaseSpider):
         self.session.headers.update(self.headers)
 
         self.sources = [
-            ("IPTV直播", "https://jsnzkpg4.pages.dev/https://iptv.445569.xyz/live.m3u"),
+            ("IPTV直播", "https://iptv.445569.xyz/live.m3u"),
             ("央视频自建", "https://jsnzkpg4.pages.dev/https://yshipin.pages.dev/live.m3u"),
             ("TikTok直播源[免翻]", "https://tiktok.445569.xyz/live.m3u"),
             ("TikTok直播源[免翻1]", "https://cf.subcf.kdns.fr/api/proxy?target=https://tiktok.445569.xyz/live.m3u"),

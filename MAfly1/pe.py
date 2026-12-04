@@ -61,9 +61,9 @@ CACHE_LOCK = True
 # 这是播放器侧 OSD 接入配置。普通 Spider 协议没有通用的视频画面叠加字段；
 # 只有播放器本身支持自定义 OSD/Overlay 接口时，才能真正显示这些图层。
 AD_CONFIG = {
-    "enabled": False,
+    "enabled": True,
     "logo": {"enabled": False, "url": "", "position": "top_left", "opacity": 0.85},
-    "ticker": {"enabled": False, "text": "MAFLYA.COM | Telegram: @flymaf", "position": "bottom", "speed": 2},
+    "ticker": {"enabled": False, "text": "导航页 www.MAFLYA.COM | 关注 Telegram: @flymaf", "position": "bottom", "speed": 2},
     "qrcode": {"enabled": False, "url": "", "position": "bottom_right"},
     "apply_to_all_channels": True,
 }

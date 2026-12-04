@@ -17,8 +17,8 @@ sys.path.append('..')
 # ============================================================
 USE_SOCKS5 = False
 
-# 旧版 Generator 直播流代理已停用True；本版本只使用有限缓冲响应，避免 NanoHTTPD 不兼容。
-PROXY_LIVE_STREAM = True  # 兼容旧配置保留，不再作为播放分支开关。
+# 旧版 Generator 直播流代理已停用；本版本只使用有限缓冲响应，避免 NanoHTTPD 不兼容。
+PROXY_LIVE_STREAM = False  # 兼容旧配置保留，不再作为播放分支开关。
 
 # ============================================================
 # 🔑 代理策略：只看“直播分组名称”中的代理关键词
@@ -32,7 +32,7 @@ PROXY_LIVE_STREAM = True  # 兼容旧配置保留，不再作为播放分支开�
 
 PROXY_GROUP_KEYWORDS = [
     "[挂梯]", "挂梯",
-    "tiktok", "TikTok直播", "🇭🇰香港频道[挂梯]", "🇹🇼台湾频道[挂梯]",
+    "tiktok", "抖音国际", "抖音国际版", "国际抖音",
     "youtube", "youtu.be", "ytb",
     "google", "谷歌",
     "海外", "国外", "翻墙", "翻牆", "梯子", "vpn", "代理",
@@ -41,8 +41,8 @@ PROXY_GROUP_KEYWORDS = [
 # 明确不代理的分组关键词（只用于 Twitch 例外）
 FORCE_DIRECT_GROUP_KEYWORDS = ["twitch"]
 
-# 未命中代理关键词一律直连；保留该变量兼容旧代码配置，但固定为 False/True。
-DEFAULT_USE_PROXY = True
+# 未命中代理关键词一律直连；保留该变量兼容旧代码配置，但固定为 False。
+DEFAULT_USE_PROXY = False
 
 # 本地代理对非 HLS 二进制响应采用有限缓冲，避免 Generator 触发旧 NanoHTTPD 崩溃。
 # 超过上限会返回 413，而不是无限读入内存。大型 MP4/FLV 仍需播放器/框架支持流式代理。
@@ -68,6 +68,23 @@ AD_CONFIG = {
 
 # 第一备用代理 API：将原始视频源 URL 编码后放在 target 参数中。
 FIRST_BACKUP_PROXY_API = "https://x.maflya.com/api/proxy?target="
+
+# ============================================================
+# 🔘 三个代理开关（默认全部开启）
+# ============================================================
+# 总开关：False 时所有分组都返回原始源地址直连。
+PROXY_ENABLED = True
+
+# 本地代理开关：True 时播放器使用 127.0.0.1:9978，
+# 由 Python 本地代理处理播放列表和分片。
+# False 时不输出 127.0.0.1 地址，代理组直接输出 X 云端代理地址。
+LOCAL_PROXY_ENABLED = True
+
+# X 云端代理开关：True 时允许调用 FIRST_BACKUP_PROXY_API。
+# 本地代理开启时：本地代理池优先，全部失败后才切换 X 云端。
+# 本地代理关闭时：代理组直接使用 X 云端代理地址。
+X_CLOUD_PROXY_ENABLED = True
+
 
 SOCKS5_PROXIES = [
     "socks5://u8628475611:3e6nK5ESpJmSZ5sK@45.192.242.201:8888",
@@ -118,10 +135,14 @@ class Spider(BaseSpider):
         self.session = requests.Session()
         self.session.headers.update(self.headers)
 
+        print("[MAFLYA代理开关] 总开关={} 本地代理={} X云端代理={}".format(
+            PROXY_ENABLED, LOCAL_PROXY_ENABLED, X_CLOUD_PROXY_ENABLED
+        ))
+
         self.sources = [
-            ("IPTV直播", "https://iptv.445569.xyz/live.m3u"),
+            ("IPTV直播", "https://jsnzkpg4.pages.dev/https://iptv.445569.xyz/live.m3u"),
             ("央视频自建", "https://jsnzkpg4.pages.dev/https://yshipin.pages.dev/live.m3u"),
-            ("TikTok直播源[免翻]", "https://tiktok.445569.xyz/live.m3u"),
+            ("TikTok直播源[免翻]", "https://x.maflya.com/api/proxy?target=https://tiktok.445569.xyz/live.m3u"),
             ("TikTok直播源[免翻1]", "https://cf.subcf.kdns.fr/api/proxy?target=https://tiktok.445569.xyz/live.m3u"),
             ("Twitch直播源", "https://jsnzkpg4.pages.dev/https://twitch.445569.xyz/live.m3u"),
             ("咖啡体育直播", "https://jsnzkpg4.pages.dev/https://jsnzkpg.de5.net/all.m3u"),
@@ -141,11 +162,6 @@ class Spider(BaseSpider):
             ("说球帝体育直播", "https://jsnzkpg4.pages.dev/https://stymei13.pages.dev/live.m3u"),
             ("海星体育直播", "https://jsnzkpg4.pages.dev/https://stymei14.pages.dev/live.m3u"),
             ("U球体育直播", "https://jsnzkpg4.pages.dev/https://stymei15.pages.dev/live.m3u"),
-            ("球迷会体育直播", "https://jsnzkpg4.pages.dev/https://stymei16.pages.dev/live.m3u"),
-            ("环球体育直播", "https://jsnzkpg4.pages.dev/https://stymei17.pages.dev/live.m3u"),
-            ("198体育直播", "https://jsnzkpg4.pages.dev/https://stymei18.pages.dev/live.m3u"),
-            ("360吧体育直播", "https://jsnzkpg4.pages.dev/https://stymei19.pages.dev/live.m3u"),
-            ("嗨球体育直播", "https://jsnzkpg4.pages.dev/https://stymei20.pages.dev/live.m3u"),
         ]
 
         self.group_cache = {}
@@ -180,6 +196,8 @@ class Spider(BaseSpider):
     # ============================================================
     def _decide_mode(self, group_name, channel_url="", source_idx=None, source_name=""):
         """只依据分组名称判定：命中代理关键词整组代理，否则整组直连。"""
+        if not PROXY_ENABLED:
+            return "direct"
         group = str(group_name or "").strip().lower()
 
         # Twitch 是用户明确指定的直连平台，不受其他代理词影响。
@@ -272,50 +290,57 @@ class Spider(BaseSpider):
                         direct_timeout=5, proxy_timeout=8,
                         max_proxy_tries=12, **kwargs):
         """
-        mode='direct' → 只直连，失败返回 (None, None)
-        mode='proxy'  → 第一优先使用 x.maflya.com 流式代理 API；失败后依次尝试主代理池、备用代理池。
-        所有代理请求保留 stream=True，交由上层按播放列表/分片处理。
+        direct：只请求原始源站。
+        proxy：本地代理启用时，先尝试主代理池、再尝试备用代理池，
+               全部失败后才尝试 X 云端代理。
+               本地代理关闭时，如果 X 云端开启，则直接通过 X API 请求。
         """
         headers = kwargs.pop('headers', None) or {}
         req_headers = self.headers.copy()
         req_headers.update(headers)
         kwargs['headers'] = req_headers
 
-        if mode == 'direct':
+        if mode == 'direct' or not PROXY_ENABLED:
             try:
-                kwargs['timeout'] = direct_timeout
-                kwargs.pop('proxies', None)
-                resp = self.session.request(method, url, **kwargs)
-                return resp, None
+                direct_kwargs = dict(kwargs)
+                direct_kwargs['timeout'] = direct_timeout
+                direct_kwargs.pop('proxies', None)
+                return self.session.request(method, url, **direct_kwargs), None
             except Exception:
                 return None, None
 
-        # 第一备份：通过 x.maflya.com 转发原始目标 URL。
-        # target 使用完整 URL 编码，避免目标地址自身的 ? / & 被误解析为外层参数。
-        last_exc = None
-        api_url = FIRST_BACKUP_PROXY_API + quote(url, safe='')
-        api_kwargs = dict(kwargs)
-        api_kwargs['timeout'] = (6, proxy_timeout)
-        api_kwargs.pop('proxies', None)
-        try:
-            api_resp = self.session.request(method, api_url, **api_kwargs)
-            if api_resp.status_code in (200, 206):
-                return api_resp, 'x.maflya.com/api/proxy'
-            last_status = api_resp.status_code
+        def request_x_cloud():
+            if not X_CLOUD_PROXY_ENABLED:
+                return None, None
+            api_url = FIRST_BACKUP_PROXY_API + quote(url, safe='')
+            api_kwargs = dict(kwargs)
+            api_kwargs['timeout'] = (6, proxy_timeout)
+            api_kwargs.pop('proxies', None)
             try:
-                api_resp.close()
-            except Exception:
-                pass
-            print('[MAFLYA第一备用代理] HTTP {}，切换代理池'.format(last_status))
-        except Exception as e:
-            last_exc = e
-            print('[MAFLYA第一备用代理] {}，切换代理池'.format(type(e).__name__))
+                cloud_resp = self.session.request(method, api_url, **api_kwargs)
+                if cloud_resp.status_code in (200, 206):
+                    print('[MAFLYA代理] X云端代理接管成功')
+                    return cloud_resp, 'x.maflya.com/api/proxy'
+                status = cloud_resp.status_code
+                cloud_resp.close()
+                print('[MAFLYA X云端代理] HTTP {}，请求失败'.format(status))
+            except Exception as exc:
+                print('[MAFLYA X云端代理] {}: {}'.format(type(exc).__name__, str(exc)[:120]))
+            return None, None
 
-        # 第二阶段：主代理池全部尝试，再进入备用代理池；max_proxy_tries 不再截断短列表。
+        # 本地代理关闭：不创建/使用 127.0.0.1 播放地址，直接由 X 云端接管。
+        if not LOCAL_PROXY_ENABLED:
+            return request_x_cloud()
+
+        # 本地代理开启：先尝试本地 Python 代理所使用的出口代理池。
+        # 主代理池和备用代理池分开排序，确保主池全部尝试完才进入备用池。
+        last_exc = None
         pool = list(self.iter_proxies_in_order())
+        # 不能因为 max_proxy_tries 较小而跳过用户配置的主/备用代理。
+        minimum_pool_size = len(PRIMARY_PROXIES) + len(BACKUP_PROXIES)
         if max_proxy_tries and max_proxy_tries > 0:
-            # 当前新配置只有 4 个主代理 + 3 个备用代理，全部尝试。
-            pool = pool[:max(max_proxy_tries, len(PRIMARY_PROXIES) + len(BACKUP_PROXIES))]
+            pool = pool[:max(max_proxy_tries, minimum_pool_size)]
+
         for proxy in pool:
             try:
                 proxy_kwargs = dict(kwargs)
@@ -325,18 +350,22 @@ class Spider(BaseSpider):
                 if resp.status_code in (200, 206):
                     return resp, proxy
                 status = resp.status_code
-                try:
-                    resp.close()
-                except Exception:
-                    pass
-                if status not in (408, 425, 429, 500, 502, 503, 504):
-                    return None, proxy
-            except Exception as e:
-                last_exc = e
+                resp.close()
+                print('[MAFLYA本地代理出口] {} 返回 HTTP {}'.format(proxy, status))
+                # 对非临时错误也继续下一个代理，避免某个出口的 403 阻断整个代理组。
+                continue
+            except Exception as exc:
+                last_exc = exc
+                print('[MAFLYA本地代理出口] {} 失败：{}'.format(proxy, type(exc).__name__))
                 continue
 
+        # 本地出口全部失败后，才尝试 X 云端备用代理。
+        cloud_resp, cloud_name = request_x_cloud()
+        if cloud_resp is not None:
+            return cloud_resp, cloud_name
+
         if last_exc:
-            raise last_exc
+            print('[MAFLYA代理] 本地代理池和 X 云端均失败，最后错误：{}'.format(type(last_exc).__name__))
         return None, None
 
     # ============================================================
@@ -597,8 +626,24 @@ class Spider(BaseSpider):
             if mode == 'direct':
                 return {"parse": 0, "jx": 0, "url": url, "header": self.headers, "format": fmt}
 
-            # 只有明确命中分组代理关键词的频道，才进入本地代理。
-            # 无 .m3u8 后缀的代理源才进行内容探测，识别隐藏扩展名的 HLS。
+            # 本地代理关闭时，不输出 127.0.0.1 地址。
+            # 代理组直接把完整原始 URL 编码后交给 X 云端代理。
+            # 注意：如果源是 HLS，X Worker 必须支持重写 m3u8 内的子播放列表、
+            # TS 分片及 KEY 地址；否则需保持 LOCAL_PROXY_ENABLED=True。
+            if not LOCAL_PROXY_ENABLED:
+                if X_CLOUD_PROXY_ENABLED:
+                    cloud_url = FIRST_BACKUP_PROXY_API + quote(url, safe='')
+                    return {
+                        "parse": 0, "jx": 0,
+                        "url": cloud_url,
+                        "header": self.headers,
+                        "format": fmt,
+                    }
+                # 两个出口都关闭时回退原始地址直连。
+                return {"parse": 0, "jx": 0, "url": url, "header": self.headers, "format": fmt}
+
+            # 本地代理开启：只有明确命中分组代理关键词的频道才进入本地代理。
+            # 本地出口池失败后，由 request_by_mode 按设置切换 X 云端代理。
             is_m3u8 = self._is_m3u8_url(url, mode='proxy')
             if is_m3u8:
                 local_url = self._cache_hls_url(url, 'master', 'proxy')
@@ -644,6 +689,8 @@ class Spider(BaseSpider):
     def localProxy(self, params):
         """本地代理入口：只处理本爬虫自己的 HLS 请求，并保证异常有合法响应。"""
         try:
+            if not LOCAL_PROXY_ENABLED:
+                return [503, 'text/plain; charset=utf-8', 'Local proxy is disabled']
             if not isinstance(params, dict):
                 return [400, 'text/plain; charset=utf-8', 'Invalid proxy parameters']
 

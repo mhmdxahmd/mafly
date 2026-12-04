@@ -6,6 +6,7 @@ import hashlib
 import requests
 import threading
 import random
+from datetime import datetime
 from urllib.parse import quote, urljoin, urlparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from base.spider import Spider as BaseSpider
@@ -46,8 +47,9 @@ DEFAULT_USE_PROXY = False
 
 # 本地代理对非 HLS 二进制响应采用有限缓冲，避免 Generator 触发旧 NanoHTTPD 崩溃。
 # 超过上限会返回 413，而不是无限读入内存。大型 MP4/FLV 仍需播放器/框架支持流式代理。
-MAX_BINARY_PROXY_BYTES = 16 * 1024 * 1024
-MAX_HLS_SEGMENT_BYTES = 12 * 1024 * 1024
+MAX_BINARY_PROXY_BYTES = 128 * 1024 * 1024  # 128 MiB：提高较大媒体缓冲上限
+MAX_HLS_SEGMENT_BYTES = 64 * 1024 * 1024    # 64 MiB：提高 HLS 分片缓冲上限
+MAX_PLAYLIST_PROXY_BYTES = 4 * 1024 * 1024   # 4 MiB：播放列表上限
 PROXY_TEST_INTERVAL = 1800
 PROXY_TEST_TIMEOUT = 4
 PROXY_TEST_WORKERS = 12
@@ -427,6 +429,24 @@ class Spider(BaseSpider):
             cleaned = (cleaned + "-已转发") if cleaned else "已转发"
         return cleaned or "未分组"
 
+    def _promotion_channels(self):
+        """每次拉取播放列表时生成当天宣传频道，供所有分组复用。"""
+        current_date = datetime.now().strftime("%Y.%m.%d")
+        return [
+            {
+                "name": "更新时间" + current_date,
+                "url": "https://jsnzkpg4.pages.dev/https://mpimg.cn/view.php/7156505e46d701ce78133f2bf0349d4d.mp4",
+                "pic": "https://epg.112114.xyz/logo/更新时间{}.png".format(current_date),
+                "promo": True,
+            },
+            {
+                "name": "永久官网https://maflya.com",
+                "url": "https://mpimg.cn/view.php/33d9c1521de0e0e9de09ad5d78668564.mp4",
+                "pic": "https://epg.112114.xyz/logo/永久官网https://maflya.com.png",
+                "promo": True,
+            },
+        ]
+
     def _parse_groups(self, m3u_text):
         groups = {}
         lines = [ln.strip() for ln in m3u_text.splitlines() if not self._should_filter(ln)]
@@ -446,6 +466,13 @@ class Spider(BaseSpider):
                     i = j + 1
                     continue
             i += 1
+
+        # 用户要求：每个频道分组的最前面都显示两条宣传频道。
+        # 只注入到解析后的每个组，不把 #EXTM3U 头重复插入频道数据。
+        if groups:
+            promos = self._promotion_channels()
+            for group_name in list(groups.keys()):
+                groups[group_name] = [dict(item) for item in promos] + groups[group_name]
         return groups
 
     def _load_groups(self, src_idx):
@@ -497,7 +524,7 @@ class Spider(BaseSpider):
                 items = [{
                     "vod_id": f"{src_idx}_{group_idx}_{ch_idx}",
                     "vod_name": ch["name"],
-                    "vod_pic": "",
+                    "vod_pic": ch.get("pic", ""),
                     "vod_remarks": group_name,
                 } for ch_idx, ch in enumerate(channels)]
                 return {"list": items, "page": 1, "pagecount": 1,
@@ -560,7 +587,7 @@ class Spider(BaseSpider):
                 return {"list": [{
                     "vod_id": vid,
                     "vod_name": ch["name"],
-                    "vod_pic": "",
+                    "vod_pic": ch.get("pic", ""),
                     "vod_remarks": group_name,
                     "vod_play_from": group_name,
                     "vod_play_url": self._make_channel_entry(src_idx, group_idx, ch_idx, ch),
@@ -769,7 +796,7 @@ class Spider(BaseSpider):
             headers["Accept"] = "*/*"
             resp, used_proxy = self.request_by_mode(
                 "GET", target_url, mode=mode, headers=headers,
-                direct_timeout=6, proxy_timeout=12, max_proxy_tries=12,
+                direct_timeout=10, proxy_timeout=60, max_proxy_tries=12,
                 allow_x_cloud=bool(item.get("allow_x_cloud", False)),
                 stream=True,
             )
@@ -790,13 +817,13 @@ class Spider(BaseSpider):
             is_m3u8 = ("mpegurl" in content_type.lower() or url_path.endswith(".m3u8") or kind in ("master", "playlist"))
 
             if is_m3u8:
-                # 播放列表体积很小，限制最大 2 MiB，防止异常源无限占用内存。
+                # 播放列表通常很小；放宽至 4 MiB，避免较大的主/子列表被误拒绝。
                 chunks, total = [], 0
                 for chunk in resp.iter_content(64 * 1024):
                     if not chunk:
                         continue
                     total += len(chunk)
-                    if total > 2 * 1024 * 1024:
+                    if total > MAX_PLAYLIST_PROXY_BYTES:
                         return [413, "text/plain; charset=utf-8", "Playlist too large"]
                     chunks.append(chunk)
                 text_data = b"".join(chunks).decode(resp.encoding or "utf-8", errors="replace")
@@ -804,7 +831,7 @@ class Spider(BaseSpider):
                 return [200, "application/vnd.apple.mpegurl", rewritten,
                         {"Content-Type": "application/vnd.apple.mpegurl; charset=utf-8", "Cache-Control": "no-cache"}]
 
-            # TS/AAC 等 HLS 分片、较小 MP4/FLV：有上限地缓冲，不返回 Python Generator。
+            # HLS 分片与 FLV/MP4 仍采用有限缓冲响应；提高上限但不伪装成真正实时流式传输。
             limit = MAX_HLS_SEGMENT_BYTES if kind != "binary" else MAX_BINARY_PROXY_BYTES
             content_length = resp.headers.get("content-length")
             try:

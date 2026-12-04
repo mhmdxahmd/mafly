@@ -642,9 +642,30 @@ class Spider(BaseSpider):
                 # 两个出口都关闭时回退原始地址直连。
                 return {"parse": 0, "jx": 0, "url": url, "header": self.headers, "format": fmt}
 
-            # 本地代理开启：只有明确命中分组代理关键词的频道才进入本地代理。
-            # 本地出口池失败后，由 request_by_mode 按设置切换 X 云端代理。
-            is_m3u8 = self._is_m3u8_url(url, mode='proxy')
+            # 本地代理开启：只有明确命中分组代理关键词的频道才进入代理处理。
+            # 重要兼容规则：当前 Spider localProxy 接口返回的是完整 body，
+            # 并不具备可靠的持续 InputStream 回传能力。因此 FLV 直播和无扩展名
+            # 的未知流地址不能交给本地有限缓冲代理，否则容易卡住、超时或触发内存问题。
+            # 这两类地址优先交给 X 云端代理，由 Worker 负责真正的流式透传；
+            # 若 X 云端关闭，则退回原始源站直连，绝不再用本地缓冲冒险。
+            is_flv = path.endswith('.flv') or 'video/x-flv' in fmt.lower()
+            has_known_format = any(path.endswith(ext) for ext in ('.m3u8', '.ts', '.mp4', '.aac', '.mp3'))
+            is_m3u8 = self._is_m3u8_url(url, mode='proxy') if not is_flv and has_known_format else False
+
+            if is_flv or (not has_known_format and not is_m3u8):
+                if X_CLOUD_PROXY_ENABLED:
+                    cloud_url = FIRST_BACKUP_PROXY_API + quote(url, safe='')
+                    print('[MAFLYA播放策略] FLV/未知格式使用 X 云端流式代理：{}'.format(urlparse(url).netloc))
+                    return {
+                        "parse": 0, "jx": 0,
+                        "url": cloud_url,
+                        "header": self.headers,
+                        "format": "video/x-flv" if is_flv else fmt,
+                    }
+                print('[MAFLYA播放策略] FLV/未知格式：X云端关闭，退回源站直连')
+                return {"parse": 0, "jx": 0, "url": url, "header": self.headers,
+                        "format": "video/x-flv" if is_flv else fmt}
+
             if is_m3u8:
                 local_url = self._cache_hls_url(url, 'master', 'proxy')
                 return {
@@ -654,7 +675,8 @@ class Spider(BaseSpider):
                     "format": "application/x-mpegURL",
                 }
 
-            # 代理组的非 HLS 视频使用有限缓冲本地代理，避免不兼容 Generator。
+            # 只有已知且非持续直播的有限媒体类型才允许走本地缓冲代理。
+            # FLV 和无扩展名未知流已在上方转交云端/直连，不会进入 16MiB 缓冲。
             local_url = self._cache_hls_url(url, 'binary', 'proxy')
             return {"parse": 0, "jx": 0, "url": local_url, "header": self.headers, "format": fmt}
 

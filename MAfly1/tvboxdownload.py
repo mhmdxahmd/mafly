@@ -9,7 +9,7 @@ sys.path.append("..")
 from base.spider import Spider
 
 # 替换为你的远程 所有.txt 直链
-REMOTE_TXT_URL = "https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/MAfly1/tvboxdownload.py"
+REMOTE_TXT_URL = "https://jsnzkpg4.pages.dev/https://gh-proxy.com/https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/MAfly1/tvboxdownload.txt"
 CACHE_TTL_SECONDS = 600
 
 

@@ -3,7 +3,7 @@
 //from https://github.com/LancelotRar/free-subs/blob/main/src/liqun-channel-subs
 //by hand whitout autogithubaction becouse 2000min per a/c
 //token need by dynamic 
-//updata upport type:masque:// and  type: mieru//
+//updata upport type:masque:type: mieru
 masque://MHcCAQEEILDMnAuRWvN7UXcHKr6IQW%2BRbZ4aPkGEX76upT%2BUGer9oAoGCCqGSM49AwEHoUQDQgAEeEUzDbUhKb%2Bt4BVI4MAcTEc4%2BDSMgCWxSRgl58Zv7IR1bfF5O2qpXoZEwduMYNUNykYddTV7Lyj11rWhucq3vQ%3D%3D@162.159.199.2:443?public-key=MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r%2B%2Fh4mcG7SxI8tsW8OR1A5tv%2FzCzVbCRRh2t87%2FkxnP6lAy0lkr7qYwu%2Box%2Bk3dr6w%3D%3D&ip=172.16.0.2&ipv6=2606%3A4700%3A110%3A84cf%3A7f89%3Ab048%3A2427%3A5257&network=h2&sni=www.cloudflareaccess.com&udp=1#A利群 | MASQUE | 01
 masque://MHcCAQEEILDMnAuRWvN7UXcHKr6IQW%2BRbZ4aPkGEX76upT%2BUGer9oAoGCCqGSM49AwEHoUQDQgAEeEUzDbUhKb%2Bt4BVI4MAcTEc4%2BDSMgCWxSRgl58Zv7IR1bfF5O2qpXoZEwduMYNUNykYddTV7Lyj11rWhucq3vQ%3D%3D@162.159.199.2:500?public-key=MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r%2B%2Fh4mcG7SxI8tsW8OR1A5tv%2FzCzVbCRRh2t87%2FkxnP6lAy0lkr7qYwu%2Box%2Bk3dr6w%3D%3D&ip=172.16.0.2&ipv6=2606%3A4700%3A110%3A84cf%3A7f89%3Ab048%3A2427%3A5257&network=h2&sni=www.microsoft.com&udp=1#A利群 | MASQUE | 02
 masque://MHcCAQEEILDMnAuRWvN7UXcHKr6IQW%2BRbZ4aPkGEX76upT%2BUGer9oAoGCCqGSM49AwEHoUQDQgAEeEUzDbUhKb%2Bt4BVI4MAcTEc4%2BDSMgCWxSRgl58Zv7IR1bfF5O2qpXoZEwduMYNUNykYddTV7Lyj11rWhucq3vQ%3D%3D@162.159.199.2:1701?public-key=MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r%2B%2Fh4mcG7SxI8tsW8OR1A5tv%2FzCzVbCRRh2t87%2FkxnP6lAy0lkr7qYwu%2Box%2Bk3dr6w%3D%3D&ip=172.16.0.2&ipv6=2606%3A4700%3A110%3A84cf%3A7f89%3Ab048%3A2427%3A5257&network=h2&sni=speed.cloudflare.com&udp=1#A利群 | MASQUE | 03

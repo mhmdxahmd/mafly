@@ -78,14 +78,11 @@
 	  "quickSearch":1,
       "changeable": 0
     },
-	{
-      "key": "玩偶",
-      "name": "💓‍玩偶┃4K💓‍",
-      "type": 3,
-      "api": "csp_AiNewWoggGuard",
-      "searchable": 1,
-	  "quickSearch":1,
-      "changeable": 0
+	 {
+  "key": "⭐Maflya-软件下载",
+  "name": "⭐Maflya-软件下载",
+  "type": 3,
+  "api": "http://seep.eu.org/https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/MAfly1/tvboxdownload.py"
     },
 	{
       "key": "⭐Maflya电视直播集合",

@@ -33,6 +33,10 @@ https://r2.maflya.com/
 
 资源大部分来自  裤佬网盘    
 
+MAFLYA HTTP / SOCKS5 / VPNGate 节点资源库
+
+./MAfly1/HTTPandSocks5-live
+
 推荐好用的梯子 纯纯自己用过才推荐
 请用我的链接注册 我才能拿佣金
 ===  

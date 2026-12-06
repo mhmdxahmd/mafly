@@ -1,0 +1,5 @@
+*vpn_servers
+# VPNGate 可用节点清单（已通过 OpenVPN 握手及出口 TCP 连通性检测）
+# Generated: 2026-12-06T07:40:42.841Z
+# Available: 0 / 97
+#HostName,IP,Score,Ping,Speed,CountryLong,CountryShort,NumVpnSessions,UpTime,TotalUsers,TotalTraffic,LogType,Operator,Message,OpenVPN_ConfigData_Base64

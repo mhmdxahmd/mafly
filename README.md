@@ -35,7 +35,8 @@ https://r2.maflya.com/
 
 MAFLYA HTTP / SOCKS5 / VPNGate 节点资源库
 
-./MAfly1/HTTPandSocks5-live
+| [HTTPandSocks5-live](./MAfly1/HTTPandSocks5-live) | TXT | HTTP、HTTPS、SOCKS5、openvpn 综合节点列表 |
+
 
 推荐好用的梯子 纯纯自己用过才推荐
 请用我的链接注册 我才能拿佣金

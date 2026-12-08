@@ -2630,60 +2630,26 @@ https://live2.hkbtv.cn/live/tv2502.m3u8
 https://live2.hkbtv.cn/live/tv2503.m3u8
 #EXTINF:-1 group-title="🇨🇳海南频道" tvg-name="三亚新闻综合" tvg-logo="https://epg.112114.xyz/logo/%E4%B8%89%E4%BA%9A%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",三亚新闻综合
 http://[2409:8087:5e01:34::21]:6610/ZTE_CMS/00000001000000060000000000000136/index.m3u8?IASHttpSessionId=OTT
-#EXTINF:-1 group-title="台湾频道" tvg-name="CNN" tvg-logo="https://epg.112114.xyz/logo/CNN.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",CNN
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/488932.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="民視 HD" tvg-logo="https://epg.112114.xyz/logo/%E6%B0%91%E8%A6%96%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",民視 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476986.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="霹靂台灣台 HD" tvg-logo="https://epg.112114.xyz/logo/%E9%9C%B9%E9%9D%82%E5%8F%B0%E7%81%A3%E5%8F%B0%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",霹靂台灣台 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/488941.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="台視 HD" tvg-logo="https://epg.112114.xyz/logo/%E5%8F%B0%E8%A6%96%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",台視 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476982.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="中視 HD" tvg-logo="https://epg.112114.xyz/logo/%E4%B8%AD%E8%A6%96%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",中視 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476983.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="大愛 HD" tvg-logo="https://epg.112114.xyz/logo/%E5%A4%A7%E6%84%9B%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",大愛 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/477082.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="人間衛視 HD" tvg-logo="https://epg.112114.xyz/logo/%E4%BA%BA%E9%96%93%E8%A1%9B%E8%A6%96%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",人間衛視 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/488957.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="華視 HD" tvg-logo="https://epg.112114.xyz/logo/%E8%8F%AF%E8%A6%96%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",華視 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476985.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="公共電視 HD" tvg-logo="https://epg.112114.xyz/logo/%E5%85%AC%E5%85%B1%E9%9B%BB%E8%A6%96%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",公共電視 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476984.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="公視台語台 HD" tvg-logo="https://epg.112114.xyz/logo/%E5%85%AC%E8%A6%96%E5%8F%B0%E8%AA%9E%E5%8F%B0%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",公視台語台 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476235.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="Good TV 1台 HD" tvg-logo="https://epg.112114.xyz/logo/Good%20TV%201%E5%8F%B0%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",Good TV 1台 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476227.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="原住民族電視台 HD" tvg-logo="https://epg.112114.xyz/logo/%E5%8E%9F%E4%BD%8F%E6%B0%91%E6%97%8F%E9%9B%BB%E8%A6%96%E5%8F%B0%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",原住民族電視台 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476228.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="客家電視台 HD" tvg-logo="https://epg.112114.xyz/logo/%E5%AE%A2%E5%AE%B6%E9%9B%BB%E8%A6%96%E5%8F%B0%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",客家電視台 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476229.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="BBC Earth" tvg-logo="https://epg.112114.xyz/logo/BBC%20Earth.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",BBC Earth
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/477040.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="DISCOVERY HD" tvg-logo="https://epg.112114.xyz/logo/DISCOVERY%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",DISCOVERY HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476277.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="動物星球 HD" tvg-logo="https://epg.112114.xyz/logo/%E5%8B%95%E7%89%A9%E6%98%9F%E7%90%83%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",動物星球 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/477088.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="旅遊生活頻道 HD" tvg-logo="https://epg.112114.xyz/logo/%E6%97%85%E9%81%8A%E7%94%9F%E6%B4%BB%E9%A0%BB%E9%81%93%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",旅遊生活頻道 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/488939.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="CN 卡通頻道 HD" tvg-logo="https://epg.112114.xyz/logo/CN%20%E5%8D%A1%E9%80%9A%E9%A0%BB%E9%81%93%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",CN 卡通頻道 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476247.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="MOMO親子台 HD" tvg-logo="https://epg.112114.xyz/logo/MOMO%E8%A6%AA%E5%AD%90%E5%8F%B0%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",MOMO親子台 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/477060.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="東森幼幼台 HD" tvg-logo="https://epg.112114.xyz/logo/%E6%9D%B1%E6%A3%AE%E5%B9%BC%E5%B9%BC%E5%8F%B0%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",東森幼幼台 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476246.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="緯來綜合台 HD" tvg-logo="https://epg.112114.xyz/logo/%E7%B7%AF%E4%BE%86%E7%B6%9C%E5%90%88%E5%8F%B0%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",緯來綜合台 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/477086.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="八大第一台 HD" tvg-logo="https://epg.112114.xyz/logo/%E5%85%AB%E5%A4%A7%E7%AC%AC%E4%B8%80%E5%8F%B0%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",八大第一台 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/477071.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="八大綜合台 HD" tvg-logo="https://epg.112114.xyz/logo/%E5%85%AB%E5%A4%A7%E7%B6%9C%E5%90%88%E5%8F%B0%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",八大綜合台 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/477069.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="三立台灣台 HD" tvg-logo="https://epg.112114.xyz/logo/%E4%B8%89%E7%AB%8B%E5%8F%B0%E7%81%A3%E5%8F%B0%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",三立台灣台 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/477050.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="三立都會台 HD" tvg-logo="https://epg.112114.xyz/logo/%E4%B8%89%E7%AB%8B%E9%83%BD%E6%9C%83%E5%8F%B0%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",三立都會台 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476232.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="東森綜合台 HD" tvg-logo="https://epg.112114.xyz/logo/%E6%9D%B1%E6%A3%AE%E7%B6%9C%E5%90%88%E5%8F%B0%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",東森綜合台 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476987.m3u8
-#EXTINF:-1 group-title="台湾频道" tvg-name="超視 HD" tvg-logo="https://epg.112114.xyz/logo/%E8%B6%85%E8%A6%96%20HD.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",超視 HD
-https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476234.m3u8
+#EXTINF:-1 group-title="粤语经典电影电视台" tvg-name="TVB18台" tvg-logo="https://epg.112114.xyz/logo/TVB18%E5%8F%B0.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",TVB18台
+http://ksyun-hdllive.miglass.mi.com/live/7gqwrwz4r299e9kdrhyhudaxm2g7fbc7tn5tu3qumcmattmet6gphmmnf678.flv
+#EXTINF:-1 group-title="粤语经典电影" tvg-name="娱乐新闻台" tvg-logo="https://epg.112114.xyz/logo/%E5%A8%B1%E4%B9%90%E6%96%B0%E9%97%BB%E5%8F%B0.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",娱乐新闻台
+http://ksyun-hdllive.miglass.mi.com/live/83gngy9fajuygjxcu6pmp3mqyt4pg8urk5bqp2vn6d2tx6x2rkawnet2g68h.flv
+#EXTINF:-1 group-title="粤语经典电影" tvg-name="美亚电影台" tvg-logo="https://epg.112114.xyz/logo/%E7%BE%8E%E4%BA%9A%E7%94%B5%E5%BD%B1%E5%8F%B0.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",美亚电影台
+http://ksyun-hdllive.miglass.mi.com/live/22cnz9wywkr8fk2uu79bv5xb7x54dddhbygyezka6epb3ftqw4p47j5k93vt.flv
+#EXTINF:-1 group-title="粤语经典电影" tvg-name="亚视经典剧" tvg-logo="https://epg.112114.xyz/logo/%E4%BA%9A%E8%A7%86%E7%BB%8F%E5%85%B8%E5%89%A7.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",亚视经典剧
+http://ksyun-hdllive.miglass.mi.com/live/vkwnwjnwgmw4dn9ehcu5gek2gbq5hxxwezye7a3w3w8bfgx2yjju9xaknp8p.flv
+#EXTINF:-1 group-title="粤语经典电影" tvg-name="经典电影台" tvg-logo="https://epg.112114.xyz/logo/%E7%BB%8F%E5%85%B8%E7%94%B5%E5%BD%B1%E5%8F%B0.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",经典电影台
+http://ksyun-hdllive.miglass.mi.com/live/acmwb2z3h9p6zfrpx6nzwg83hctznpprv3frawywgrrj64hctj68gu6krj9b.flv
+#EXTINF:-1 group-title="粤语经典电影" tvg-name="千禧经典" tvg-logo="https://epg.112114.xyz/logo/%E5%8D%83%E7%A6%A7%E7%BB%8F%E5%85%B8.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",千禧经典
+http://ksyun-hdllive.miglass.mi.com/live/uemxzduw9uuc9y56jx6ggv5ua6uu3v8jwub7hyb6ktbmpdjz6qe4vpewb5b9.flv
+#EXTINF:-1 group-title="粤语经典电影" tvg-name="TVB处境剧" tvg-logo="https://epg.112114.xyz/logo/TVB%E5%A4%84%E5%A2%83%E5%89%A7.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",TVB处境剧
+http://ksyun-hdllive.miglass.mi.com/live/87667vd4ms3sws6ugwcgaymygprqt6cqg6ysaumphtz93mgm8z4b2xw9y7h6.flv
+#EXTINF:-1 group-title="粤语经典电影" tvg-name="TVB黃金華劇" tvg-logo="https://epg.112114.xyz/logo/TVB%E9%BB%83%E9%87%91%E8%8F%AF%E5%8A%87.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",TVB黃金華劇
+http://ksyun-hdllive.miglass.mi.com/live/wp746d8wv8hf2rgygyxpn488vvqcjhmfcy8gmsa7kpb95v6sewndzrqpa3ue.flv
+#EXTINF:-1 group-title="粤语经典电影" tvg-name="亚视经典剧" tvg-logo="https://epg.112114.xyz/logo/%E4%BA%9A%E8%A7%86%E7%BB%8F%E5%85%B8%E5%89%A7.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",亚视经典剧
+http://ksyun-hdllive.miglass.mi.com/live/vkwnwjnwgmw4dn9ehcu5gek2gbq5hxxwezye7a3w3w8bfgx2yjju9xaknp8p.flv
+#EXTINF:-1 group-title="粤语经典电影" tvg-name="super爱回家" tvg-logo="https://epg.112114.xyz/logo/super%E7%88%B1%E5%9B%9E%E5%AE%B6.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",super爱回家
+http://ksyun-hdllive.miglass.mi.com/live/ua83nn7an5nqvbr8jqwnas6jws7pppp5hjgbfaavn74rbvpwgszzd2gc8ppn.flv
 #EXTINF:-1 group-title="🔮港澳台频道" tvg-name="纬来体育" tvg-logo="https://epg.112114.xyz/logo/%E7%BA%AC%E6%9D%A5%E4%BD%93%E8%82%B2.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",纬来体育
 https://hlsz.yjjcfw.com/live/vl.m3u8?expire=1786948372&sign=2e4a56b89fe644db147552011f972714
 #EXTINF:-1 group-title="🔮港澳台频道" tvg-name="耀才财经" tvg-logo="https://epg.112114.xyz/logo/%E8%80%80%E6%89%8D%E8%B4%A2%E7%BB%8F.png" epg-url="https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz",耀才财经

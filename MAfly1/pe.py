@@ -147,6 +147,7 @@ class Spider(BaseSpider):
             ("TikTok直播源[免翻]", "https://x.maflya.com/api/proxy?target=https://tiktok.445569.xyz/live.m3u"),
             ("TikTok直播源[免翻1]", "https://cf.subcf.kdns.fr/api/proxy?target=https://tiktok.445569.xyz/live.m3u"),
             ("Twitch直播源", "https://jsnzkpg4.pages.dev/https://twitch.445569.xyz/live.m3u"),
+            ("9580体育直播", "https://jsnzkpg4.pages.dev/https://9580cc.maflya.com/live.m3u"),
             ("咖啡体育直播", "https://jsnzkpg4.pages.dev/https://jsnzkpg.de5.net/all.m3u"),
             ("大米体育直播", "https://jsnzkpg4.pages.dev/https://stymei.pages.dev/live.m3u"),
             ("88看球直播", "https://jsnzkpg4.pages.dev/https://stymei1.pages.dev/live.m3u"),

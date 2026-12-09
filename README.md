@@ -75,15 +75,15 @@ maflya-iptv
 
 https://gh-proxy.org/https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/MAfly1/mafly.m3u  
 
-MAFly-youtube-iptv直播  -暂时不可用
+MAFly-youtube-iptv直播
 
 https://gh-proxy.org/https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/youtube.m3u
 
-MAFly-youtube-iptv 免翻直播    -暂时不可用
+MAFly-youtube-iptv 免翻直播
 
 https://x.maflya.com/api/proxy?target=https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/youtube.m3u  
 
-MAFly-youtube-免翻直播    -暂时不可用
+MAFly-youtube-免翻直播
 
 https://x.maflya.com/
 

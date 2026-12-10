@@ -1,44 +1,44 @@
 <tv generator-info-name="youtube-live-epg" generator-info-url="https://github.com/your-repo">
-  <channel id="CGTN.yt">
-    <display-name lang="en">CGTN LIVE</display-name>
+  <channel id="chinesestlyjymusic.yt">
+    <display-name lang="en">金庸武俠大戲✚</display-name>
   </channel>
-  <programme channel="CGTN.yt" start="20261210110000 +0000" stop="20261210140000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="chinesestlyjymusic.yt" start="20261210150000 +0000" stop="20261210180000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=DP8Esat08rs</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261210140000 +0000" stop="20261210170000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="chinesestlyjymusic.yt" start="20261210180000 +0000" stop="20261210210000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=DP8Esat08rs</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261210170000 +0000" stop="20261210200000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="chinesestlyjymusic.yt" start="20261210210000 +0000" stop="20261211000000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=DP8Esat08rs</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261210200000 +0000" stop="20261210230000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="chinesestlyjymusic.yt" start="20261211000000 +0000" stop="20261211030000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=DP8Esat08rs</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261210230000 +0000" stop="20261211020000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="chinesestlyjymusic.yt" start="20261211030000 +0000" stop="20261211060000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=DP8Esat08rs</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261211020000 +0000" stop="20261211050000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="chinesestlyjymusic.yt" start="20261211060000 +0000" stop="20261211090000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=DP8Esat08rs</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261211050000 +0000" stop="20261211080000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="chinesestlyjymusic.yt" start="20261211090000 +0000" stop="20261211120000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=DP8Esat08rs</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261211080000 +0000" stop="20261211110000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="chinesestlyjymusic.yt" start="20261211120000 +0000" stop="20261211150000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=DP8Esat08rs</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>

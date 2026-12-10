@@ -1,44 +1,44 @@
 <tv generator-info-name="youtube-live-epg" generator-info-url="https://github.com/your-repo">
-  <channel id="CGTN.yt">
-    <display-name lang="en">CGTN LIVE</display-name>
+  <channel id="UN.yt">
+    <display-name lang="en">United Nations联合国</display-name>
   </channel>
-  <programme channel="CGTN.yt" start="20261210160000 +0000" stop="20261210190000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="UN.yt" start="20261210210000 +0000" stop="20261211000000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=vYRfQo6JMxc</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261210190000 +0000" stop="20261210220000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="UN.yt" start="20261211000000 +0000" stop="20261211030000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=vYRfQo6JMxc</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261210220000 +0000" stop="20261211010000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="UN.yt" start="20261211030000 +0000" stop="20261211060000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=vYRfQo6JMxc</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261211010000 +0000" stop="20261211040000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="UN.yt" start="20261211060000 +0000" stop="20261211090000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=vYRfQo6JMxc</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261211040000 +0000" stop="20261211070000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="UN.yt" start="20261211090000 +0000" stop="20261211120000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=vYRfQo6JMxc</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261211070000 +0000" stop="20261211100000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="UN.yt" start="20261211120000 +0000" stop="20261211150000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=vYRfQo6JMxc</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261211100000 +0000" stop="20261211130000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="UN.yt" start="20261211150000 +0000" stop="20261211180000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=vYRfQo6JMxc</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261211130000 +0000" stop="20261211160000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="UN.yt" start="20261211180000 +0000" stop="20261211210000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=vYRfQo6JMxc</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>

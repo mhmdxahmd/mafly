@@ -229,7 +229,6 @@ SOCKS5_PROXIES = [
 ]
 
 PRIMARY_PROXIES = [
-    "http://192.168.10.2:20171",       # 本地软路由设置为这个IP,优选读取整个代理在往下   
     "https://fan.240104.xyz:443",       # HK香港
     "https://fan.226278.xyz:443",       # US美国
      "https://103.97.88.154:443",       # 荷兰_1

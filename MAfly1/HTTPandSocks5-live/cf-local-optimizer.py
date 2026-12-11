@@ -18,12 +18,13 @@ import urllib.request
 from collections import defaultdict
 
 HOST = 'speed.cloudflare.com'
-PATH = '/__down?bytes=1048576'
-TEST_BYTES = 1024 * 1024
-TIMEOUT = 15
+PATH = '/__down?bytes=99999999'
+TEST_BYTES = 99999999
+TIMEOUT = 25
 CONNECT_TIMEOUT = 6
+SPEED_WINDOW_SECONDS = 10
+MAX_TEST_BYTES = 200 * 1024 * 1024
 MIN_MBPS = 3.0
-MIN_RATIO = 0.80
 TOP_PER_REGION = 30
 
 
@@ -138,22 +139,35 @@ def test_one(ip, region, round_name):
     conn = None
     try:
         conn = BoundHTTPSConnection(ip, HOST, TIMEOUT)
-        conn.request('GET', PATH, headers={'User-Agent': 'MAFLYA-CF-Local/1.0', 'Accept-Encoding': 'identity', 'Cache-Control': 'no-cache'})
+        conn.request('GET', PATH, headers={
+            'User-Agent': 'MAFLYA-CF-Local/1.0',
+            'Accept-Encoding': 'identity',
+            'Cache-Control': 'no-cache'
+        })
         response = conn.getresponse()
         result['status'] = response.status
         result['connect_ms'] = conn.connect_ms
         result['tls_ms'] = conn.tls_ms
         result['ttfb_ms'] = (time.perf_counter() - started) * 1000
-        while True:
-            chunk = response.read(65536)
-            if not chunk:
-                break
-            result['bytes'] += len(chunk)
+        if response.status != 200:
+            result['error'] = 'HTTP {}'.format(response.status)
+        else:
+            # CFData-WEB 风格的持续流采样：最多 10 秒或 200MB，不要求下载完整文件。
+            deadline = time.perf_counter() + SPEED_WINDOW_SECONDS
+            if conn.sock is not None:
+                conn.sock.settimeout(2.0)
+            while time.perf_counter() < deadline and result['bytes'] < MAX_TEST_BYTES:
+                try:
+                    chunk = response.read1(65536)
+                except socket.timeout:
+                    result['error'] = '下载数据读取超时'
+                    break
+                if not chunk:
+                    break
+                result['bytes'] += len(chunk)
         result['total_ms'] = max(1.0, (time.perf_counter() - started) * 1000)
         result['ratio'] = min(1.0, result['bytes'] / float(TEST_BYTES))
         result['speed_mbps'] = result['bytes'] * 8 / (result['total_ms'] / 1000.0) / 1000000.0
-        if result['status'] != 200:
-            result['error'] = 'HTTP {}'.format(result['status'])
     except Exception as exc:
         result['total_ms'] = max(1.0, (time.perf_counter() - started) * 1000)
         result['error'] = str(exc)[:240]
@@ -168,15 +182,14 @@ def test_one(ip, region, round_name):
                 pass
     return result
 
-
 def passes(row):
-    return row['status'] == 200 and row['speed_mbps'] >= MIN_MBPS and row['ratio'] >= MIN_RATIO
+    return row['status'] == 200 and row['speed_mbps'] >= MIN_MBPS
 
 
 def main():
     print('MAFLYA Cloudflare IP 本地网络优选')
     print('测试位置：本机当前网络 / ISP；目标：{}{}'.format(HOST, PATH))
-    print('规则：两轮 HTTP 200、速度均 >= {:.1f} Mbps、完成率均 >= {:.0f}%；每地区首轮前 {} 名复测。'.format(MIN_MBPS, MIN_RATIO*100, TOP_PER_REGION))
+    print('规则：候选 IP 直连 HTTPS 持续下载最多 {} 秒；两轮 HTTP 200 且速度均 >= {:.1f} Mbps；每地区首轮前 {} 名复测。'.format(SPEED_WINDOW_SECONDS, MIN_MBPS, TOP_PER_REGION))
     pairs = fetch_sources()
     if not pairs:
         print('\n没有取得 IP。请检查 TXT 来源是否可访问，以及内容是否为公网 IPv4 / CIDR 列表。')
@@ -232,7 +245,7 @@ def main():
         f.write('MAFLYA Cloudflare 本地网络优选报告\n测试位置：本机当前网络 / ISP\n生成时间：{}\n来源 IP 数：{}\n首轮地区前{}复测\n合格 IP：{}\n\n'.format(stamp_text, len(pairs), TOP_PER_REGION, len(valid)))
         for row in sorted(results, key=lambda x:(x['region'],-x['average'])):
             a,b=row['initial'],row['retest'] or {}
-            f.write('{} {} | 初测 HTTP {} {:.2f}Mbps {:.1f}% | 复测 HTTP {} {:.2f}Mbps {:.1f}% | 平均 {:.2f}Mbps | {} {}\n'.format(row['region'],row['ip'],a['status'],a['speed_mbps'],a['ratio']*100,b.get('status','-'),b.get('speed_mbps',0),b.get('ratio',0)*100,row['average'],'通过' if row['passed'] else '淘汰',row['reason']))
+            f.write('{} {} | 初测 HTTP {} {:.2f}Mbps | 复测 HTTP {} {:.2f}Mbps | 平均 {:.2f}Mbps | {} {}\n'.format(row['region'],row['ip'],a['status'],a['speed_mbps'],b.get('status','-'),b.get('speed_mbps',0),row['average'],'通过' if row['passed'] else '淘汰',row['reason']))
     print('\n完成！测试位置：本机当前网络 / ISP')
     print('合格 IP：{} 个'.format(len(valid)))
     print('已生成：cfyxip-local.txt、cfyxip-local-report.txt、cfyxip-local.csv')

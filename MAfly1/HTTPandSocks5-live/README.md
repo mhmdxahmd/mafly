@@ -60,12 +60,12 @@ Cloudflare 优选采用 CFData-WEB 风格的候选 IP 直连 HTTPS 持续下载�
 - `ovpn/regions/France.ovpn`：France，1 个节点，认证配置分组 1 组。
 - `ovpn/regions/Hungary.ovpn`：Hungary，1 个节点，认证配置分组 1 组。
 - `ovpn/regions/Indonesia.ovpn`：Indonesia，1 个节点，认证配置分组 1 组。
-- `ovpn/regions/Japan-01.ovpn`：Japan，33 个节点，认证配置分组 2 组。
-- `ovpn/regions/Japan-02.ovpn`：Japan，5 个节点，认证配置分组 2 组。
-- `ovpn/regions/Korea Republic of-01.ovpn`：Korea Republic of，40 个节点，认证配置分组 2 组。
+- `ovpn/regions/Japan-01.ovpn`：Japan，32 个节点，认证配置分组 2 组。
+- `ovpn/regions/Japan-02.ovpn`：Japan，6 个节点，认证配置分组 2 组。
+- `ovpn/regions/Korea Republic of-01.ovpn`：Korea Republic of，41 个节点，认证配置分组 2 组。
 - `ovpn/regions/Korea Republic of-02.ovpn`：Korea Republic of，1 个节点，认证配置分组 2 组。
 - `ovpn/regions/Myanmar.ovpn`：Myanmar，1 个节点，认证配置分组 1 组。
-- `ovpn/regions/Russian Federation.ovpn`：Russian Federation，6 个节点，认证配置分组 1 组。
+- `ovpn/regions/Russian Federation.ovpn`：Russian Federation，5 个节点，认证配置分组 1 组。
 - `ovpn/regions/Thailand-01.ovpn`：Thailand，3 个节点，认证配置分组 2 组。
 - `ovpn/regions/Thailand-02.ovpn`：Thailand，3 个节点，认证配置分组 2 组。
 - `ovpn/regions/United States.ovpn`：United States，1 个节点，认证配置分组 1 组。

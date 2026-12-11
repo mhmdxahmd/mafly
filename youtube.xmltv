@@ -2,11 +2,6 @@
   <channel id="CGTN.yt">
     <display-name lang="en">CGTN LIVE</display-name>
   </channel>
-  <programme channel="CGTN.yt" start="20261211120000 +0000" stop="20261211150000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
-    <desc lang="en">No description</desc>
-    <icon src=""/>
-  </programme>
   <programme channel="CGTN.yt" start="20261211150000 +0000" stop="20261211180000 +0000">
     <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
@@ -38,6 +33,11 @@
     <icon src=""/>
   </programme>
   <programme channel="CGTN.yt" start="20261212090000 +0000" stop="20261212120000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+    <desc lang="en">No description</desc>
+    <icon src=""/>
+  </programme>
+  <programme channel="CGTN.yt" start="20261212120000 +0000" stop="20261212150000 +0000">
     <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>

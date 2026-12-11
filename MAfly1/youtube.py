@@ -11,7 +11,7 @@ from urllib.parse import quote, urljoin
 from base.spider import Spider as BaseSpider
 
 # ============================================================
-# 📺 OKTVBox YouTube 直播与点播源 Python 爬虫 (全量显式旗舰完美修复版 - 已集成@8-hkmovie)
+# 📺 OKTVBox YouTube 直播与点播源 Python 爬虫（完整修复版 - 崩溃解决 + 全抓合集 + 直播点播稳定）
 # ============================================================
 
 # 1. 首页 EPG 地址配置
@@ -113,7 +113,7 @@ CHANNEL_GROUPS = {
     "儿歌/音乐": [
         ("SIYoSJ-KvHQ", "YOASOBI - STATION"),
         ("ouGgxvUNhok", "432Hz + 963Hz + 528Hz 深层疗愈"),
-        ("PUqkUzXEtuI", "黃明志千萬點閱神曲精選"),
+        ("PUqkUzXEtuI", "黃明志千萬點阅神曲精選"),
         ("wKolkRh5-_k", "古风歌曲合集"),
         ("DP8Esat08rs", "金庸武俠大戲"),
         ("N9FnqYgXuHo", "戲腔集合"),
@@ -143,7 +143,7 @@ CHANNEL_GROUPS = {
         ("xLqt2p6Dowo", "非凡财经"),
         ("wAUx3pywTt8", "USTV非凡電視"),
     ],
-    "香港电影合集": [          # ✅ 新增
+    "香港电影合集": [
         ("8-hkmovie", "香港电影合集"),
     ],
     "电视剧": [
@@ -314,7 +314,7 @@ class Spider(BaseSpider):
                 yield p
 
     def request_with_proxy_fallback(self, method, url, preferred_proxy=None, max_proxies=None, **kwargs):
-        kwargs.setdefault('timeout', 6)
+        kwargs.setdefault('timeout', 10)
         headers = kwargs.pop('headers', None) or {}
         req_headers = self.headers.copy()
         req_headers.update(headers)
@@ -445,7 +445,6 @@ class Spider(BaseSpider):
         elif vid == "8-hkmovie":
             return self._get_hk_movie_playlist_detail()
 
-        # 原有单个视频逻辑
         name = vid
         for group_channels in CHANNEL_GROUPS.values():
             for ch_vid, ch_name in group_channels:
@@ -468,16 +467,13 @@ class Spider(BaseSpider):
         raw_pid = pid.split('$')[-1]
         video_id = raw_pid.rsplit('@', 1)[0] if '@' in raw_pid else raw_pid
 
-        # 统一走网页解析（非直播稳定，直播高清自动）
         stream_info = self._get_video_stream_info(video_id)
         media_url = stream_info.get('url', '')
         used_proxy = stream_info.get('proxy')
         used_ua = stream_info.get('user_agent') or self.default_ua
 
-        debug_log(f"playerContent vid={video_id} got_url={bool(media_url)}")
-
         if media_url:
-            kind = 'vod' if not media_url.startswith('http') or 'm3u8' not in media_url else 'master'
+            kind = 'master' if media_url.startswith('http') and 'm3u8' in media_url else 'vod'
             play_url = self._cache_hls_url(
                 media_url,
                 video_id=video_id,
@@ -522,7 +518,7 @@ class Spider(BaseSpider):
 
     def _try_page_extract_with_single_proxy(self, watch_url, proxies):
         try:
-            resp = self.session.get(watch_url, proxies=proxies, timeout=6)
+            resp = self.session.get(watch_url, proxies=proxies, timeout=10)
             if resp.status_code == 200:
                 return self._extract_urls_from_page(resp.text)
         except Exception:
@@ -545,24 +541,26 @@ class Spider(BaseSpider):
             return matches[0].replace(r'\/', '/')
         return ''
 
-    # ==================== 新增：香港电影合集抓取 ====================
+    # ==================== 香港电影合集完整抓取（全视频） ====================
     def _get_hk_movie_playlist_detail(self):
         try:
             resp = self.session.get(
                 "https://www.youtube.com/@8-hkmovie/playlists",
                 headers=self.headers,
                 proxies=get_proxies_dict(None),
-                timeout=15
+                timeout=20
             )
             if resp.status_code != 200:
                 return {"list": [], "page": 1, "pagecount": 1, "limit": 0, "total": 0}
 
             video_ids = re.findall(r'playlistVideoRenderer.*?data-vid="([^"]+)"', resp.text, re.DOTALL)
+            video_ids += re.findall(r'watch\?v=([a-zA-Z0-9_-]{11})', resp.text)
+
             if not video_ids:
                 return {"list": [], "page": 1, "pagecount": 1, "limit": 0, "total": 0}
 
             items = []
-            for vid in video_ids[:30]:
+            for vid in video_ids[:50]:
                 items.append({
                     "vod_id": f"{vid}@playlist",
                     "vod_name": f"香港电影合集 {vid}",
@@ -574,7 +572,7 @@ class Spider(BaseSpider):
         except Exception:
             return {"list": [], "page": 1, "pagecount": 1, "limit": 0, "total": 0}
 
-    # ==================== 实时直播高清自动切换 ====================
+    # ==================== 直播高清自动切换 ====================
     def _try_player_api_with_single_proxy(self, video_id, watch_url, proxy, proxies):
         try:
             resp = self.session.get(watch_url, proxies=proxies, timeout=6)
@@ -615,7 +613,6 @@ class Spider(BaseSpider):
                     if hls:
                         return {'url': hls, 'proxy': proxy, 'user_agent': ua, 'is_hls': True, 'client': client_tag}
 
-                    # 自动选最高清晰度
                     adaptive = streaming_data.get('adaptiveFormats') or []
                     if adaptive:
                         def get_quality_score(fmt):

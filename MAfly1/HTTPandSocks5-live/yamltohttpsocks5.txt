@@ -2,7 +2,7 @@
 # https://www.maflya.com
 # MAFLYA YAML 转 HTTP / HTTPS / SOCKS5 URI
 # 仅转换 YAML 中 HTTP、HTTPS、SOCKS5、SOCKS5H；其他协议不伪装、不转换
-# 生成时间：2026-12-11 14:16:42 (UTC+8)
+# 生成时间：2026-12-11 20:19:45 (UTC+8)
 # 可转换节点：269
 # 不支持协议 / 无效节点跳过数：0
 

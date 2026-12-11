@@ -2,8 +2,8 @@
 # https://www.maflya.com
 # MAFLYA HTTP / SOCKS5 Mihomo 标准配置
 # 每6小时自动测速 / 自动生成 YAML / 自动更新 GitHub
-# 生成时间：2026-12-11 12:24:54 (UTC+8)
-# 节点总数：265 | HTTP/HTTPS：213 | SOCKS5：52
+# 生成时间：2026-12-11 14:13:51 (UTC+8)
+# 节点总数：75 | HTTP/HTTPS：21 | SOCKS5：54
 # HTTP 与 SOCKS5 各自按延迟排名，将各自前三个真实节点显示为三条广告名称；不添加假节点。
 port: 7890
 socks-port: 7891
@@ -14,1554 +14,53 @@ ipv6: false
 proxies:
   - name: "2元/月机场 https://fo.maflya.com"
     type: http
-    server: "167.17.70.173"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609m_nc4tO59Sw-NeGjsidGKxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：31 ms
+    server: "84.17.47.125"
+    port: 9002
+    tls: true
+    skip-cert-verify: true
+    # 延迟：129 ms
   - name: "关注TG: @flymaf"
-    type: http
-    server: "172.99.188.95"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_m_ZRe9mhegrCxpx36AYcsxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：31 ms
-  - name: "https://www.maflya.com"
-    type: http
-    server: "51.15.16.66"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60877KchDT3cdyWjzBzmfg_JoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：34 ms
-  - name: "法国-01"
-    type: http
-    server: "216.106.189.22"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608vWqhpBGrhcFFU2tPAE4zCoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：37 ms
-  - name: "比利时-04"
-    type: http
-    server: "45.128.133.202"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609SVuTaapdkNdtZQndtSc5EoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：42 ms
-  - name: "德国-03"
-    type: http
-    server: "193.108.116.230"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-J8Rl7zb-vb1mzDVFLzbK5xsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：45 ms
-  - name: "爱尔兰-01"
-    type: http
-    server: "185.252.222.170"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608gd4MAAeZNdxSQKm0Tg70foXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：46 ms
-  - name: "德国-05"
-    type: http
-    server: "193.108.116.246"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-YXzxguj5gyaYPqRsgkhm_xsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：48 ms
-  - name: "比利时-03"
-    type: http
-    server: "89.249.73.26"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608I5WxStdXgznad-jL77KSuoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：51 ms
-  - name: "比利时-02"
-    type: http
-    server: "37.120.236.26"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608rIcUL0icwiPXPJ5dGCrkNoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：52 ms
-  - name: "比利时-01"
-    type: http
-    server: "146.70.176.222"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608v4TZUdLnx5EhAKAV9dhovoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：53 ms
-  - name: "卢森堡-06"
-    type: http
-    server: "23.109.136.146"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60846TIMSjH37YbVMMztBKIKoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：70 ms
-  - name: "瑞士-03"
-    type: http
-    server: "66.163.116.199"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-6Qu5HBq-Ia1Y5rFpHkXBIoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：70 ms
-  - name: "卢森堡-03"
-    type: http
-    server: "23.109.137.14"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60930gj47h0yPYgS30KqaZgroXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：73 ms
-  - name: "瑞士-04"
-    type: http
-    server: "208.69.78.7"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC6097jkqOpz6pjEGmvI8jqLXwoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：75 ms
-  - name: "德国-08"
-    type: http
-    server: "89.163.220.35"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609SykOgVk5tzBq4Hlvaa8opxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：83 ms
-  - name: "德国-07"
-    type: http
-    server: "23.160.72.203"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_j6eqj8uzQrKniW6qUQ5clxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：84 ms
-  - name: "瑞士-01"
-    type: http
-    server: "146.70.135.14"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-MgWvBww6s-iGbQsK1QlDHoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：88 ms
-  - name: "意大利-04"
-    type: http
-    server: "66.163.119.139"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_4J5UdGdXP_vyuvS52XXm9oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：89 ms
-  - name: "意大利-03"
-    type: http
-    server: "216.106.191.184"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC6097KfBLROf3XNctN6T_HxTloXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：91 ms
-  - name: "阿尔及利亚-01"
-    type: http
-    server: "187.78.233.2"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608dx2S58Fm1zGHuYpNTJkf-oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：97 ms
-  - name: "波兰-03"
-    type: http
-    server: "57.128.236.223"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609W3xiRNtduRvPHcfwatNZYoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：98 ms
-  - name: "俄罗斯-04"
-    type: http
-    server: "146.70.52.62"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-k7pBWizONNmo03ybXevMEoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：100 ms
-  - name: "波兰-01"
-    type: http
-    server: "57.128.236.224"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609zJRutqN2saRpkS5n3HzsQoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：100 ms
-  - name: "波兰-02"
-    type: http
-    server: "151.115.88.238"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC6087UYQvW1xlrzrqc0oT3EHvoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：102 ms
-  - name: "英国-16"
-    type: http
-    server: "139.28.176.106"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609TrVEC9sbX3w076ZI0stGDoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：103 ms
-  - name: "俄罗斯-03"
-    type: http
-    server: "146.70.52.54"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608gVIsryROcTafhl2Yb7-a5oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：104 ms
-  - name: "德国-04"
-    type: http
-    server: "170.101.109.135"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC6089gMRskarQEGtClDT8hepJoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：109 ms
-  - name: "捷克-03"
-    type: http
-    server: "217.138.220.226"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609hrIlmgW513y-344V83V7DoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：109 ms
-  - name: "英国-15"
-    type: http
-    server: "88.150.230.5"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-WZ0uiKbJPp0DGix733OEQoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：112 ms
-  - name: "英国-13"
-    type: http
-    server: "145.239.6.2"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-COayxl5TzYM6dBvLDHrN2oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：113 ms
-  - name: "捷克-02"
-    type: http
-    server: "217.138.220.94"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608FmWoXo6RbKFV4ct1Lwpd0oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：113 ms
-  - name: "俄罗斯-01"
-    type: http
-    server: "146.70.52.94"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-yAXbSEHfWJrpXjNdwq5rgoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：116 ms
-  - name: "德国-12"
-    type: http
-    server: "213.202.254.246"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_4nDHYb4275h9QJVi6iJCToXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：119 ms
-  - name: "德国-11"
-    type: http
-    server: "23.158.56.86"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609l75DBjaR86u4ulUHgjvDhxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：122 ms
-  - name: "乌克兰-01"
-    type: http
-    server: "176.103.50.127"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_QLs7Mf8fldlHsFc4amy0CoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：123 ms
-  - name: "挪威-03"
-    type: http
-    server: "83.143.82.62"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608O1sSm8HgxvOONd30kKyhVoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：125 ms
-  - name: "德国-10"
-    type: http
-    server: "170.101.111.147"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-Twt52ll_oLcOJWyUShB_jxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：129 ms
-  - name: "斯洛伐克-03"
-    type: http
-    server: "185.245.85.126"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_qRHZwJDR57uT2RfOHukZaoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：129 ms
-  - name: "奥地利-02"
-    type: http
-    server: "94.198.41.242"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-A3lxQyoDevs-BAkO9bhgWoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：131 ms
-  - name: "奥地利-03"
-    type: http
-    server: "94.198.41.218"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60--Dp3q9-YGSd04-61zMpPdoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：136 ms
-  - name: "奥地利-01"
-    type: http
-    server: "130.195.222.54"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-ThQoilgiq0QzPmCBrgPksoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：139 ms
-  - name: "瑞士-02"
-    type: http
-    server: "179.43.152.90"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-oUlctuS5pXi3x2eFBSHsHoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：143 ms
-  - name: "斯洛伐克-02"
-    type: http
-    server: "193.37.255.2"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_4QpnlScFQXE0QDjHkYPvmoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：145 ms
-  - name: "立陶宛-01"
-    type: http
-    server: "85.206.168.52"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-HX2C_Rxg2rk_P2O0gJOBNoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：146 ms
-  - name: "保加利亚-01"
-    type: http
-    server: "193.107.70.113"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609OksRMc1JdELlUn4SQVwTloXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：147 ms
-  - name: "德国-09"
-    type: http
-    server: "23.160.72.213"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608yOEmvJvWvT6bYJUAKhAvPxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：152 ms
-  - name: "斯洛文尼亚-02"
-    type: http
-    server: "195.80.150.202"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-eEuB1u-iedYawiSvynkB-oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：153 ms
-  - name: "乌克兰-02"
-    type: http
-    server: "176.103.54.71"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_Kwym6AJ7ErRXCun87m9gGoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：154 ms
-  - name: "意大利-01"
-    type: http
-    server: "91.193.5.182"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_sktYqLd32UXASFQeXgbshoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：160 ms
-  - name: "拉脱维亚-02"
-    type: http
-    server: "109.248.149.173"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-OITl3RpDlgCs4mFW8s3dnoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：167 ms
-  - name: "斯洛文尼亚-01"
-    type: http
-    server: "195.80.150.194"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-eWH9JaTCoZR_6vxZ8dPnjoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：170 ms
-  - name: "土耳其-02"
-    type: http
-    server: "130.195.216.2"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608_ur86i-XZP6RAbkozrRmToXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：172 ms
-  - name: "摩洛哥-01"
-    type: http
-    server: "154.70.207.146"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608CS_sjwbd4dJmnntk5IndDoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：173 ms
-  - name: "马耳他-02"
-    type: http
-    server: "171.22.254.144"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60__9bCWpALRfYEDoBE6TSPVoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：176 ms
-  - name: "克罗地亚-02"
-    type: http
-    server: "178.218.162.114"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609Qt8umbIRbkVMEH-r1x-L5oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：176 ms
-  - name: "乌克兰-03"
-    type: http
-    server: "130.195.241.130"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_whMyYugvdbpSBwbg1fT76oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：178 ms
-  - name: "法国-02"
-    type: http
-    server: "172.99.189.201"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-h9CJrAxOVb6WzLoDvSgxVoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：178 ms
-  - name: "土耳其-04"
-    type: http
-    server: "188.213.34.126"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608ytd_2l1NOqQ_K9eZ3cfNAoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：178 ms
-  - name: "立陶宛-02"
-    type: http
-    server: "85.206.170.244"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-I0Z-hVBuKL5CoQOSQZvcXoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：187 ms
-  - name: "英国-11"
-    type: http
-    server: "185.174.110.2"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_8mYmYLdeFG1q_BeU5ikefoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：194 ms
-  - name: "克罗地亚-01"
-    type: http
-    server: "178.218.162.117"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609G0Mq8TSZ80tp8vV9d9RZxoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：196 ms
-  - name: "丹麦-02"
-    type: http
-    server: "82.103.131.250"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-QT9PmDnS5jR9_Q5UYRaPZoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：197 ms
-  - name: "英国-03"
-    type: http
-    server: "57.129.148.71"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609erqcNEl-USR14wkeq1lCAxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：198 ms
-  - name: "西班牙-03"
-    type: http
-    server: "89.38.226.94"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_9m189cG2i9hag7YffBPu2oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：200 ms
-  - name: "土耳其-01"
-    type: http
-    server: "188.213.34.178"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_D_mwIuOdjS2EG0bNX9-IeoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：202 ms
-  - name: "丹麦-03"
-    type: http
-    server: "146.70.42.202"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609WTLF1kPKB_v16l4cPUX49oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：203 ms
-  - name: "芬兰-02"
-    type: http
-    server: "194.34.134.21"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608zzoJ8d5CIPsZwRuswiB5PoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：203 ms
-  - name: "匈牙利-01"
-    type: http
-    server: "185.252.223.226"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-eb5_HoB6dIj8qgrVbNGb6oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：204 ms
-  - name: "英国-06"
-    type: http
-    server: "38.114.120.157"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-TSYyR9vulL6yZLyN6Ol6Fxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：211 ms
-  - name: "爱沙尼亚-03"
-    type: http
-    server: "95.153.31.102"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_dhyzo42KxHq9-o4JKmmGxoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：218 ms
-  - name: "保加利亚-02"
-    type: http
-    server: "37.120.152.186"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-I0rz3YpeDFxQmx0LL_UhzoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：219 ms
-  - name: "美国-07"
-    type: http
-    server: "167.17.69.97"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_q8YFhiR6R4Socc8r7ZVvIxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：245 ms
-  - name: "美国-03"
-    type: http
-    server: "169.197.141.178"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-2e-AEopj2KRLrBZ4ryb-Txsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：250 ms
-  - name: "加拿大-08"
-    type: http
-    server: "173.209.48.162"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC6086W1pGYLVLStvQLYrQ1cLUoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：252 ms
-  - name: "加拿大-02"
-    type: http
-    server: "67.43.236.226"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC6099ExxKx7wJt1aU9D50FvStxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：252 ms
-  - name: "西班牙-02"
-    type: http
-    server: "167.17.71.36"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609q-rjh0o4-GMCh7KrKcApSxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：255 ms
-  - name: "加拿大-07"
-    type: http
-    server: "173.209.49.50"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609cB5QJOlJg8ZRiwLBur-4KoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：255 ms
-  - name: "法国-03"
-    type: http
-    server: "167.17.64.46"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_2l4-HxDqeZ97y5XlCW-lSoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：258 ms
-  - name: "希腊-02"
-    type: http
-    server: "95.129.46.102"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC6080en-Jo6QiI7KObP-_OKyXoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：263 ms
-  - name: "以色列-01"
-    type: http
-    server: "185.253.73.216"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-A_hMoqilCsXZ_73GW40YloXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：265 ms
-  - name: "英国-04"
-    type: http
-    server: "5.180.211.94"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-rhoyLK9MqOc7y4MQLJIoHoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：285 ms
-  - name: "西班牙-05"
-    type: http
-    server: "66.163.118.37"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609jjOimOSmIO8yfuB8lc01pxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：286 ms
-  - name: "加拿大-04"
-    type: http
-    server: "198.57.27.37"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-BeKja1yB15cN6ojr-tFi_oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：288 ms
-  - name: "英国-02"
-    type: http
-    server: "185.245.80.156"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC6087Xn7ni2IgkiRDo-Ue3khMoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：291 ms
-  - name: "未知地区 86"
-    type: http
-    server: "20.98.234.24"
-    port: 8080
-    # 延迟：291 ms
-  - name: "法国-04"
-    type: http
-    server: "139.64.167.210"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609pxoSIuwGd-Lnilewg6EhVxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：296 ms
-  - name: "埃及-01"
-    type: http
-    server: "188.214.122.162"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608WHIAfZ0FXvUKVC_UTO2SZoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：297 ms
-  - name: "西班牙-04"
-    type: http
-    server: "108.181.121.42"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608VWX2b5OebcQFzHbiPCN0zoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：299 ms
-  - name: "爱沙尼亚-02"
-    type: http
-    server: "95.153.32.34"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608VusMCBPPgCtBKk30yGF-GoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：299 ms
-  - name: "希腊-05"
-    type: http
-    server: "93.174.121.75"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-nj2I-fOPr2HndTvVgWXCEoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：300 ms
-  - name: "丹麦-01"
-    type: http
-    server: "89.45.7.250"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608b1F_nnK4wd3It0kuxEEIhoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：303 ms
-  - name: "希腊-04"
-    type: http
-    server: "95.129.46.100"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608qQRUMkSZGp4F7yijHjYhboXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：303 ms
-  - name: "希腊-03"
-    type: http
-    server: "217.11.162.254"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_ZP0ghfsSJ1CCkpA4yK_aeoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：312 ms
-  - name: "希腊-01"
-    type: http
-    server: "93.174.121.131"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608vEPc_EH67HoitpLP9wFZxoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：316 ms
-  - name: "2元/月机场 https://fo.maflya.com（SOCKS5）"
-    type: socks5
-    server: "167.99.3.26"
-    port: 5540
-    udp: true
-    # 延迟：343 ms
-  - name: "美国-10"
-    type: http
-    server: "167.17.67.36"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609I2SDqPB2fT5vR8RrO0Tcbxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：355 ms
-  - name: "未知地区 97"
-    type: http
-    server: "34.43.46.91"
-    port: 443
-    # 延迟：358 ms
-  - name: "埃及-02"
-    type: http
-    server: "188.214.122.18"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608IcGiQ_OmzpSrxDvU1882doXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：376 ms
-  - name: "关注TG: @flymaf（SOCKS5）"
-    type: socks5
-    server: "91.243.98.96"
-    port: 2080
-    udp: true
-    # 延迟：376 ms
-  - name: "格鲁吉亚-01"
-    type: http
-    server: "188.93.91.2"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC6099HBC0jAO-P0pf0gaDSKKsoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：391 ms
-  - name: "印度-01"
-    type: http
-    server: "62.72.41.69"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC6084uBfhmqZZ2wrt-Z2EAocAoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：409 ms
-  - name: "印度-02"
-    type: http
-    server: "62.72.41.185"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_jSR2ZQCepnb2hnEEXqhJKxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：428 ms
-  - name: "未知地区 102"
-    type: http
-    server: "20.235.56.94"
-    port: 8080
-    # 延迟：467 ms
-  - name: "阿联酋-01"
-    type: http
-    server: "5.42.206.146"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608jqTbRovO35azmDHObpgpooXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：467 ms
-  - name: "美国-09"
-    type: http
-    server: "169.197.142.157"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_nUHHhHSnwVXqFqYOpRqL6xsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：480 ms
-  - name: "危地马拉-01"
-    type: http
-    server: "170.80.111.119"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_JfBEuTyeLD_OtTZPly-OooXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：481 ms
-  - name: "约旦-01"
-    type: http
-    server: "82.212.77.242"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_ZPX-U_jChRh52i0vEJY53oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：483 ms
-  - name: "美国-11"
-    type: http
-    server: "167.88.61.109"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-WIX8kSRlqOhkTyfGSe6vkxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：485 ms
-  - name: "德国-01"
-    type: http
-    server: "213.202.254.242"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-39egU2xp4tSQqrWLi6ufdxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：492 ms
-  - name: "尼日利亚-01"
-    type: http
-    server: "169.255.57.58"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_Wi20MwLpeVQYMH76SieY0oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：503 ms
-  - name: "丹麦-04"
-    type: http
-    server: "193.36.116.234"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC6085Q6QohBFxGGSntO8ZHILeoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：504 ms
-  - name: "约旦-02"
-    type: http
-    server: "82.212.103.6"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608DaknbaxIbuWjWku1NJfntoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：512 ms
-  - name: "阿联酋-02"
-    type: http
-    server: "146.70.241.122"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609m-sKlZ0KszYc-BSiXF_58oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：520 ms
-  - name: "新加坡-04"
-    type: http
-    server: "103.200.209.250"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC6098Tl1zagcUdTOS6Y89Q5caoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：522 ms
-  - name: "吉尔吉斯斯坦-02"
-    type: http
-    server: "91.213.233.111"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609pZGLg3VXHJFtEOY03St3JoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：523 ms
-  - name: "马耳他-01"
-    type: http
-    server: "171.22.254.19"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608nGYEChyTir_7RAR0wugtEoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：526 ms
-  - name: "阿根廷-04"
-    type: http
-    server: "190.103.176.11"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_gSTqRa51e9o3p6tb65Hg-xsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：533 ms
-  - name: "阿根廷-07"
-    type: http
-    server: "190.103.176.17"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-44JDIFGUyA0ir1BTRBQ-3xsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：535 ms
-  - name: "阿根廷-06"
-    type: http
-    server: "38.165.230.210"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_8LyindCiPsUHivwt-vncUoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：539 ms
-  - name: "阿根廷-03"
-    type: http
-    server: "38.165.230.218"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609Y_crQyl2wXcZn9c3UqEXOoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：539 ms
-  - name: "阿根廷-08"
-    type: http
-    server: "38.165.230.194"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-fhZbmAyrKogJxNWvBxpfjoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：541 ms
-  - name: "加纳-01"
-    type: http
-    server: "169.255.56.147"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608TEa4UZbaQ0ifz4k_v47AooXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：543 ms
-  - name: "墨西哥-01"
-    type: http
-    server: "201.150.33.188"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-0mbFCZRYpFO9YCecMlFgRoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：550 ms
-  - name: "尼加拉瓜-01"
-    type: http
-    server: "131.196.35.40"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-NjtmgS35DhIIKqVDqQNrzoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：552 ms
-  - name: "阿根廷-05"
-    type: http
-    server: "38.165.230.130"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-7n1cwmuZnmbg22-9AZk5gxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：559 ms
-  - name: "沙特阿拉伯-01"
-    type: http
-    server: "146.70.167.70"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609YJ7hMGyNfe4IHtFhW00Y9oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：561 ms
-  - name: "阿根廷-02"
-    type: http
-    server: "38.165.230.2"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_psXa05yHz59tsBrDnTxkJxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：569 ms
-  - name: "印度尼西亚-03"
-    type: http
-    server: "45.64.98.114"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-oGP59GybWGMF4Tx-Dej3PoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：576 ms
-  - name: "蒙古-02"
-    type: http
-    server: "43.231.114.178"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-iFi9StkcDjx3WwFPcSsFwoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：577 ms
-  - name: "印度尼西亚-02"
-    type: http
-    server: "202.162.204.223"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_B70v9-b62_90IEthwAiIhoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：578 ms
-  - name: "哈萨克斯坦-01"
-    type: http
-    server: "46.8.79.140"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609uBz8nFnOl2rYUqdXKroAnoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：598 ms
-  - name: "吉尔吉斯斯坦-01"
-    type: http
-    server: "91.213.233.176"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-wRPrIegTJRLeiFQWWsB0KoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：601 ms
-  - name: "https://www.maflya.com（SOCKS5）"
-    type: socks5
-    server: "69.87.200.101"
-    port: 20127
-    udp: true
-    # 延迟：612 ms
-  - name: "蒙古-01"
-    type: http
-    server: "43.231.113.84"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608K81oVUdy95O0gMCgeYjdjoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：669 ms
-  - name: "Fr法国1"
     type: http
     server: "82.66.235.221"
     port: 443
     tls: true
     skip-cert-verify: true
-    # 延迟：694 ms
-  - name: "南非-02"
-    type: http
-    server: "129.232.237.178"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609DI5opRYQBBsjFihKEQgo3oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：700 ms
-  - name: "NL荷兰"
+    # 延迟：193 ms
+  - name: "https://www.maflya.com"
     type: http
     server: "87.106.223.158"
     port: 443
     tls: true
     skip-cert-verify: true
-    # 延迟：701 ms
-  - name: "日本-01"
+    # 延迟：200 ms
+  - name: "HTTP-20.235.56.94:8080"
     type: http
-    server: "180.149.230.197"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-7LVANRpdwWDni7RpgJFVkxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：705 ms
-  - name: "韩国-03"
-    type: http
-    server: "79.110.55.34"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609x8x1GlpPhElenT8eBoNpKoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：712 ms
-  - name: "斯里兰卡-01"
-    type: http
-    server: "146.70.229.138"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-KnqUOCLgo14UpD-bZ3pm2oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：722 ms
-  - name: "巴拿马-01"
-    type: http
-    server: "190.97.165.105"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608W4zyvedx0LWbRy164IQbaoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：726 ms
-  - name: "塞浦路斯-02"
-    type: http
-    server: "157.97.132.199"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608NBE5o4XgB_R34XK7icTnpoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：730 ms
-  - name: "越南-01"
-    type: http
-    server: "103.97.125.216"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609hJH0iGCv2YAOI2DCe6suzoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：736 ms
-  - name: "泰国-02"
-    type: http
-    server: "119.59.98.74"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609WmAbhdkRiwEUA90hN64JGoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：738 ms
-  - name: "巴基斯坦-01"
-    type: http
-    server: "103.152.255.235"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-sS_NuL2dUNdvlVFbjqi61oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：740 ms
-  - name: "马来西亚-01"
-    type: http
-    server: "202.87.221.113"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609ZX63Dae5X45Np-H2sjf1KoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：743 ms
-  - name: "乌拉圭-02"
-    type: http
-    server: "45.228.67.28"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608fk5QXGiwI9ITEN5xdQ611oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：747 ms
-  - name: "日本-07"
-    type: http
-    server: "180.149.230.241"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608lCoffTGuJtnm2NBD2FPqKoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：754 ms
-  - name: "厄瓜多尔-01"
-    type: http
-    server: "38.165.231.22"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609S42PN_3XSO6x21EqNTgRdoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：771 ms
-  - name: "阿根廷-01"
-    type: http
-    server: "190.103.177.162"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_tXZrhYPOk9AMsOHoImutCxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：776 ms
-  - name: "菲律宾-01"
-    type: http
-    server: "112.199.95.186"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-mmTITHEDqv3TZKD4esejsoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：783 ms
-  - name: "NL荷兰 (2)"
-    type: http
-    server: "84.17.47.125"
-    port: 9002
-    tls: true
-    skip-cert-verify: true
-    # 延迟：796 ms
-  - name: "加拿大-09"
-    type: http
-    server: "135.84.180.228"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609BSiGazQphZeWkPSNfPdOLoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：805 ms
-  - name: "肯尼亚-01"
-    type: http
-    server: "102.68.86.97"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_R_mKOjyvRAczcJaCV-IakoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：827 ms
-  - name: "澳大利亚-13"
-    type: http
-    server: "139.99.148.8"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_J-p_X5_zDrf7bhqlvD6uYoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：832 ms
-  - name: "白俄罗斯-01"
-    type: http
-    server: "95.128.71.104"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC6084GdyrsnzqUkH9iITFxlhUoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：846 ms
-  - name: "巴西-04"
-    type: http
-    server: "38.165.232.9"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_mOOM0eyfEnQiUAgdj3kfHxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：882 ms
-  - name: "Côte d'Ivoire-01"
-    type: http
-    server: "102.220.17.118"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC6090VP00zYhRBsmOsa2ejLFBoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：896 ms
-  - name: "越南-02"
-    type: http
-    server: "103.9.78.107"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609NoqO81mBp-1XZFpM5_IP5oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：923 ms
-  - name: "哥斯达黎加-02"
-    type: http
-    server: "200.122.181.11"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608-7anw99QWGabuSRWK9lOroXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：931 ms
-  - name: "澳大利亚-08"
-    type: http
-    server: "45.125.247.13"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609wALhlgIJ2Dy7Yb_keTt7NoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：933 ms
-  - name: "秘鲁-01"
-    type: http
-    server: "138.186.143.50"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_8Nd0Zg7CP9ibm_8KLlr7AoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：942 ms
-  - name: "哥斯达黎加-01"
-    type: http
-    server: "138.59.135.94"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_cc8kJizFFUpFICd1wzBnRoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：947 ms
-  - name: "澳大利亚-09"
-    type: http
-    server: "144.48.37.141"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609YYZ27-bq2QU-1IqUcZp1_xsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：948 ms
-  - name: "澳大利亚-03"
-    type: http
-    server: "144.48.38.146"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-JzB6uMEmm9p9mNToPz4uOxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：948 ms
-  - name: "秘鲁-02"
-    type: http
-    server: "190.120.229.196"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609qQLiom3Jon51Q99VNjWAboXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：948 ms
-  - name: "澳大利亚-06"
-    type: http
-    server: "144.48.38.138"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609kKYMCm1bbl8dyKPLsleXlxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：950 ms
-  - name: "澳大利亚-07"
-    type: http
-    server: "144.48.37.111"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_LNYxj9SL4PXngAfTE92NxoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：952 ms
-  - name: "澳大利亚-11"
-    type: http
-    server: "103.108.229.143"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_pCqCL-DSiSHijpQR5N9W6xsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：953 ms
-  - name: "澳大利亚-05"
-    type: http
-    server: "103.108.229.219"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609OFLI-bmp2JfsxdH0U53ynxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：955 ms
-  - name: "日本-08"
-    type: http
-    server: "103.108.230.31"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_Us-63licijzS5QchYjlSqoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：956 ms
-  - name: "澳大利亚-10"
-    type: http
-    server: "144.48.38.35"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-ko4TYW14HVMqR19EoXeWIoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：957 ms
-  - name: "日本-05"
-    type: http
-    server: "103.108.230.50"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-wZubeZqUyOoR0YeSm8-iMoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：961 ms
-  - name: "日本-06"
-    type: http
-    server: "103.108.230.51"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-0_AOA6YpGimA6KEn__gfVoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：961 ms
-  - name: "巴西-02"
-    type: http
-    server: "38.165.232.21"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-HyFUlooKOGezFDD-ZGAvYxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：963 ms
-  - name: "澳大利亚-04"
-    type: http
-    server: "103.108.229.191"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-LsCLL3lI9nv8oW-Cv_Wxrxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：968 ms
-  - name: "智利-03"
-    type: http
-    server: "200.63.100.12"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-gYuqXUeTCKT8BTMbuYqwwoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：974 ms
-  - name: "智利-02"
-    type: http
-    server: "45.250.252.51"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608-LDS05AovtcO6JJ8I76P3oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：980 ms
-  - name: "澳大利亚-01"
-    type: http
-    server: "144.48.39.114"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608MUICYrY5lZT2DJvOhw1KeoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：990 ms
-  - name: "澳大利亚-12"
-    type: http
-    server: "45.248.77.67"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609fALF-QVbtjlPgYxO87aDDoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：994 ms
-  - name: "日本-02"
-    type: http
-    server: "180.149.230.169"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-Ez_jSncd8_Qloei_rYQxioXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：998 ms
-  - name: "新西兰-02"
-    type: http
-    server: "103.75.11.41"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608gfUorzjrVvZ3FW3_4TbIPoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：1070 ms
-  - name: "未知地区 04"
+    server: "20.235.56.94"
+    port: 8080
+    # 延迟：488 ms
+  - name: "2元/月机场 https://fo.maflya.com（SOCKS5）"
     type: socks5
-    server: "103.88.234.239"
-    port: 40011
+    server: "45.61.188.134"
+    port: 44499
     udp: true
-    # 延迟：1074 ms
-  - name: "未知地区 181"
-    type: http
-    server: "187.245.214.245"
-    port: 999
-    # 延迟：1083 ms
-  - name: "新西兰-04"
-    type: http
-    server: "180.149.231.71"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-o0k40Zt6kogPbd2m6Bbe8oXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：1108 ms
-  - name: "智利-04"
-    type: http
-    server: "190.120.230.17"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609Og_ITYFacVCsHamDHLVIaoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：1168 ms
-  - name: "中国-02"
-    type: http
-    server: "43.252.167.96"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608sph4vdGNVObaclFWHNa4ioXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：1177 ms
-  - name: "未知地区 05"
+    # 延迟：491 ms
+  - name: "关注TG: @flymaf（SOCKS5）"
     type: socks5
-    server: "101.36.104.239"
-    port: 10808
+    server: "195.13.182.211"
+    port: 8080
     udp: true
-    # 延迟：1193 ms
-  - name: "未知地区 185"
+    # 延迟：603 ms
+  - name: "HTTP-20.98.234.24:8080"
     type: http
-    server: "102.244.78.61"
-    port: 8089
-    # 延迟：1198 ms
-  - name: "未知地区 186"
-    type: http
-    server: "102.244.78.61"
-    port: 8083
-    # 延迟：1199 ms
-  - name: "巴西-05"
-    type: http
-    server: "108.181.68.187"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_RQKPeskq0vstgYLxJIv3boXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：1199 ms
-  - name: "未知地区 188"
-    type: http
-    server: "102.244.78.61"
-    port: 8085
-    # 延迟：1201 ms
-  - name: "未知地区 189"
-    type: http
-    server: "102.244.78.61"
-    port: 8082
-    # 延迟：1203 ms
-  - name: "未知地区 190"
-    type: http
-    server: "102.244.78.61"
-    port: 8084
-    # 延迟：1203 ms
-  - name: "未知地区 191"
-    type: http
-    server: "102.244.78.61"
-    port: 8081
-    # 延迟：1205 ms
-  - name: "未知地区 192"
-    type: http
-    server: "102.244.78.61"
-    port: 8086
-    # 延迟：1356 ms
-  - name: "未知地区 193"
-    type: http
-    server: "165.154.162.73"
-    port: 8888
-    # 延迟：1362 ms
-  - name: "智利-01"
-    type: http
-    server: "190.120.230.21"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60_M1FPvidxDBx-_dWpq0lWCoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：1395 ms
-  - name: "us美国5"
-    type: http
-    server: "24.142.229.178"
-    port: 8090
-    tls: true
-    skip-cert-verify: true
-    # 延迟：1499 ms
+    server: "20.98.234.24"
+    port: 8080
+    # 延迟：642 ms
+  - name: "https://www.maflya.com（SOCKS5）"
+    type: socks5
+    server: "118.179.136.122"
+    port: 9090
+    udp: true
+    # 延迟：880 ms
   - name: "墨西哥-墨西哥城-13【家宽】"
     type: socks5
     server: "94.194.166.52"
@@ -1569,33 +68,42 @@ proxies:
     username: "userLRgK"
     password: "KsPAxZGn"
     udp: true
-    # 延迟：1502 ms
-  - name: "未知地区 07"
-    type: socks5
-    server: "104.222.242.132"
-    port: 20003
-    udp: true
-    # 延迟：1619 ms
-  - name: "未知地区 08"
+    # 延迟：970 ms
+  - name: "SOCKS5-82.180.146.251:10800"
     type: socks5
     server: "82.180.146.251"
     port: 10800
     udp: true
-    # 延迟：1639 ms
-  - name: "US美国 09"
-    type: socks5
-    server: "69.87.200.101"
-    port: 20202
-    udp: true
-    # 延迟：1724 ms
-  - name: "冰岛-01"
+    # 延迟：1111 ms
+  - name: "HK香港"
     type: http
-    server: "37.235.49.61"
+    server: "fan.240104.xyz"
+    port: 443
+    tls: true
+    # 延迟：1133 ms
+  - name: "HTTP-102.244.78.61:8089"
+    type: http
+    server: "102.244.78.61"
+    port: 8089
+    # 延迟：1139 ms
+  - name: "us美国5"
+    type: http
+    server: "24.142.229.178"
+    port: 8090
+    tls: true
+    skip-cert-verify: true
+    # 延迟：1143 ms
+  - name: "HTTP-102.244.78.61:8081"
+    type: http
+    server: "102.244.78.61"
     port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-bf4pfwP71fKMN4iQWXFNPoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：1792 ms
+    # 延迟：1156 ms
+  - name: "US美国"
+    type: http
+    server: "fan.226278.xyz"
+    port: 443
+    tls: true
+    # 延迟：1163 ms
   - name: "泰国-曼谷-29【家宽】"
     type: socks5
     server: "87.84.49.245"
@@ -1603,7 +111,7 @@ proxies:
     username: "ks878449260d"
     password: "YlRoWvE0dL_cUqS94wPeKnA4"
     udp: true
-    # 延迟：1797 ms
+    # 延迟：1173 ms
   - name: "泰国-曼谷-16【家宽】"
     type: socks5
     server: "87.84.49.140"
@@ -1611,56 +119,7 @@ proxies:
     username: "ks878449260d"
     password: "YlRoWvE0dL_cUqS94wPeKnA4"
     udp: true
-    # 延迟：1807 ms
-  - name: "泰国-曼谷-22【家宽】"
-    type: socks5
-    server: "87.81.70.239"
-    port: 42000
-    username: "user2523"
-    password: "Ksnervw2"
-    udp: true
-    # 延迟：1815 ms
-  - name: "未知地区 13"
-    type: socks5
-    server: "104.222.242.132"
-    port: 20022
-    udp: true
-    # 延迟：1875 ms
-  - name: "未知地区 14"
-    type: socks5
-    server: "69.87.200.101"
-    port: 20012
-    udp: true
-    # 延迟：1891 ms
-  - name: "泰国-曼谷-15【家宽】"
-    type: socks5
-    server: "87.83.236.228"
-    port: 62000
-    username: "ks8783236c597"
-    password: "-D3s0GRfhYcd9Z4vaBy04ina"
-    udp: true
-    # 延迟：1999 ms
-  - name: "未知地区 197"
-    type: http
-    server: "20.33.10.79"
-    port: 9480
-    # 延迟：2053 ms
-  - name: "泰国-曼谷-20【家宽】"
-    type: socks5
-    server: "87.83.236.186"
-    port: 62000
-    username: "ks8783236c597"
-    password: "-D3s0GRfhYcd9Z4vaBy04ina"
-    udp: true
-    # 延迟：2086 ms
-  - name: "泰国-曼谷-19【家宽】"
-    type: socks5
-    server: "87.81.71.89"
-    port: 42000
-    username: "user9353"
-    password: "KsIJdV2U"
-    udp: true
-    # 延迟：2089 ms
+    # 延迟：1182 ms
   - name: "TH泰国"
     type: socks5
     server: "87.84.49.140"
@@ -1668,79 +127,7 @@ proxies:
     username: "ks878449260d"
     password: "YlRoWvE0dL_cUqS94wPeKnA4"
     udp: true
-    # 延迟：2094 ms
-  - name: "泰国-曼谷-13【家宽】"
-    type: socks5
-    server: "87.81.70.250"
-    port: 42000
-    username: "user2523"
-    password: "Ksnervw2"
-    udp: true
-    # 延迟：2102 ms
-  - name: "US美国"
-    type: http
-    server: "fan.226278.xyz"
-    port: 443
-    tls: true
-    # 延迟：2108 ms
-  - name: "美国-06"
-    type: http
-    server: "169.197.142.208"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-J2UII2acZdVfLuek9F0Laxsnp5o63PElOVpFduiCmYA=="
-    password: "1"
-    tls: false
-    # 延迟：2150 ms
-  - name: "未知地区 20"
-    type: socks5
-    server: "91.107.179.68"
-    port: 10809
-    udp: true
-    # 延迟：2172 ms
-  - name: "玻利维亚-01"
-    type: http
-    server: "190.186.42.50"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC60-ztG1wjdkZreTFxOQVdDzXoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：2191 ms
-  - name: "印度尼西亚-雅加达-06【家宽】"
-    type: socks5
-    server: "198.87.102.86"
-    port: 62000
-    username: "Q7rN4d2S"
-    password: "KzL82W3E"
-    udp: true
-    # 延迟：2197 ms
-  - name: "未知地区 22"
-    type: socks5
-    server: "101.36.104.46"
-    port: 10808
-    udp: true
-    # 延迟：2200 ms
-  - name: "印度尼西亚"
-    type: socks5
-    server: "198.87.102.86"
-    port: 62000
-    username: "Q7rN4d2S"
-    password: "KzL82W3E"
-    udp: true
-    # 延迟：2201 ms
-  - name: "泰国-曼谷-12【家宽】"
-    type: socks5
-    server: "87.81.70.159"
-    port: 42000
-    username: "user2523"
-    password: "Ksnervw2"
-    udp: true
-    # 延迟：2208 ms
-  - name: "未知地区 25"
-    type: socks5
-    server: "186.219.210.17"
-    port: 7080
-    udp: true
-    # 延迟：2285 ms
+    # 延迟：1209 ms
   - name: "泰国-曼谷-07【家宽】"
     type: socks5
     server: "109.66.135.179"
@@ -1748,71 +135,15 @@ proxies:
     username: "BKE6uict"
     password: "iPCfwOuw"
     udp: true
-    # 延迟：2287 ms
-  - name: "印度尼西亚-雅加达-05【家宽】"
+    # 延迟：1212 ms
+  - name: "泰国-曼谷-19【家宽】"
     type: socks5
-    server: "202.155.99.119"
-    port: 62000
-    username: "gebHTLF6"
-    password: "APJ7RmY9"
-    udp: true
-    # 延迟：2291 ms
-  - name: "喀麦隆-02【家宽】"
-    type: http
-    server: "102.244.78.61"
-    port: 8086
-    # 延迟：2294 ms
-  - name: "未知地区 28"
-    type: socks5
-    server: "115.127.69.169"
-    port: 12332
-    udp: true
-    # 延迟：2303 ms
-  - name: "US美国2"
-    type: http
-    server: "137.175.22.88"
-    port: 443
-    tls: true
-    skip-cert-verify: true
-    # 延迟：2304 ms
-  - name: "印度尼西亚-雅加达-07【家宽】"
-    type: socks5
-    server: "202.155.99.222"
-    port: 62000
-    username: "gebHTLF6"
-    password: "APJ7RmY9"
-    udp: true
-    # 延迟：2394 ms
-  - name: "科威特-01"
-    type: http
-    server: "38.54.124.170"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC608bh88vLlNZ7I8_5fRq_eCwoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：2466 ms
-  - name: "TH泰国 (2)"
-    type: socks5
-    server: "87.84.49.245"
-    port: 62000
-    username: "ks878449260d"
-    password: "YlRoWvE0dL_cUqS94wPeKnA4"
-    udp: true
-    # 延迟：2593 ms
-  - name: "泰国-曼谷-14【家宽】"
-    type: socks5
-    server: "87.81.70.254"
+    server: "87.81.71.89"
     port: 42000
-    username: "user2523"
-    password: "Ksnervw2"
+    username: "user9353"
+    password: "KsIJdV2U"
     udp: true
-    # 延迟：2596 ms
-  - name: "HK香港"
-    type: http
-    server: "fan.240104.xyz"
-    port: 443
-    tls: true
-    # 延迟：2608 ms
+    # 延迟：1216 ms
   - name: "泰国-曼谷-21【家宽】"
     type: socks5
     server: "87.84.49.206"
@@ -1820,19 +151,100 @@ proxies:
     username: "ks878449260d"
     password: "YlRoWvE0dL_cUqS94wPeKnA4"
     udp: true
-    # 延迟：2610 ms
-  - name: "未知地区 33"
+    # 延迟：1220 ms
+  - name: "泰国-曼谷-13【家宽】"
     type: socks5
-    server: "104.222.245.104"
-    port: 20127
+    server: "87.81.70.250"
+    port: 42000
+    username: "user2523"
+    password: "Ksnervw2"
     udp: true
-    # 延迟：2624 ms
-  - name: "未知地区 34"
+    # 延迟：1225 ms
+  - name: "TH泰国 (2)"
     type: socks5
-    server: "104.222.245.104"
-    port: 20184
+    server: "87.84.49.245"
+    port: 62000
+    username: "ks878449260d"
+    password: "YlRoWvE0dL_cUqS94wPeKnA4"
     udp: true
-    # 延迟：2634 ms
+    # 延迟：1230 ms
+  - name: "泰国-曼谷-20【家宽】"
+    type: socks5
+    server: "87.83.236.186"
+    port: 62000
+    username: "ks8783236c597"
+    password: "-D3s0GRfhYcd9Z4vaBy04ina"
+    udp: true
+    # 延迟：1233 ms
+  - name: "泰国-曼谷-22【家宽】"
+    type: socks5
+    server: "87.81.70.239"
+    port: 42000
+    username: "user2523"
+    password: "Ksnervw2"
+    udp: true
+    # 延迟：1286 ms
+  - name: "泰国-曼谷-12【家宽】"
+    type: socks5
+    server: "87.81.70.159"
+    port: 42000
+    username: "user2523"
+    password: "Ksnervw2"
+    udp: true
+    # 延迟：1289 ms
+  - name: "泰国-曼谷-15【家宽】"
+    type: socks5
+    server: "87.83.236.228"
+    port: 62000
+    username: "ks8783236c597"
+    password: "-D3s0GRfhYcd9Z4vaBy04ina"
+    udp: true
+    # 延迟：1294 ms
+  - name: "泰国-曼谷-14【家宽】"
+    type: socks5
+    server: "87.81.70.254"
+    port: 42000
+    username: "user2523"
+    password: "Ksnervw2"
+    udp: true
+    # 延迟：1299 ms
+  - name: "喀麦隆-02【家宽】"
+    type: http
+    server: "102.244.78.61"
+    port: 8086
+    # 延迟：1392 ms
+  - name: "SOCKS5-91.243.98.96:2080"
+    type: socks5
+    server: "91.243.98.96"
+    port: 2080
+    udp: true
+    # 延迟：1477 ms
+  - name: "印度尼西亚-雅加达-06【家宽】"
+    type: socks5
+    server: "198.87.102.86"
+    port: 62000
+    username: "Q7rN4d2S"
+    password: "KzL82W3E"
+    udp: true
+    # 延迟：1578 ms
+  - name: "SOCKS5-69.87.200.101:20147"
+    type: socks5
+    server: "69.87.200.101"
+    port: 20147
+    udp: true
+    # 延迟：1610 ms
+  - name: "US美国 22"
+    type: socks5
+    server: "104.222.242.132"
+    port: 20193
+    udp: true
+    # 延迟：1623 ms
+  - name: "SOCKS5-69.87.200.101:20004"
+    type: socks5
+    server: "69.87.200.101"
+    port: 20004
+    udp: true
+    # 延迟：1634 ms
   - name: "菲律宾"
     type: socks5
     server: "103.18.230.167"
@@ -1840,157 +252,245 @@ proxies:
     username: "upnti4lz"
     password: "1ivrel5u"
     udp: true
-    # 延迟：2906 ms
-  - name: "未知地区 205"
+    # 延迟：1671 ms
+  - name: "印度尼西亚-雅加达-05【家宽】"
+    type: socks5
+    server: "202.155.99.119"
+    port: 62000
+    username: "gebHTLF6"
+    password: "APJ7RmY9"
+    udp: true
+    # 延迟：1752 ms
+  - name: "HTTP-34.43.46.91:443"
     type: http
-    server: "200.26.184.32"
-    port: 999
-    # 延迟：3259 ms
-  - name: "未知地区 206"
+    server: "34.43.46.91"
+    port: 443
+    # 延迟：1842 ms
+  - name: "SOCKS5-69.87.200.101:20019"
+    type: socks5
+    server: "69.87.200.101"
+    port: 20019
+    udp: true
+    # 延迟：1882 ms
+  - name: "SOCKS5-57.128.249.250:9052"
+    type: socks5
+    server: "57.128.249.250"
+    port: 9052
+    udp: true
+    # 延迟：1908 ms
+  - name: "印度尼西亚-雅加达-07【家宽】"
+    type: socks5
+    server: "202.155.99.222"
+    port: 62000
+    username: "gebHTLF6"
+    password: "APJ7RmY9"
+    udp: true
+    # 延迟：2007 ms
+  - name: "SOCKS5-123.58.219.171:10808"
+    type: socks5
+    server: "123.58.219.171"
+    port: 10808
+    udp: true
+    # 延迟：2040 ms
+  - name: "SOCKS5-223.25.109.146:8199"
+    type: socks5
+    server: "223.25.109.146"
+    port: 8199
+    udp: true
+    # 延迟：2281 ms
+  - name: "SOCKS5-121.169.46.116:1090"
+    type: socks5
+    server: "121.169.46.116"
+    port: 1090
+    udp: true
+    # 延迟：2447 ms
+  - name: "HTTP-20.33.10.79:9480"
     type: http
-    server: "173.212.207.102"
-    port: 1214
-    # 延迟：3267 ms
-  - name: "未知地区 207"
-    type: http
-    server: "187.172.50.220"
-    port: 999
-    # 延迟：3492 ms
+    server: "20.33.10.79"
+    port: 9480
+    # 延迟：2523 ms
   - name: "JP日本"
     type: socks5
     server: "101.36.104.239"
     port: 10808
     udp: true
-    # 延迟：3615 ms
-  - name: "菲律宾-03"
-    type: http
-    server: "121.127.11.249"
-    port: 8081
-    username: "afY491o7YfK00koaXQD9kbE-iZA8lpLuOBV1_bBC609VcGydAQ4X0TfYP5Pg5-YRoXw609MC0WdYefYZbCn32A=="
-    password: "1"
-    tls: false
-    # 延迟：4266 ms
-  - name: "未知地区 209"
-    type: http
-    server: "45.174.174.52"
-    port: 999
-    # 延迟：4594 ms
-  - name: "未知地区 37"
-    type: socks5
-    server: "104.222.242.132"
-    port: 20063
-    udp: true
-    # 延迟：4599 ms
-  - name: "未知地区 38"
-    type: socks5
-    server: "69.87.200.101"
-    port: 20167
-    udp: true
-    # 延迟：4632 ms
-  - name: "未知地区 39"
-    type: socks5
-    server: "69.87.200.101"
-    port: 20004
-    udp: true
-    # 延迟：4637 ms
-  - name: "未知地区 40"
-    type: socks5
-    server: "195.13.182.211"
-    port: 8080
-    udp: true
-    # 延迟：5106 ms
-  - name: "未知地区 41"
-    type: socks5
-    server: "149.248.18.106"
-    port: 1081
-    udp: true
-    # 延迟：5393 ms
-  - name: "未知地区 42"
+    # 延迟：2611 ms
+  - name: "SOCKS5-104.222.245.104:20014"
     type: socks5
     server: "104.222.245.104"
-    port: 20025
-    udp: true
-    # 延迟：5610 ms
-  - name: "未知地区 210"
-    type: http
-    server: "185.194.190.28"
-    port: 8080
-    # 延迟：5917 ms
-  - name: "未知地区 211"
-    type: http
-    server: "185.153.231.35"
-    port: 33271
-    # 延迟：6411 ms
-  - name: "未知地区 43"
-    type: socks5
-    server: "104.222.242.132"
     port: 20014
     udp: true
-    # 延迟：6647 ms
-  - name: "未知地区 44"
+    # 延迟：2614 ms
+  - name: "SOCKS5-104.222.245.104:20106"
+    type: socks5
+    server: "104.222.245.104"
+    port: 20106
+    udp: true
+    # 延迟：2640 ms
+  - name: "HTTP-187.172.50.220:999"
+    type: http
+    server: "187.172.50.220"
+    port: 999
+    # 延迟：2661 ms
+  - name: "SOCKS5-8.218.241.215:30000"
+    type: socks5
+    server: "8.218.241.215"
+    port: 30000
+    udp: true
+    # 延迟：2978 ms
+  - name: "HTTP-43.167.221.153:8080"
+    type: http
+    server: "43.167.221.153"
+    port: 8080
+    # 延迟：3557 ms
+  - name: "SOCKS5-104.222.245.104:20000"
+    type: socks5
+    server: "104.222.245.104"
+    port: 20000
+    udp: true
+    # 延迟：3636 ms
+  - name: "SOCKS5-45.198.11.115:1082"
+    type: socks5
+    server: "45.198.11.115"
+    port: 1082
+    udp: true
+    # 延迟：3944 ms
+  - name: "印度尼西亚"
+    type: socks5
+    server: "198.87.102.86"
+    port: 62000
+    username: "Q7rN4d2S"
+    password: "KzL82W3E"
+    udp: true
+    # 延迟：3988 ms
+  - name: "US美国 39"
+    type: socks5
+    server: "47.85.9.228"
+    port: 10800
+    udp: true
+    # 延迟：4602 ms
+  - name: "SOCKS5-104.222.245.104:20124"
     type: socks5
     server: "104.222.245.104"
     port: 20124
     udp: true
-    # 延迟：6657 ms
-  - name: "US美国 45"
+    # 延迟：4617 ms
+  - name: "US美国 41"
+    type: socks5
+    server: "104.222.242.132"
+    port: 20038
+    udp: true
+    # 延迟：4625 ms
+  - name: "SOCKS5-104.222.242.132:20025"
+    type: socks5
+    server: "104.222.242.132"
+    port: 20025
+    udp: true
+    # 延迟：4627 ms
+  - name: "US美国2"
+    type: http
+    server: "137.175.22.88"
+    port: 443
+    tls: true
+    skip-cert-verify: true
+    # 延迟：5187 ms
+  - name: "SOCKS5-104.223.72.116:12345"
     type: socks5
     server: "104.223.72.116"
     port: 12345
     udp: true
-    # 延迟：7445 ms
-  - name: "未知地区 212"
+    # 延迟：5871 ms
+  - name: "US美国 17"
+    type: http
+    server: "18.61.230.250"
+    port: 59032
+    # 延迟：6061 ms
+  - name: "US美国 18"
+    type: http
+    server: "18.61.230.250"
+    port: 42188
+    # 延迟：6311 ms
+  - name: "HTTP-173.212.207.102:1214"
+    type: http
+    server: "173.212.207.102"
+    port: 1214
+    # 延迟：6477 ms
+  - name: "HTTP-91.107.186.23:8081"
     type: http
     server: "91.107.186.23"
     port: 8081
-    # 延迟：7753 ms
-  - name: "未知地区 46"
+    # 延迟：6488 ms
+  - name: "SOCKS5-104.222.242.132:20014"
+    type: socks5
+    server: "104.222.242.132"
+    port: 20014
+    udp: true
+    # 延迟：6966 ms
+  - name: "SOCKS5-104.222.245.104:20184"
+    type: socks5
+    server: "104.222.245.104"
+    port: 20184
+    udp: true
+    # 延迟：7926 ms
+  - name: "SOCKS5-104.222.242.132:20183"
+    type: socks5
+    server: "104.222.242.132"
+    port: 20183
+    udp: true
+    # 延迟：8762 ms
+  - name: "SOCKS5-69.87.200.101:20163"
+    type: socks5
+    server: "69.87.200.101"
+    port: 20163
+    udp: true
+    # 延迟：8853 ms
+  - name: "SOCKS5-69.87.200.101:20152"
+    type: socks5
+    server: "69.87.200.101"
+    port: 20152
+    udp: true
+    # 延迟：9645 ms
+  - name: "SOCKS5-104.222.242.132:20119"
+    type: socks5
+    server: "104.222.242.132"
+    port: 20119
+    udp: true
+    # 延迟：9718 ms
+  - name: "SOCKS5-101.36.112.205:1081"
+    type: socks5
+    server: "101.36.112.205"
+    port: 1081
+    udp: true
+    # 延迟：10739 ms
+  - name: "SOCKS5-65.21.252.66:10805"
     type: socks5
     server: "65.21.252.66"
     port: 10805
     udp: true
-    # 延迟：7838 ms
-  - name: "US美国 47"
-    type: socks5
-    server: "69.87.200.101"
-    port: 20083
-    udp: true
-    # 延迟：8568 ms
-  - name: "未知地区 48"
-    type: socks5
-    server: "57.128.249.250"
-    port: 9052
-    udp: true
-    # 延迟：8817 ms
-  - name: "未知地区 213"
-    type: http
-    server: "1.20.178.200"
-    port: 8080
-    # 延迟：8892 ms
-  - name: "未知地区 49"
+    # 延迟：11032 ms
+  - name: "SOCKS5-104.222.242.132:20040"
     type: socks5
     server: "104.222.242.132"
-    port: 20152
+    port: 20040
     udp: true
-    # 延迟：9612 ms
-  - name: "未知地区 50"
-    type: socks5
-    server: "8.222.145.33"
-    port: 30000
-    udp: true
-    # 延迟：11559 ms
-  - name: "未知地区 51"
-    type: socks5
-    server: "104.222.245.104"
-    port: 20055
-    udp: true
-    # 延迟：11766 ms
-  - name: "未知地区 52"
+    # 延迟：11122 ms
+  - name: "HTTP-61.245.30.166:5050"
+    type: http
+    server: "61.245.30.166"
+    port: 5050
+    # 延迟：11189 ms
+  - name: "SOCKS5-65.21.252.66:10813"
     type: socks5
     server: "65.21.252.66"
-    port: 10808
+    port: 10813
     udp: true
-    # 延迟：14994 ms
+    # 延迟：12203 ms
+  - name: "SOCKS5-69.87.200.101:20183"
+    type: socks5
+    server: "69.87.200.101"
+    port: 20183
+    udp: true
+    # 延迟：12720 ms
 proxy-groups:
   - name: "PROXY"
     type: select
@@ -2005,216 +505,24 @@ proxy-groups:
       - "2元/月机场 https://fo.maflya.com"
       - "关注TG: @flymaf"
       - "https://www.maflya.com"
-      - "法国-01"
-      - "比利时-04"
-      - "德国-03"
-      - "爱尔兰-01"
-      - "德国-05"
-      - "比利时-03"
-      - "比利时-02"
-      - "比利时-01"
-      - "卢森堡-06"
-      - "瑞士-03"
-      - "卢森堡-03"
-      - "瑞士-04"
-      - "德国-08"
-      - "德国-07"
-      - "瑞士-01"
-      - "意大利-04"
-      - "意大利-03"
-      - "阿尔及利亚-01"
-      - "波兰-03"
-      - "俄罗斯-04"
-      - "波兰-01"
-      - "波兰-02"
-      - "英国-16"
-      - "俄罗斯-03"
-      - "德国-04"
-      - "捷克-03"
-      - "英国-15"
-      - "英国-13"
-      - "捷克-02"
-      - "俄罗斯-01"
-      - "德国-12"
-      - "德国-11"
-      - "乌克兰-01"
-      - "挪威-03"
-      - "德国-10"
-      - "斯洛伐克-03"
-      - "奥地利-02"
-      - "奥地利-03"
-      - "奥地利-01"
-      - "瑞士-02"
-      - "斯洛伐克-02"
-      - "立陶宛-01"
-      - "保加利亚-01"
-      - "德国-09"
-      - "斯洛文尼亚-02"
-      - "乌克兰-02"
-      - "意大利-01"
-      - "拉脱维亚-02"
-      - "斯洛文尼亚-01"
-      - "土耳其-02"
-      - "摩洛哥-01"
-      - "马耳他-02"
-      - "克罗地亚-02"
-      - "乌克兰-03"
-      - "法国-02"
-      - "土耳其-04"
-      - "立陶宛-02"
-      - "英国-11"
-      - "克罗地亚-01"
-      - "丹麦-02"
-      - "英国-03"
-      - "西班牙-03"
-      - "土耳其-01"
-      - "丹麦-03"
-      - "芬兰-02"
-      - "匈牙利-01"
-      - "英国-06"
-      - "爱沙尼亚-03"
-      - "保加利亚-02"
-      - "美国-07"
-      - "美国-03"
-      - "加拿大-08"
-      - "加拿大-02"
-      - "西班牙-02"
-      - "加拿大-07"
-      - "法国-03"
-      - "希腊-02"
-      - "以色列-01"
-      - "英国-04"
-      - "西班牙-05"
-      - "加拿大-04"
-      - "英国-02"
-      - "未知地区 86"
-      - "法国-04"
-      - "埃及-01"
-      - "西班牙-04"
-      - "爱沙尼亚-02"
-      - "希腊-05"
-      - "丹麦-01"
-      - "希腊-04"
-      - "希腊-03"
-      - "希腊-01"
-      - "美国-10"
-      - "未知地区 97"
-      - "埃及-02"
-      - "格鲁吉亚-01"
-      - "印度-01"
-      - "印度-02"
-      - "未知地区 102"
-      - "阿联酋-01"
-      - "美国-09"
-      - "危地马拉-01"
-      - "约旦-01"
-      - "美国-11"
-      - "德国-01"
-      - "尼日利亚-01"
-      - "丹麦-04"
-      - "约旦-02"
-      - "阿联酋-02"
-      - "新加坡-04"
-      - "吉尔吉斯斯坦-02"
-      - "马耳他-01"
-      - "阿根廷-04"
-      - "阿根廷-07"
-      - "阿根廷-06"
-      - "阿根廷-03"
-      - "阿根廷-08"
-      - "加纳-01"
-      - "墨西哥-01"
-      - "尼加拉瓜-01"
-      - "阿根廷-05"
-      - "沙特阿拉伯-01"
-      - "阿根廷-02"
-      - "印度尼西亚-03"
-      - "蒙古-02"
-      - "印度尼西亚-02"
-      - "哈萨克斯坦-01"
-      - "吉尔吉斯斯坦-01"
-      - "蒙古-01"
-      - "Fr法国1"
-      - "南非-02"
-      - "NL荷兰"
-      - "日本-01"
-      - "韩国-03"
-      - "斯里兰卡-01"
-      - "巴拿马-01"
-      - "塞浦路斯-02"
-      - "越南-01"
-      - "泰国-02"
-      - "巴基斯坦-01"
-      - "马来西亚-01"
-      - "乌拉圭-02"
-      - "日本-07"
-      - "厄瓜多尔-01"
-      - "阿根廷-01"
-      - "菲律宾-01"
-      - "NL荷兰 (2)"
-      - "加拿大-09"
-      - "肯尼亚-01"
-      - "澳大利亚-13"
-      - "白俄罗斯-01"
-      - "巴西-04"
-      - "Côte d'Ivoire-01"
-      - "越南-02"
-      - "哥斯达黎加-02"
-      - "澳大利亚-08"
-      - "秘鲁-01"
-      - "哥斯达黎加-01"
-      - "澳大利亚-09"
-      - "澳大利亚-03"
-      - "秘鲁-02"
-      - "澳大利亚-06"
-      - "澳大利亚-07"
-      - "澳大利亚-11"
-      - "澳大利亚-05"
-      - "日本-08"
-      - "澳大利亚-10"
-      - "日本-05"
-      - "日本-06"
-      - "巴西-02"
-      - "澳大利亚-04"
-      - "智利-03"
-      - "智利-02"
-      - "澳大利亚-01"
-      - "澳大利亚-12"
-      - "日本-02"
-      - "新西兰-02"
-      - "未知地区 181"
-      - "新西兰-04"
-      - "智利-04"
-      - "中国-02"
-      - "未知地区 185"
-      - "未知地区 186"
-      - "巴西-05"
-      - "未知地区 188"
-      - "未知地区 189"
-      - "未知地区 190"
-      - "未知地区 191"
-      - "未知地区 192"
-      - "未知地区 193"
-      - "智利-01"
-      - "us美国5"
-      - "冰岛-01"
-      - "未知地区 197"
-      - "US美国"
-      - "美国-06"
-      - "玻利维亚-01"
-      - "喀麦隆-02【家宽】"
-      - "US美国2"
-      - "科威特-01"
+      - "HTTP-20.235.56.94:8080"
+      - "HTTP-20.98.234.24:8080"
       - "HK香港"
-      - "未知地区 205"
-      - "未知地区 206"
-      - "未知地区 207"
-      - "菲律宾-03"
-      - "未知地区 209"
-      - "未知地区 210"
-      - "未知地区 211"
-      - "未知地区 212"
-      - "未知地区 213"
+      - "HTTP-102.244.78.61:8089"
+      - "us美国5"
+      - "HTTP-102.244.78.61:8081"
+      - "US美国"
+      - "喀麦隆-02【家宽】"
+      - "HTTP-34.43.46.91:443"
+      - "HTTP-20.33.10.79:9480"
+      - "HTTP-187.172.50.220:999"
+      - "HTTP-43.167.221.153:8080"
+      - "US美国2"
+      - "US美国 17"
+      - "US美国 18"
+      - "HTTP-173.212.207.102:1214"
+      - "HTTP-91.107.186.23:8081"
+      - "HTTP-61.245.30.166:5050"
   - name: "HTTP-自动选择"
     type: url-test
     url: "https://www.gstatic.com/generate_204"
@@ -2224,271 +532,81 @@ proxy-groups:
       - "2元/月机场 https://fo.maflya.com"
       - "关注TG: @flymaf"
       - "https://www.maflya.com"
-      - "法国-01"
-      - "比利时-04"
-      - "德国-03"
-      - "爱尔兰-01"
-      - "德国-05"
-      - "比利时-03"
-      - "比利时-02"
-      - "比利时-01"
-      - "卢森堡-06"
-      - "瑞士-03"
-      - "卢森堡-03"
-      - "瑞士-04"
-      - "德国-08"
-      - "德国-07"
-      - "瑞士-01"
-      - "意大利-04"
-      - "意大利-03"
-      - "阿尔及利亚-01"
-      - "波兰-03"
-      - "俄罗斯-04"
-      - "波兰-01"
-      - "波兰-02"
-      - "英国-16"
-      - "俄罗斯-03"
-      - "德国-04"
-      - "捷克-03"
-      - "英国-15"
-      - "英国-13"
-      - "捷克-02"
-      - "俄罗斯-01"
-      - "德国-12"
-      - "德国-11"
-      - "乌克兰-01"
-      - "挪威-03"
-      - "德国-10"
-      - "斯洛伐克-03"
-      - "奥地利-02"
-      - "奥地利-03"
-      - "奥地利-01"
-      - "瑞士-02"
-      - "斯洛伐克-02"
-      - "立陶宛-01"
-      - "保加利亚-01"
-      - "德国-09"
-      - "斯洛文尼亚-02"
-      - "乌克兰-02"
-      - "意大利-01"
-      - "拉脱维亚-02"
-      - "斯洛文尼亚-01"
-      - "土耳其-02"
-      - "摩洛哥-01"
-      - "马耳他-02"
-      - "克罗地亚-02"
-      - "乌克兰-03"
-      - "法国-02"
-      - "土耳其-04"
-      - "立陶宛-02"
-      - "英国-11"
-      - "克罗地亚-01"
-      - "丹麦-02"
-      - "英国-03"
-      - "西班牙-03"
-      - "土耳其-01"
-      - "丹麦-03"
-      - "芬兰-02"
-      - "匈牙利-01"
-      - "英国-06"
-      - "爱沙尼亚-03"
-      - "保加利亚-02"
-      - "美国-07"
-      - "美国-03"
-      - "加拿大-08"
-      - "加拿大-02"
-      - "西班牙-02"
-      - "加拿大-07"
-      - "法国-03"
-      - "希腊-02"
-      - "以色列-01"
-      - "英国-04"
-      - "西班牙-05"
-      - "加拿大-04"
-      - "英国-02"
-      - "未知地区 86"
-      - "法国-04"
-      - "埃及-01"
-      - "西班牙-04"
-      - "爱沙尼亚-02"
-      - "希腊-05"
-      - "丹麦-01"
-      - "希腊-04"
-      - "希腊-03"
-      - "希腊-01"
-      - "美国-10"
-      - "未知地区 97"
-      - "埃及-02"
-      - "格鲁吉亚-01"
-      - "印度-01"
-      - "印度-02"
-      - "未知地区 102"
-      - "阿联酋-01"
-      - "美国-09"
-      - "危地马拉-01"
-      - "约旦-01"
-      - "美国-11"
-      - "德国-01"
-      - "尼日利亚-01"
-      - "丹麦-04"
-      - "约旦-02"
-      - "阿联酋-02"
-      - "新加坡-04"
-      - "吉尔吉斯斯坦-02"
-      - "马耳他-01"
-      - "阿根廷-04"
-      - "阿根廷-07"
-      - "阿根廷-06"
-      - "阿根廷-03"
-      - "阿根廷-08"
-      - "加纳-01"
-      - "墨西哥-01"
-      - "尼加拉瓜-01"
-      - "阿根廷-05"
-      - "沙特阿拉伯-01"
-      - "阿根廷-02"
-      - "印度尼西亚-03"
-      - "蒙古-02"
-      - "印度尼西亚-02"
-      - "哈萨克斯坦-01"
-      - "吉尔吉斯斯坦-01"
-      - "蒙古-01"
-      - "Fr法国1"
-      - "南非-02"
-      - "NL荷兰"
-      - "日本-01"
-      - "韩国-03"
-      - "斯里兰卡-01"
-      - "巴拿马-01"
-      - "塞浦路斯-02"
-      - "越南-01"
-      - "泰国-02"
-      - "巴基斯坦-01"
-      - "马来西亚-01"
-      - "乌拉圭-02"
-      - "日本-07"
-      - "厄瓜多尔-01"
-      - "阿根廷-01"
-      - "菲律宾-01"
-      - "NL荷兰 (2)"
-      - "加拿大-09"
-      - "肯尼亚-01"
-      - "澳大利亚-13"
-      - "白俄罗斯-01"
-      - "巴西-04"
-      - "Côte d'Ivoire-01"
-      - "越南-02"
-      - "哥斯达黎加-02"
-      - "澳大利亚-08"
-      - "秘鲁-01"
-      - "哥斯达黎加-01"
-      - "澳大利亚-09"
-      - "澳大利亚-03"
-      - "秘鲁-02"
-      - "澳大利亚-06"
-      - "澳大利亚-07"
-      - "澳大利亚-11"
-      - "澳大利亚-05"
-      - "日本-08"
-      - "澳大利亚-10"
-      - "日本-05"
-      - "日本-06"
-      - "巴西-02"
-      - "澳大利亚-04"
-      - "智利-03"
-      - "智利-02"
-      - "澳大利亚-01"
-      - "澳大利亚-12"
-      - "日本-02"
-      - "新西兰-02"
-      - "未知地区 181"
-      - "新西兰-04"
-      - "智利-04"
-      - "中国-02"
-      - "未知地区 185"
-      - "未知地区 186"
-      - "巴西-05"
-      - "未知地区 188"
-      - "未知地区 189"
-      - "未知地区 190"
-      - "未知地区 191"
-      - "未知地区 192"
-      - "未知地区 193"
-      - "智利-01"
-      - "us美国5"
-      - "冰岛-01"
-      - "未知地区 197"
-      - "US美国"
-      - "美国-06"
-      - "玻利维亚-01"
-      - "喀麦隆-02【家宽】"
-      - "US美国2"
-      - "科威特-01"
+      - "HTTP-20.235.56.94:8080"
+      - "HTTP-20.98.234.24:8080"
       - "HK香港"
-      - "未知地区 205"
-      - "未知地区 206"
-      - "未知地区 207"
-      - "菲律宾-03"
-      - "未知地区 209"
-      - "未知地区 210"
-      - "未知地区 211"
-      - "未知地区 212"
-      - "未知地区 213"
+      - "HTTP-102.244.78.61:8089"
+      - "us美国5"
+      - "HTTP-102.244.78.61:8081"
+      - "US美国"
+      - "喀麦隆-02【家宽】"
+      - "HTTP-34.43.46.91:443"
+      - "HTTP-20.33.10.79:9480"
+      - "HTTP-187.172.50.220:999"
+      - "HTTP-43.167.221.153:8080"
+      - "US美国2"
+      - "US美国 17"
+      - "US美国 18"
+      - "HTTP-173.212.207.102:1214"
+      - "HTTP-91.107.186.23:8081"
+      - "HTTP-61.245.30.166:5050"
   - name: "SOCKS5-手动选择"
     type: select
     proxies:
       - "2元/月机场 https://fo.maflya.com（SOCKS5）"
       - "关注TG: @flymaf（SOCKS5）"
       - "https://www.maflya.com（SOCKS5）"
-      - "未知地区 04"
-      - "未知地区 05"
       - "墨西哥-墨西哥城-13【家宽】"
-      - "未知地区 07"
-      - "未知地区 08"
-      - "US美国 09"
+      - "SOCKS5-82.180.146.251:10800"
       - "泰国-曼谷-29【家宽】"
       - "泰国-曼谷-16【家宽】"
-      - "泰国-曼谷-22【家宽】"
-      - "未知地区 13"
-      - "未知地区 14"
-      - "泰国-曼谷-15【家宽】"
-      - "泰国-曼谷-20【家宽】"
-      - "泰国-曼谷-19【家宽】"
       - "TH泰国"
-      - "泰国-曼谷-13【家宽】"
-      - "未知地区 20"
-      - "印度尼西亚-雅加达-06【家宽】"
-      - "未知地区 22"
-      - "印度尼西亚"
-      - "泰国-曼谷-12【家宽】"
-      - "未知地区 25"
       - "泰国-曼谷-07【家宽】"
-      - "印度尼西亚-雅加达-05【家宽】"
-      - "未知地区 28"
-      - "印度尼西亚-雅加达-07【家宽】"
-      - "TH泰国 (2)"
-      - "泰国-曼谷-14【家宽】"
+      - "泰国-曼谷-19【家宽】"
       - "泰国-曼谷-21【家宽】"
-      - "未知地区 33"
-      - "未知地区 34"
+      - "泰国-曼谷-13【家宽】"
+      - "TH泰国 (2)"
+      - "泰国-曼谷-20【家宽】"
+      - "泰国-曼谷-22【家宽】"
+      - "泰国-曼谷-12【家宽】"
+      - "泰国-曼谷-15【家宽】"
+      - "泰国-曼谷-14【家宽】"
+      - "SOCKS5-91.243.98.96:2080"
+      - "印度尼西亚-雅加达-06【家宽】"
+      - "SOCKS5-69.87.200.101:20147"
+      - "US美国 22"
+      - "SOCKS5-69.87.200.101:20004"
       - "菲律宾"
+      - "印度尼西亚-雅加达-05【家宽】"
+      - "SOCKS5-69.87.200.101:20019"
+      - "SOCKS5-57.128.249.250:9052"
+      - "印度尼西亚-雅加达-07【家宽】"
+      - "SOCKS5-123.58.219.171:10808"
+      - "SOCKS5-223.25.109.146:8199"
+      - "SOCKS5-121.169.46.116:1090"
       - "JP日本"
-      - "未知地区 37"
-      - "未知地区 38"
-      - "未知地区 39"
-      - "未知地区 40"
-      - "未知地区 41"
-      - "未知地区 42"
-      - "未知地区 43"
-      - "未知地区 44"
-      - "US美国 45"
-      - "未知地区 46"
-      - "US美国 47"
-      - "未知地区 48"
-      - "未知地区 49"
-      - "未知地区 50"
-      - "未知地区 51"
-      - "未知地区 52"
+      - "SOCKS5-104.222.245.104:20014"
+      - "SOCKS5-104.222.245.104:20106"
+      - "SOCKS5-8.218.241.215:30000"
+      - "SOCKS5-104.222.245.104:20000"
+      - "SOCKS5-45.198.11.115:1082"
+      - "印度尼西亚"
+      - "US美国 39"
+      - "SOCKS5-104.222.245.104:20124"
+      - "US美国 41"
+      - "SOCKS5-104.222.242.132:20025"
+      - "SOCKS5-104.223.72.116:12345"
+      - "SOCKS5-104.222.242.132:20014"
+      - "SOCKS5-104.222.245.104:20184"
+      - "SOCKS5-104.222.242.132:20183"
+      - "SOCKS5-69.87.200.101:20163"
+      - "SOCKS5-69.87.200.101:20152"
+      - "SOCKS5-104.222.242.132:20119"
+      - "SOCKS5-101.36.112.205:1081"
+      - "SOCKS5-65.21.252.66:10805"
+      - "SOCKS5-104.222.242.132:20040"
+      - "SOCKS5-65.21.252.66:10813"
+      - "SOCKS5-69.87.200.101:20183"
   - name: "SOCKS5-自动选择"
     type: url-test
     url: "https://www.gstatic.com/generate_204"
@@ -2498,54 +616,56 @@ proxy-groups:
       - "2元/月机场 https://fo.maflya.com（SOCKS5）"
       - "关注TG: @flymaf（SOCKS5）"
       - "https://www.maflya.com（SOCKS5）"
-      - "未知地区 04"
-      - "未知地区 05"
       - "墨西哥-墨西哥城-13【家宽】"
-      - "未知地区 07"
-      - "未知地区 08"
-      - "US美国 09"
+      - "SOCKS5-82.180.146.251:10800"
       - "泰国-曼谷-29【家宽】"
       - "泰国-曼谷-16【家宽】"
-      - "泰国-曼谷-22【家宽】"
-      - "未知地区 13"
-      - "未知地区 14"
-      - "泰国-曼谷-15【家宽】"
-      - "泰国-曼谷-20【家宽】"
-      - "泰国-曼谷-19【家宽】"
       - "TH泰国"
-      - "泰国-曼谷-13【家宽】"
-      - "未知地区 20"
-      - "印度尼西亚-雅加达-06【家宽】"
-      - "未知地区 22"
-      - "印度尼西亚"
-      - "泰国-曼谷-12【家宽】"
-      - "未知地区 25"
       - "泰国-曼谷-07【家宽】"
-      - "印度尼西亚-雅加达-05【家宽】"
-      - "未知地区 28"
-      - "印度尼西亚-雅加达-07【家宽】"
-      - "TH泰国 (2)"
-      - "泰国-曼谷-14【家宽】"
+      - "泰国-曼谷-19【家宽】"
       - "泰国-曼谷-21【家宽】"
-      - "未知地区 33"
-      - "未知地区 34"
+      - "泰国-曼谷-13【家宽】"
+      - "TH泰国 (2)"
+      - "泰国-曼谷-20【家宽】"
+      - "泰国-曼谷-22【家宽】"
+      - "泰国-曼谷-12【家宽】"
+      - "泰国-曼谷-15【家宽】"
+      - "泰国-曼谷-14【家宽】"
+      - "SOCKS5-91.243.98.96:2080"
+      - "印度尼西亚-雅加达-06【家宽】"
+      - "SOCKS5-69.87.200.101:20147"
+      - "US美国 22"
+      - "SOCKS5-69.87.200.101:20004"
       - "菲律宾"
+      - "印度尼西亚-雅加达-05【家宽】"
+      - "SOCKS5-69.87.200.101:20019"
+      - "SOCKS5-57.128.249.250:9052"
+      - "印度尼西亚-雅加达-07【家宽】"
+      - "SOCKS5-123.58.219.171:10808"
+      - "SOCKS5-223.25.109.146:8199"
+      - "SOCKS5-121.169.46.116:1090"
       - "JP日本"
-      - "未知地区 37"
-      - "未知地区 38"
-      - "未知地区 39"
-      - "未知地区 40"
-      - "未知地区 41"
-      - "未知地区 42"
-      - "未知地区 43"
-      - "未知地区 44"
-      - "US美国 45"
-      - "未知地区 46"
-      - "US美国 47"
-      - "未知地区 48"
-      - "未知地区 49"
-      - "未知地区 50"
-      - "未知地区 51"
-      - "未知地区 52"
+      - "SOCKS5-104.222.245.104:20014"
+      - "SOCKS5-104.222.245.104:20106"
+      - "SOCKS5-8.218.241.215:30000"
+      - "SOCKS5-104.222.245.104:20000"
+      - "SOCKS5-45.198.11.115:1082"
+      - "印度尼西亚"
+      - "US美国 39"
+      - "SOCKS5-104.222.245.104:20124"
+      - "US美国 41"
+      - "SOCKS5-104.222.242.132:20025"
+      - "SOCKS5-104.223.72.116:12345"
+      - "SOCKS5-104.222.242.132:20014"
+      - "SOCKS5-104.222.245.104:20184"
+      - "SOCKS5-104.222.242.132:20183"
+      - "SOCKS5-69.87.200.101:20163"
+      - "SOCKS5-69.87.200.101:20152"
+      - "SOCKS5-104.222.242.132:20119"
+      - "SOCKS5-101.36.112.205:1081"
+      - "SOCKS5-65.21.252.66:10805"
+      - "SOCKS5-104.222.242.132:20040"
+      - "SOCKS5-65.21.252.66:10813"
+      - "SOCKS5-69.87.200.101:20183"
 rules:
   - MATCH,PROXY

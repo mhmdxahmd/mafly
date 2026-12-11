@@ -2,42 +2,42 @@
   <channel id="CGTN.yt">
     <display-name lang="en">CGTN LIVE</display-name>
   </channel>
-  <programme channel="CGTN.yt" start="20261211150000 +0000" stop="20261211180000 +0000">
+  <programme channel="CGTN.yt" start="20261211200000 +0000" stop="20261211230000 +0000">
     <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261211180000 +0000" stop="20261211210000 +0000">
+  <programme channel="CGTN.yt" start="20261211230000 +0000" stop="20261212020000 +0000">
     <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261211210000 +0000" stop="20261212000000 +0000">
+  <programme channel="CGTN.yt" start="20261212020000 +0000" stop="20261212050000 +0000">
     <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261212000000 +0000" stop="20261212030000 +0000">
+  <programme channel="CGTN.yt" start="20261212050000 +0000" stop="20261212080000 +0000">
     <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261212030000 +0000" stop="20261212060000 +0000">
+  <programme channel="CGTN.yt" start="20261212080000 +0000" stop="20261212110000 +0000">
     <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261212060000 +0000" stop="20261212090000 +0000">
+  <programme channel="CGTN.yt" start="20261212110000 +0000" stop="20261212140000 +0000">
     <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261212090000 +0000" stop="20261212120000 +0000">
+  <programme channel="CGTN.yt" start="20261212140000 +0000" stop="20261212170000 +0000">
     <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261212120000 +0000" stop="20261212150000 +0000">
+  <programme channel="CGTN.yt" start="20261212170000 +0000" stop="20261212200000 +0000">
     <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>

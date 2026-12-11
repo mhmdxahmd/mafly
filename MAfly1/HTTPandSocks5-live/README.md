@@ -47,19 +47,19 @@ Cloudflare 优选使用 1 MB 下载测试。每轮均要求 HTTP 200、速度至
 - **YAML 宣传入口**：文件开头的三条宣传说明是注释，不是代理节点。机场官网、TG 和网站链接没有提供代理服务器地址、端口及认证参数，不能伪造成可连接节点；真实节点均保留原始地址、端口、协议、认证和测速排序。
 - **地区 OVPN**：`VPNGate.ovpn.zip` 同时包含 `ovpn/regions/` 地区汇总配置与 `ovpn/nodes/` 单节点配置。只有认证材料完全相同的节点才合并 remote；不同证书的节点分开输出。
 ### 本次 ZIP 实际生成的地区配置
-- `ovpn/regions/Finland.ovpn`：Finland，1 个节点，认证配置分组 1 组。
-- `ovpn/regions/Japan-01.ovpn`：Japan，32 个节点，认证配置分组 2 组。
-- `ovpn/regions/Japan-02.ovpn`：Japan，4 个节点，认证配置分组 2 组。
-- `ovpn/regions/Korea Republic of-01.ovpn`：Korea Republic of，31 个节点，认证配置分组 2 组。
-- `ovpn/regions/Korea Republic of-02.ovpn`：Korea Republic of，3 个节点，认证配置分组 2 组。
-- `ovpn/regions/Mexico.ovpn`：Mexico，1 个节点，认证配置分组 1 组。
-- `ovpn/regions/Panama.ovpn`：Panama，1 个节点，认证配置分组 1 组。
-- `ovpn/regions/Russian Federation-01.ovpn`：Russian Federation，6 个节点，认证配置分组 2 组。
-- `ovpn/regions/Russian Federation-02.ovpn`：Russian Federation，3 个节点，认证配置分组 2 组。
-- `ovpn/regions/Thailand-01.ovpn`：Thailand，2 个节点，认证配置分组 2 组。
-- `ovpn/regions/Thailand-02.ovpn`：Thailand，9 个节点，认证配置分组 2 组。
-- `ovpn/regions/United States.ovpn`：United States，2 个节点，认证配置分组 1 组。
-- `ovpn/regions/Venezuela.ovpn`：Venezuela，1 个节点，认证配置分组 1 组。
-- `ovpn/regions/Viet Nam.ovpn`：Viet Nam，3 个节点，认证配置分组 1 组。
+- `ovpn/regions/Argentina.ovpn`：Argentina，1 个节点，认证配置分组 1 组。
+- `ovpn/regions/Canada.ovpn`：Canada，3 个节点，认证配置分组 1 组。
+- `ovpn/regions/Croatia (LOCAL Name_ Hrvatska).ovpn`：Croatia (LOCAL Name_ Hrvatska)，4 个节点，认证配置分组 1 组。
+- `ovpn/regions/Ecuador.ovpn`：Ecuador，1 个节点，认证配置分组 1 组。
+- `ovpn/regions/Hungary.ovpn`：Hungary，1 个节点，认证配置分组 1 组。
+- `ovpn/regions/Japan-01.ovpn`：Japan，44 个节点，认证配置分组 2 组。
+- `ovpn/regions/Japan-02.ovpn`：Japan，3 个节点，认证配置分组 2 组。
+- `ovpn/regions/Korea Republic of.ovpn`：Korea Republic of，22 个节点，认证配置分组 1 组。
+- `ovpn/regions/Russian Federation-01.ovpn`：Russian Federation，7 个节点，认证配置分组 2 组。
+- `ovpn/regions/Russian Federation-02.ovpn`：Russian Federation，8 个节点，认证配置分组 2 组。
+- `ovpn/regions/Thailand-01.ovpn`：Thailand，1 个节点，认证配置分组 2 组。
+- `ovpn/regions/Thailand-02.ovpn`：Thailand，1 个节点，认证配置分组 2 组。
+- `ovpn/regions/United Kingdom.ovpn`：United Kingdom，1 个节点，认证配置分组 1 组。
+- `ovpn/regions/Viet Nam.ovpn`：Viet Nam，1 个节点，认证配置分组 1 组。
 
 MAFLYA · https://www.maflya.com · Telegram @flymaf

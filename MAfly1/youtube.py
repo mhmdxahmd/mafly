@@ -178,7 +178,6 @@ CHANNEL_GROUPS = {
 
 # ============================================================
 # 📺 动态播放列表频道配置
-# 键为频道 handle（不含 @），首次使用时可留空 ucid，自动解析
 # ============================================================
 DYNAMIC_PLAYLIST_CHANNELS = {
     "8-hkmovie": {
@@ -189,7 +188,7 @@ DYNAMIC_PLAYLIST_CHANNELS = {
 }
 
 # ============================================================
-# 🌐 YouTube 代理配置（全量显式展开 SOCKS5 与所有备用代理）
+# 🌐 YouTube 代理配置
 # ============================================================
 SOCKS5_PROXIES = [
     "socks5://u8628475611:3e6nK5ESpJmSZ5sK@45.192.242.201:8888",
@@ -197,17 +196,17 @@ SOCKS5_PROXIES = [
 ]
 
 PRIMARY_PROXIES = [
-    "http://192.168.10.2:20171",       # 本地软路由设置为这个IP,优选读取整个代理在往下
-    "https://fan.240104.xyz:443",       # HK香港
-    "https://fan.226278.xyz:443",       # US美国
-    "https://103.97.88.154:443",       # 荷兰_1
-    "https://137.175.22.88:443",       # US美国2
+    "http://192.168.10.2:20171",
+    "https://fan.240104.xyz:443",
+    "https://fan.226278.xyz:443",
+    "https://103.97.88.154:443",
+    "https://137.175.22.88:443",
 ]
 
 BACKUP_PROXIES = [
-    "https://102.244.78.61:8086",     # 喀麦隆-02
-    "https://24.142.229.178:8090 ",      # 美国_3
-    "https://138.199.35.219:9002",      # 美国_13
+    "https://102.244.78.61:8086",
+    "https://24.142.229.178:8090",
+    "https://138.199.35.219:9002",
 ]
 
 
@@ -394,7 +393,6 @@ class Spider(BaseSpider):
     def homeContent(self, filter):
         classes = [{"type_id": name, "type_name": name} for name in CHANNEL_GROUPS.keys()]
 
-        # 追加动态播放列表频道
         for key, meta in DYNAMIC_PLAYLIST_CHANNELS.items():
             classes.append({
                 "type_id": f"dyn_pl:{key}",
@@ -427,11 +425,9 @@ class Spider(BaseSpider):
         }
 
     def categoryContent(self, tid, pg, filter, extend):
-        # ---- 动态播放列表频道：返回该频道下的播放列表作为子分类 ----
         if tid.startswith("dyn_pl:"):
             return self._dynamic_playlist_categories(tid.split(":", 1)[1])
 
-        # ---- 原有硬编码分类逻辑 ----
         items = []
         channels = CHANNEL_GROUPS.get(tid, [])
         for vid, name in channels:
@@ -449,11 +445,9 @@ class Spider(BaseSpider):
     def detailContent(self, ids):
         vid = ids[0]
 
-        # ---- 播放列表详情：展开为该列表下的视频列表 ----
         if vid.startswith("playlist:"):
             return self._playlist_detail(vid.split(":", 1)[1])
 
-        # ---- 原有 promo / 频道逻辑 ----
         if vid == "promo_1":
             date_str = self._get_current_date_str()
             promo_1_pic = self.get_channel_logo("promo_1") or PROMO_LOGO_PIC
@@ -519,24 +513,36 @@ class Spider(BaseSpider):
         })
 
         if media_url:
-            kind = 'master' if is_live_hls else 'vod'
-            play_url = self._cache_hls_url(
-                media_url,
-                video_id=video_id,
-                kind=kind,
-                proxy=used_proxy,
-                user_agent=used_ua
-            )
-            req_headers = self.headers.copy()
-            req_headers['User-Agent'] = used_ua
-            return {
-                "parse": 0,
-                "jx": 0,
-                "url": play_url,
-                "header": req_headers,
-                "format": "application/x-mpegURL" if is_live_hls else "",
-                "logo": TV_LOGO_WATERMARK
-            }
+            if is_live_hls:
+                # 直播 m3u8 走本地代理
+                play_url = self._cache_hls_url(
+                    media_url,
+                    video_id=video_id,
+                    kind='master',
+                    proxy=used_proxy,
+                    user_agent=used_ua
+                )
+                return {
+                    "parse": 0,
+                    "jx": 0,
+                    "url": play_url,
+                    "header": self.headers,
+                    "format": "application/x-mpegURL",
+                    "logo": TV_LOGO_WATERMARK
+                }
+            else:
+                # 点播 MP4 直接返回给播放器处理，解决 Range 截断导致的崩溃
+                return {
+                    "parse": 0,
+                    "jx": 0,
+                    "url": media_url,
+                    "header": {
+                        "User-Agent": used_ua,
+                        "Referer": "https://www.youtube.com/",
+                        "Origin": "https://www.youtube.com"
+                    },
+                    "logo": TV_LOGO_WATERMARK
+                }
 
         debug_log(f"fallback parse=1 for vid={video_id}")
         return {
@@ -547,7 +553,6 @@ class Spider(BaseSpider):
         }
 
     def _pick_best_vod_url(self, streaming_data):
-        """优先挑选带音频的 progressive 完整流，其次挑音频/MP4 流"""
         formats = streaming_data.get('formats') or []
         progressive_candidates = []
         for fmt in formats:
@@ -662,7 +667,6 @@ class Spider(BaseSpider):
 
                         streaming_data = data.get('streamingData') or {}
 
-                        # 1. 实时直播 HLS
                         hls = (streaming_data.get('hlsManifestUrl') or '').strip()
                         if hls:
                             return {
@@ -673,7 +677,6 @@ class Spider(BaseSpider):
                                 'client': client_tag
                             }
 
-                        # 2. 非直播点播/音乐合集直链
                         vod_url = self._pick_best_vod_url(streaming_data)
                         if vod_url:
                             return {
@@ -721,20 +724,17 @@ class Spider(BaseSpider):
         return f'http://127.0.0.1:9978/proxy?do=py&type=pic&url={encoded}'
 
     # ============================================================
-    # 🆕 动态播放列表相关方法
+    # 🆕 动态播放列表相关方法 (修复版)
     # ============================================================
 
     def _resolve_channel_ucid(self, handle):
-        """通过频道 handle（如 @8-hkmovie）解析 UCID"""
         url = f"https://www.youtube.com/{handle}"
         try:
             resp, _ = self.request_with_proxy_fallback("GET", url, timeout=8)
             if resp and resp.status_code == 200:
-                # 优先从 meta 标签提取
                 m = re.search(r'itemprop="channelId"\s+content="(UC[^"]+)"', resp.text)
                 if m:
                     return m.group(1)
-                # 兜底从 JSON 中提取
                 m = re.search(r'"channelId":"(UC[^"]+)"', resp.text)
                 if m:
                     return m.group(1)
@@ -743,7 +743,6 @@ class Spider(BaseSpider):
         return ""
 
     def _dynamic_playlist_categories(self, channel_key):
-        """返回指定频道下的播放列表作为子分类"""
         meta = DYNAMIC_PLAYLIST_CHANNELS.get(channel_key)
         if not meta:
             return {"list": [], "page": 1, "pagecount": 0, "limit": 0, "total": 0}
@@ -777,92 +776,49 @@ class Spider(BaseSpider):
         return {"list": items, "page": 1, "pagecount": 1, "limit": len(items), "total": len(items)}
 
     def _fetch_channel_playlists(self, ucid):
-        """通过 InnerTube browse 获取频道的播放列表网格"""
+        """直接从频道网页的 ytInitialData 中提取播放列表，避免 API 失效"""
         channel_url = f"https://www.youtube.com/channel/{ucid}/playlists"
         try:
-            resp, _ = self.request_with_proxy_fallback("GET", channel_url, timeout=8)
+            resp, _ = self.request_with_proxy_fallback("GET", channel_url, timeout=10)
             if not resp or resp.status_code != 200:
                 return []
 
-            params = self._extract_playlists_params(resp.text)
-            if not params:
-                debug_log(f"未找到 playlists params for {ucid}")
-                return []
-
-            return self._browse_playlists_by_params(ucid, params)
+            m = re.search(r'ytInitialData\s*=\s*({.+?});</script>', resp.text)
+            if not m:
+                m = re.search(r'ytInitialData\s*=\s*({.+?});', resp.text)
+            
+            if m:
+                data = json.loads(m.group(1))
+                return self._parse_playlist_grid(data)
         except Exception as e:
             debug_log(f"_fetch_channel_playlists error {ucid}: {e}")
-            return []
-
-    def _extract_playlists_params(self, page):
-        """从频道页 HTML 中提取 playlists 标签对应的 params"""
-        # 优先：找 tabRenderer 中 title 含 Playlist 的 params
-        m = re.search(
-            r'"tabRenderer".{0,600}?"title":"[^"]*[Pp]laylist[^"]*".{0,600}?"params":"([^"]+)"',
-            page, re.DOTALL
-        )
-        if m:
-            return m.group(1)
-        # 兜底：取第一个长度合理的 params
-        all_params = re.findall(r'"params":"([^"]{20,})"', page)
-        return all_params[0] if all_params else ""
-
-    def _browse_playlists_by_params(self, ucid, params):
-        payload = {
-            "context": {
-                "client": {
-                    "clientName": "WEB",
-                    "clientVersion": "2.20251110.01.00",
-                    "hl": "zh-TW",
-                    "gl": "TW",
-                }
-            },
-            "browseId": ucid,
-            "params": params,
-        }
-        resp, _ = self.request_with_proxy_fallback(
-            "POST",
-            "https://www.youtube.com/youtubei/v1/browse?prettyPrint=false",
-            json=payload,
-            headers={"Content-Type": "application/json"},
-            timeout=8,
-        )
-        if not resp or resp.status_code != 200:
-            return []
-        return self._parse_playlist_grid(resp.json())
+        return []
 
     def _parse_playlist_grid(self, data):
-        """解析播放列表网格：兼容 lockupViewModel（新）和 gridPlaylistRenderer（旧）"""
         results = []
 
-        # 新结构：lockupViewModel，contentType 为 LOCKUP_CONTENT_TYPE_PLAYLIST
+        # 新结构
         for lockup in self._deep_find(data, "lockupViewModel"):
-            if lockup.get("contentType") != "LOCKUP_CONTENT_TYPE_PLAYLIST":
-                continue
-            pl_id = lockup.get("contentId", "")
-            if not pl_id:
-                continue
-            title = self._lockup_title(lockup) or pl_id
-            thumb = self._lockup_thumbnail(lockup)
-            results.append({"id": pl_id, "title": title, "thumbnail": thumb})
+            if lockup.get("contentType") == "LOCKUP_CONTENT_TYPE_PLAYLIST":
+                pl_id = lockup.get("contentId", "")
+                if not pl_id: continue
+                title = self._lockup_title(lockup) or pl_id
+                thumb = self._lockup_thumbnail(lockup)
+                results.append({"id": pl_id, "title": title, "thumbnail": thumb})
 
-        if results:
-            return results
-
-        # 旧结构：gridPlaylistRenderer
-        for renderer in self._deep_find(data, "gridPlaylistRenderer"):
-            pl_id = renderer.get("playlistId", "")
-            if not pl_id:
-                continue
-            title = self._runs_text(renderer.get("title")) or pl_id
-            thumb = self._deep_thumbnail(renderer)
-            results.append({"id": pl_id, "title": title, "thumbnail": thumb})
+        # 旧结构
+        if not results:
+            for renderer in self._deep_find(data, "gridPlaylistRenderer"):
+                pl_id = renderer.get("playlistId", "")
+                if not pl_id: continue
+                title = self._runs_text(renderer.get("title")) or pl_id
+                thumb = self._deep_thumbnail(renderer)
+                results.append({"id": pl_id, "title": title, "thumbnail": thumb})
 
         return results
 
     def _playlist_detail(self, playlist_id):
-        """将播放列表展开为视频列表，每个视频的 play_url 格式为 videoId@vod"""
-        videos, playlist_title = self._fetch_playlist_videos(playlist_id, max_pages=3)
+        videos, playlist_title = self._fetch_playlist_videos(playlist_id)
 
         if not videos:
             return {"list": [{
@@ -886,96 +842,63 @@ class Spider(BaseSpider):
             "vod_play_url": play_urls,
         }]}
 
-    def _fetch_playlist_videos(self, playlist_id, max_pages=3):
-        """通过 browse（browseId = VL+playlistId）分页抓取视频，支持 continuation"""
+    def _fetch_playlist_videos(self, playlist_id):
+        """从播放列表网页的 ytInitialData 提取视频，稳定可靠"""
         videos = []
         playlist_title = ""
-        continuation = None
-
-        for _ in range(max_pages):
-            payload = {
-                "context": {
-                    "client": {
-                        "clientName": "WEB",
-                        "clientVersion": "2.20251110.01.00",
-                        "hl": "zh-TW",
-                        "gl": "TW",
-                    }
-                },
-            }
-            if continuation:
-                payload["continuation"] = continuation
-            else:
-                # 关键：播放列表的 browseId 必须带 VL 前缀
-                payload["browseId"] = f"VL{playlist_id}"
-
-            resp, _ = self.request_with_proxy_fallback(
-                "POST",
-                "https://www.youtube.com/youtubei/v1/browse?prettyPrint=false",
-                json=payload,
-                headers={"Content-Type": "application/json"},
-                timeout=10,
-            )
+        url = f"https://www.youtube.com/playlist?list={playlist_id}"
+        
+        try:
+            resp, _ = self.request_with_proxy_fallback("GET", url, timeout=10)
             if not resp or resp.status_code != 200:
-                break
-
-            data = resp.json()
-            if not playlist_title:
-                playlist_title = self._extract_playlist_title(data) or ""
-
-            page_videos = self._parse_playlist_videos(data)
-            videos.extend(page_videos)
-
-            continuation = self._find_continuation(data)
-            if not continuation:
-                break
-
+                return [], ""
+            
+            m = re.search(r'ytInitialData\s*=\s*({.+?});</script>', resp.text)
+            if not m:
+                m = re.search(r'ytInitialData\s*=\s*({.+?});', resp.text)
+                
+            if m:
+                data = json.loads(m.group(1))
+                playlist_title = self._extract_playlist_title(data) or f"播放列表 {playlist_id}"
+                videos = self._parse_playlist_videos(data)
+                # 默认只取网页第一页（约100个视频），速度快且不会超时
+                return videos, playlist_title
+        except Exception as e:
+            debug_log(f"_fetch_playlist_videos error {playlist_id}: {e}")
+            
         return videos, playlist_title
 
     def _extract_playlist_title(self, data):
-        """从播放列表响应中提取播放列表标题"""
         for header in self._deep_find(data, "playlistHeaderRenderer"):
             title = self._runs_text(header.get("title"))
-            if title:
-                return title
-        # 新结构可能在 pageHeaderViewModel 中
+            if title: return title
         for header in self._deep_find(data, "pageHeaderViewModel"):
             title = self._runs_text(header.get("title"))
-            if title:
-                return title
+            if title: return title
         return ""
 
     def _parse_playlist_videos(self, data):
-        """解析播放列表视频：兼容 playlistVideoRenderer（旧）和 lockupViewModel（新）"""
         out = []
-
         # 旧结构
         for r in self._deep_find(data, "playlistVideoRenderer"):
             vid = r.get("videoId", "")
-            if not vid or r.get("isPlayable") is False:
-                continue
+            if not vid or r.get("isPlayable") is False: continue
             title = self._runs_text(r.get("title")) or vid
             thumb = self._deep_thumbnail(r)
             out.append({"id": vid, "title": title, "thumbnail": thumb})
 
-        if out:
-            return out
-
-        # 新结构：lockupViewModel，contentType 为 LOCKUP_CONTENT_TYPE_VIDEO
-        for lockup in self._deep_find(data, "lockupViewModel"):
-            if lockup.get("contentType") != "LOCKUP_CONTENT_TYPE_VIDEO":
-                continue
-            vid = lockup.get("contentId", "")
-            if not vid or not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
-                continue
-            title = self._lockup_title(lockup) or vid
-            thumb = self._lockup_thumbnail(lockup)
-            out.append({"id": vid, "title": title, "thumbnail": thumb})
-
+        # 新结构
+        if not out:
+            for lockup in self._deep_find(data, "lockupViewModel"):
+                if lockup.get("contentType") != "LOCKUP_CONTENT_TYPE_VIDEO": continue
+                vid = lockup.get("contentId", "")
+                if not vid or not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid): continue
+                title = self._lockup_title(lockup) or vid
+                thumb = self._lockup_thumbnail(lockup)
+                out.append({"id": vid, "title": title, "thumbnail": thumb})
         return out
 
     def _deep_find(self, data, key):
-        """递归查找所有指定 key 的 dict 值"""
         results = []
         if isinstance(data, dict):
             if key in data and isinstance(data[key], dict):
@@ -988,21 +911,14 @@ class Spider(BaseSpider):
         return results
 
     def _runs_text(self, obj):
-        """兼容 runs 数组和 simpleText / content 字符串"""
-        if not obj:
-            return ""
-        if isinstance(obj, str):
-            return obj
-        if "simpleText" in obj:
-            return obj["simpleText"]
-        if "content" in obj:
-            return obj["content"]
-        if "runs" in obj:
-            return "".join(r.get("text", "") for r in obj["runs"])
+        if not obj: return ""
+        if isinstance(obj, str): return obj
+        if "simpleText" in obj: return obj["simpleText"]
+        if "content" in obj: return obj["content"]
+        if "runs" in obj: return "".join(r.get("text", "") for r in obj["runs"])
         return ""
 
     def _lockup_title(self, lockup):
-        """从 lockupViewModel 中提取标题"""
         try:
             meta = (lockup.get("metadata") or {}).get("lockupMetadataViewModel") or {}
             title_obj = meta.get("title") or {}
@@ -1011,59 +927,27 @@ class Spider(BaseSpider):
             return ""
 
     def _lockup_thumbnail(self, lockup):
-        """从 lockupViewModel 中提取缩略图 URL"""
         try:
             ci = lockup.get("contentImage") or {}
             tvm = ci.get("thumbnailViewModel") or {}
             image = tvm.get("image") or {}
             sources = image.get("sources") or []
-            if sources:
-                return sources[-1].get("url", "")
+            if sources: return sources[-1].get("url", "")
         except Exception:
             pass
         return ""
 
     def _deep_thumbnail(self, renderer):
-        """从旧版 renderer 中提取缩略图"""
         try:
             thumb = renderer.get("thumbnail") or {}
             thumbnails = thumb.get("thumbnails") or []
-            if thumbnails:
-                return thumbnails[-1].get("url", "")
+            if thumbnails: return thumbnails[-1].get("url", "")
         except Exception:
             pass
         return ""
 
-    def _find_continuation(self, data):
-        """从响应中提取 continuation token"""
-        # 常见位置 1：continuationItemRenderer
-        for item in self._deep_find(data, "continuationItemRenderer"):
-            token = (
-                item.get("continuationEndpoint", {})
-                .get("continuationCommand", {})
-                .get("token")
-            )
-            if token:
-                return token
-
-        # 常见位置 2：onResponseReceivedActions
-        actions = data.get("onResponseReceivedActions") or []
-        for action in actions:
-            items = action.get("appendContinuationItemsAction", {}).get("continuationItems", [])
-            for item in items:
-                token = (
-                    item.get("continuationItemRenderer", {})
-                    .get("continuationEndpoint", {})
-                    .get("continuationCommand", {})
-                    .get("token")
-                )
-                if token:
-                    return token
-
-        return None
-
     # ============================================================
-    # HLS / 图片代理相关（保持不变）
+    # HLS / 图片代理相关 (修复 4元组崩溃与超时问题)
     # ============================================================
 
     def _cache_hls_url(self, target_url, video_id='', kind='media', proxy=None, user_agent=None):
@@ -1080,13 +964,19 @@ class Spider(BaseSpider):
         return f'http://127.0.0.1:9978/proxy?do=py&type=hls&key={quote(key)}'
 
     def localProxy(self, params):
-        if params.get('do') != 'py':
-            return None
-        if params.get('type') == 'pic':
-            return self._proxy_pic(params)
-        if params.get('type') == 'hls':
-            return self._proxy_hls(params)
-        return None
+        try:
+            if params.get('do') != 'py':
+                return [400, 'text/plain', 'Bad Request']
+            if params.get('type') == 'pic':
+                return self._proxy_pic(params)
+            if params.get('type') == 'hls':
+                return self._proxy_hls(params)
+        except Exception as e:
+            debug_log(f"localProxy exception: {e}")
+            return [500, 'text/plain', f'Error: {str(e)}']
+        
+        # 确保永远不返回 None，防止 Status can't be null 崩溃
+        return [404, 'text/plain', 'Not Found']
 
     def _proxy_pic(self, params):
         try:
@@ -1100,8 +990,8 @@ class Spider(BaseSpider):
             if cache_key in self.hls_cache:
                 item = self.hls_cache[cache_key]
                 if item.get('expires', 0) > time.time():
-                    return [200, item.get('content_type', 'image/jpeg'), item.get('content'),
-                            {'Cache-Control': 'public, max-age=3600'}]
+                    # 只返回3个元素，取消 headers 字典
+                    return [200, item.get('content_type', 'image/jpeg'), item.get('content')]
 
             resp, _ = self.request_with_proxy_fallback('GET', original_url, timeout=6)
             if resp and resp.status_code == 200:
@@ -1112,7 +1002,7 @@ class Spider(BaseSpider):
                     'content_type': content_type,
                     'expires': time.time() + self.hls_ttl.get('pic', 3600)
                 }
-                return [200, content_type, content, {'Cache-Control': 'public, max-age=3600'}]
+                return [200, content_type, content]
             return [404, 'text/plain', 'Image load failed']
         except Exception as e:
             return [500, 'text/plain', f'Error: {str(e)}']
@@ -1122,17 +1012,13 @@ class Spider(BaseSpider):
         total = 0
         try:
             for chunk in resp.iter_content(chunk_size=chunk_size):
-                if not chunk:
-                    continue
+                if not chunk: continue
                 chunks.append(chunk)
                 total += len(chunk)
-                if total >= max_bytes:
-                    break
+                if total >= max_bytes: break
         finally:
-            try:
-                resp.close()
-            except Exception:
-                pass
+            try: resp.close()
+            except Exception: pass
         return b''.join(chunks)
 
     def _proxy_hls(self, params):
@@ -1149,19 +1035,17 @@ class Spider(BaseSpider):
 
         try:
             headers = self._hls_headers(kind, user_agent=stored_ua)
-            if kind == 'vod':
-                headers['Range'] = f'bytes=0-{VOD_MAX_CHUNK_BYTES - 1}'
-
+            # 强制限制超时，防止 NanoHTTPD 崩溃
             resp, used_proxy = self.request_with_proxy_fallback(
                 'GET',
                 target_url,
                 preferred_proxy=preferred_proxy,
                 headers=headers,
                 stream=True,
-                timeout=10
+                timeout=4,
+                max_proxies=2
             )
             if not resp:
-                debug_log(f"_proxy_hls no resp ({kind}) for {target_url[:80]}")
                 return [502, 'text/plain', 'HLS proxy failed']
 
             if used_proxy:
@@ -1175,39 +1059,24 @@ class Spider(BaseSpider):
             )
 
             if is_m3u8:
-                try:
-                    text = resp.text
+                try: text = resp.text
                 finally:
-                    try:
-                        resp.close()
-                    except Exception:
-                        pass
+                    try: resp.close()
+                    except Exception: pass
                 rewritten = self._rewrite_m3u8(
-                    text,
-                    target_url,
-                    video_id=item.get('video_id') or '',
-                    proxy=used_proxy or preferred_proxy,
-                    user_agent=stored_ua
+                    text, target_url, video_id=item.get('video_id') or '',
+                    proxy=used_proxy or preferred_proxy, user_agent=stored_ua
                 )
-                return [
-                    resp.status_code,
-                    'application/vnd.apple.mpegurl',
-                    rewritten,
-                    {'Content-Type': 'application/vnd.apple.mpegurl', 'Cache-Control': 'no-cache'}
-                ]
+                # 强制返回 200，取消 headers 字典
+                return [200, 'application/vnd.apple.mpegurl', rewritten]
 
             body = self._read_bounded_stream(resp, max_bytes=VOD_MAX_CHUNK_BYTES)
             if not body:
-                debug_log(f"_proxy_hls empty body ({kind}) status={resp.status_code}")
                 return [504, 'text/plain', 'Empty stream data']
 
-            mime = content_type or ('audio/mp4' if 'audio' in content_type.lower() else 'video/mp4')
-            out_headers = {
-                'Content-Type': mime,
-                'Accept-Ranges': 'bytes',
-                'Cache-Control': 'no-cache',
-            }
-            return [200 if resp.status_code in (200, 206) else resp.status_code, mime, body, out_headers]
+            mime = content_type or 'video/mp4'
+            # 强制返回 200，取消 headers 字典
+            return [200, mime, body]
         except Exception as e:
             debug_log(f"_proxy_hls error ({kind}) vid={item.get('video_id')}:", str(e))
             return [500, 'text/plain', f'Error: {str(e)}']
@@ -1235,11 +1104,8 @@ class Spider(BaseSpider):
             kind = 'playlist' if stripped.endswith('.m3u8') else 'media'
             output.append(
                 self._cache_hls_url(
-                    absolute,
-                    video_id=video_id,
-                    kind=kind,
-                    proxy=proxy,
-                    user_agent=user_agent
+                    absolute, video_id=video_id, kind=kind,
+                    proxy=proxy, user_agent=user_agent
                 )
             )
         return '\n'.join(output) + '\n'

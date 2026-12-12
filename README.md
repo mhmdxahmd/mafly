@@ -62,6 +62,13 @@ https://xn--4gqx1hgtfdmt.com/#/register?code=D81bORl8
 机场-哆啦A梦 
 https://web1.yyds2-doraemon.site/login/register?invite_code=X18o7ktk
 
+=====
+
+<b>🍃 枫叶机场</b>  
+新机场 | 人少 多协议支持 AI等流媒体全部解锁  
+
+https://8.217.21.218/#/register?invite_code=2MVvY9a9  
+
 这个机场 节点非常不错 
 有上海跟广州的入口   整体速度不错，就是价格相对高一点
 

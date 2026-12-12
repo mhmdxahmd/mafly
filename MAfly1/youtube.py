@@ -11,7 +11,7 @@ from urllib.parse import quote, urljoin
 from base.spider import Spider as BaseSpider
 
 # ============================================================
-# 📺 OKTVBox YouTube 直播与点播源 Python 爬虫 (全量显式旗舰完美修复版)
+# 📺 OKTVBox YouTube 直播与点播源 Python 爬虫
 # ============================================================
 
 # 1. 首页 EPG 地址配置
@@ -31,8 +31,8 @@ TV_LOGO_WATERMARK = "https://seep.eu.org/https://www.maflya.com/MAfly1/pic/alien
 # ============================================================
 USE_SOCKS5 = False
 
-# 单次拉取媒体字节数上限 (4MB)
-VOD_MAX_CHUNK_BYTES = 4 * 1024 * 1024
+# 单次拉取媒体字节数上限 (30MB，防止大文件下载超时和内存溢出)
+VOD_MAX_CHUNK_BYTES = 30 * 1024 * 1024
 
 # ============================================================
 # 📺 YouTube 频道独立配置字典（显式展开）
@@ -100,7 +100,7 @@ CHANNEL_LOGOS = {
 }
 
 # ============================================================
-# 📺 YouTube 频道分类配置（全量显式展开所有大类与明细）
+# 📺 YouTube 频道分类配置
 # ============================================================
 CHANNEL_GROUPS = {
     "国际新闻": [
@@ -513,36 +513,23 @@ class Spider(BaseSpider):
         })
 
         if media_url:
-            if is_live_hls:
-                # 直播 m3u8 走本地代理
-                play_url = self._cache_hls_url(
-                    media_url,
-                    video_id=video_id,
-                    kind='master',
-                    proxy=used_proxy,
-                    user_agent=used_ua
-                )
-                return {
-                    "parse": 0,
-                    "jx": 0,
-                    "url": play_url,
-                    "header": self.headers,
-                    "format": "application/x-mpegURL",
-                    "logo": TV_LOGO_WATERMARK
-                }
-            else:
-                # 点播 MP4 直接返回给播放器处理，解决 Range 截断导致的崩溃
-                return {
-                    "parse": 0,
-                    "jx": 0,
-                    "url": media_url,
-                    "header": {
-                        "User-Agent": used_ua,
-                        "Referer": "https://www.youtube.com/",
-                        "Origin": "https://www.youtube.com"
-                    },
-                    "logo": TV_LOGO_WATERMARK
-                }
+            # 点播和直播统一走本地代理，解决设备无法直连 googlevideo 的问题
+            kind = 'master' if is_live_hls else 'vod'
+            play_url = self._cache_hls_url(
+                media_url,
+                video_id=video_id,
+                kind=kind,
+                proxy=used_proxy,
+                user_agent=used_ua
+            )
+            return {
+                "parse": 0,
+                "jx": 0,
+                "url": play_url,
+                "header": self.headers,
+                "format": "application/x-mpegURL" if is_live_hls else "",
+                "logo": TV_LOGO_WATERMARK
+            }
 
         debug_log(f"fallback parse=1 for vid={video_id}")
         return {
@@ -724,7 +711,7 @@ class Spider(BaseSpider):
         return f'http://127.0.0.1:9978/proxy?do=py&type=pic&url={encoded}'
 
     # ============================================================
-    # 🆕 动态播放列表相关方法 (修复版)
+    # 🆕 动态播放列表相关方法
     # ============================================================
 
     def _resolve_channel_ucid(self, handle):
@@ -776,7 +763,6 @@ class Spider(BaseSpider):
         return {"list": items, "page": 1, "pagecount": 1, "limit": len(items), "total": len(items)}
 
     def _fetch_channel_playlists(self, ucid):
-        """直接从频道网页的 ytInitialData 中提取播放列表，避免 API 失效"""
         channel_url = f"https://www.youtube.com/channel/{ucid}/playlists"
         try:
             resp, _ = self.request_with_proxy_fallback("GET", channel_url, timeout=10)
@@ -797,7 +783,6 @@ class Spider(BaseSpider):
     def _parse_playlist_grid(self, data):
         results = []
 
-        # 新结构
         for lockup in self._deep_find(data, "lockupViewModel"):
             if lockup.get("contentType") == "LOCKUP_CONTENT_TYPE_PLAYLIST":
                 pl_id = lockup.get("contentId", "")
@@ -806,7 +791,6 @@ class Spider(BaseSpider):
                 thumb = self._lockup_thumbnail(lockup)
                 results.append({"id": pl_id, "title": title, "thumbnail": thumb})
 
-        # 旧结构
         if not results:
             for renderer in self._deep_find(data, "gridPlaylistRenderer"):
                 pl_id = renderer.get("playlistId", "")
@@ -843,7 +827,6 @@ class Spider(BaseSpider):
         }]}
 
     def _fetch_playlist_videos(self, playlist_id):
-        """从播放列表网页的 ytInitialData 提取视频，稳定可靠"""
         videos = []
         playlist_title = ""
         url = f"https://www.youtube.com/playlist?list={playlist_id}"
@@ -853,15 +836,23 @@ class Spider(BaseSpider):
             if not resp or resp.status_code != 200:
                 return [], ""
             
-            m = re.search(r'ytInitialData\s*=\s*({.+?});</script>', resp.text)
-            if not m:
-                m = re.search(r'ytInitialData\s*=\s*({.+?});', resp.text)
-                
+            # 1. 优先从 <title> 标签精准提取播放列表名
+            m = re.search(r'<title>(.*?)</title>', resp.text)
             if m:
-                data = json.loads(m.group(1))
-                playlist_title = self._extract_playlist_title(data) or f"播放列表 {playlist_id}"
+                title = m.group(1).replace(" - YouTube", "").strip()
+                if title and "YouTube" not in title:
+                    playlist_title = title
+
+            # 2. 从 ytInitialData 提取视频列表
+            m_data = re.search(r'ytInitialData\s*=\s*({.+?});</script>', resp.text)
+            if not m_data:
+                m_data = re.search(r'ytInitialData\s*=\s*({.+?});', resp.text)
+                
+            if m_data:
+                data = json.loads(m_data.group(1))
+                if not playlist_title:
+                    playlist_title = self._extract_playlist_title(data) or f"播放列表 {playlist_id}"
                 videos = self._parse_playlist_videos(data)
-                # 默认只取网页第一页（约100个视频），速度快且不会超时
                 return videos, playlist_title
         except Exception as e:
             debug_log(f"_fetch_playlist_videos error {playlist_id}: {e}")
@@ -873,13 +864,19 @@ class Spider(BaseSpider):
             title = self._runs_text(header.get("title"))
             if title: return title
         for header in self._deep_find(data, "pageHeaderViewModel"):
-            title = self._runs_text(header.get("title"))
+            title_obj = header.get("title") or {}
+            if "dynamicTextViewModel" in title_obj:
+                text = title_obj["dynamicTextViewModel"].get("text") or {}
+                if "content" in text: return text["content"]
+            title = self._runs_text(title_obj)
+            if title: return title
+        for meta in self._deep_find(data, "playlistMetadataRenderer"):
+            title = self._runs_text(meta.get("title"))
             if title: return title
         return ""
 
     def _parse_playlist_videos(self, data):
         out = []
-        # 旧结构
         for r in self._deep_find(data, "playlistVideoRenderer"):
             vid = r.get("videoId", "")
             if not vid or r.get("isPlayable") is False: continue
@@ -887,7 +884,6 @@ class Spider(BaseSpider):
             thumb = self._deep_thumbnail(r)
             out.append({"id": vid, "title": title, "thumbnail": thumb})
 
-        # 新结构
         if not out:
             for lockup in self._deep_find(data, "lockupViewModel"):
                 if lockup.get("contentType") != "LOCKUP_CONTENT_TYPE_VIDEO": continue
@@ -947,7 +943,7 @@ class Spider(BaseSpider):
         return ""
 
     # ============================================================
-    # HLS / 图片代理相关 (修复 4元组崩溃与超时问题)
+    # HLS / 图片代理相关 (解决崩溃与超时)
     # ============================================================
 
     def _cache_hls_url(self, target_url, video_id='', kind='media', proxy=None, user_agent=None):
@@ -975,7 +971,6 @@ class Spider(BaseSpider):
             debug_log(f"localProxy exception: {e}")
             return [500, 'text/plain', f'Error: {str(e)}']
         
-        # 确保永远不返回 None，防止 Status can't be null 崩溃
         return [404, 'text/plain', 'Not Found']
 
     def _proxy_pic(self, params):
@@ -990,7 +985,6 @@ class Spider(BaseSpider):
             if cache_key in self.hls_cache:
                 item = self.hls_cache[cache_key]
                 if item.get('expires', 0) > time.time():
-                    # 只返回3个元素，取消 headers 字典
                     return [200, item.get('content_type', 'image/jpeg'), item.get('content')]
 
             resp, _ = self.request_with_proxy_fallback('GET', original_url, timeout=6)
@@ -1035,14 +1029,18 @@ class Spider(BaseSpider):
 
         try:
             headers = self._hls_headers(kind, user_agent=stored_ua)
-            # 强制限制超时，防止 NanoHTTPD 崩溃
+            # 点播强制拉取头部 30MB，保证能顺畅播放较长时间，不再返回 4MB 截断
+            if kind == 'vod':
+                headers['Range'] = f'bytes=0-{VOD_MAX_CHUNK_BYTES - 1}'
+
+            # 增加超时时间，让后台有足够时间去拉取点播数据
             resp, used_proxy = self.request_with_proxy_fallback(
                 'GET',
                 target_url,
                 preferred_proxy=preferred_proxy,
                 headers=headers,
                 stream=True,
-                timeout=4,
+                timeout=15,
                 max_proxies=2
             )
             if not resp:
@@ -1067,7 +1065,6 @@ class Spider(BaseSpider):
                     text, target_url, video_id=item.get('video_id') or '',
                     proxy=used_proxy or preferred_proxy, user_agent=stored_ua
                 )
-                # 强制返回 200，取消 headers 字典
                 return [200, 'application/vnd.apple.mpegurl', rewritten]
 
             body = self._read_bounded_stream(resp, max_bytes=VOD_MAX_CHUNK_BYTES)
@@ -1075,7 +1072,6 @@ class Spider(BaseSpider):
                 return [504, 'text/plain', 'Empty stream data']
 
             mime = content_type or 'video/mp4'
-            # 强制返回 200，取消 headers 字典
             return [200, mime, body]
         except Exception as e:
             debug_log(f"_proxy_hls error ({kind}) vid={item.get('video_id')}:", str(e))

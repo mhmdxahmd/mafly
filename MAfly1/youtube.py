@@ -11,7 +11,7 @@ from urllib.parse import quote, urljoin
 from base.spider import Spider as BaseSpider
 
 # ============================================================
-# 📺 OKTVBox YouTube 直播与点播源 Python 爬虫 (HLS分片代理+IP净化版)
+# 📺 OKTVBox YouTube 直播与点播源 Python 爬虫 (终极完美版)
 # ============================================================
 
 HEADER_EPG = "https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz"
@@ -24,6 +24,35 @@ TV_LOGO_WATERMARK = "https://seep.eu.org/https://www.maflya.com/MAfly1/pic/alien
 USE_SOCKS5 = False
 # 只有 HLS 才走代理，单切片限制 2MB 即可，不可能超时
 VOD_MAX_CHUNK_BYTES = 2 * 1024 * 1024
+
+# ============================================================
+# 📺 重点：如何添加新的播放列表频道？
+# 在下方的 DYNAMIC_PLAYLIST_CHANNELS 字典中添加即可
+# "唯一键": { "name": "APP里显示的名字", "handle": "频道的@后缀" }
+# ============================================================
+DYNAMIC_PLAYLIST_CHANNELS = {
+    "8-hkmovie": {
+        "name": "8-hkmovie 港片",
+        "handle": "@8-hkmovie",
+        "ucid": "",
+    },
+    "MuseAsia": {
+        "name": "木棉花动漫",
+        "handle": "@MuseAsia",
+        "ucid": "",
+    },
+    "LofiGirl": {
+        "name": "Lofi 音乐",
+        "handle": "@LofiGirl",
+        "ucid": "",
+    },
+    # 你可以按照上面的格式继续往下添加：
+    # "BBCNews": {
+    #     "name": "BBC 新闻",
+    #     "handle": "@BBCNews",
+    #     "ucid": "",
+    # },
+}
 
 CHANNEL_LOGOS = {
     "promo_1": PROMO_LOGO_PIC,
@@ -159,14 +188,6 @@ CHANNEL_GROUPS = {
         ("Oc51BmM0dq0", "齊豫 清淨心靈 經典佛曲"),
         ("E3XJOvJMXBY", "12部经典佛经咒语净心合集"),
     ],
-}
-
-DYNAMIC_PLAYLIST_CHANNELS = {
-    "8-hkmovie": {
-        "name": "8-hkmovie 播放列表",
-        "handle": "@8-hkmovie",
-        "ucid": "",
-    },
 }
 
 SOCKS5_PROXIES = [
@@ -382,7 +403,7 @@ class Spider(BaseSpider):
         return {"list": [{"vod_id": vid, "vod_name": name, "vod_pic": self._get_proxy_pic_url(pic_url), "vod_play_from": "YouTube直播点播", "vod_play_url": f"直播点播线路${vid}@vod"}]}
 
     def _clean_youtube_url(self, url):
-        """彻底剥离导致 Bad HTTP Status 的 IP 限制和 Range 等参数"""
+        """清理掉导致 Bad HTTP Status 的 IP 参数"""
         if not url: return url
         url = re.sub(r'&ip=[^&]+', '', url)
         url = re.sub(r'&ipbits=[^&]+', '', url)
@@ -401,29 +422,18 @@ class Spider(BaseSpider):
         is_hls = '.m3u8' in media_url or 'manifest' in media_url
 
         if media_url:
-            # 【核心修复】只有真正的 HLS (分片流) 才走本地代理
-            # 因为 MP4 直链如果走 Python 代理，由于无法透传 Range 头，播放器必定报错
+            # 【核心修复】只有真·HLS 分片流 (不管是点播还是直播) 才走本地代理，安全且秒开
             if is_hls:
                 play_url = self._cache_hls_url(media_url, video_id=video_id, kind='master', proxy=stream_info.get('proxy'), user_agent=used_ua)
                 return {
-                    "parse": 0,
-                    "jx": 0,
-                    "url": play_url,
-                    "header": self.headers,
-                    "format": "application/x-mpegURL",
-                    "logo": TV_LOGO_WATERMARK
+                    "parse": 0, "jx": 0, "url": play_url, "header": self.headers,
+                    "format": "application/x-mpegURL", "logo": TV_LOGO_WATERMARK
                 }
             else:
-                # 如果是 MP4 直链，清理干净 IP 限制后直出，让播放器直接连
+                # 如果是直链 MP4，直接清理后交给播放器，千万不能走 Python 代理，否则必报 Range 错！
                 return {
-                    "parse": 0,
-                    "jx": 0,
-                    "url": media_url,
-                    "header": {
-                        "User-Agent": used_ua,
-                        "Referer": "https://www.youtube.com/",
-                        "Origin": "https://www.youtube.com"
-                    },
+                    "parse": 0, "jx": 0, "url": media_url,
+                    "header": {"User-Agent": used_ua, "Referer": "https://www.youtube.com/", "Origin": "https://www.youtube.com"},
                     "logo": TV_LOGO_WATERMARK
                 }
 
@@ -433,13 +443,11 @@ class Spider(BaseSpider):
         watch_url = f'https://www.youtube.com/watch?v={video_id}'
         for proxy in self.iter_proxies_in_order():
             proxies = get_proxies_dict(proxy)
-            # 优先尝试解析页面获取 HLS
             page_url = self._try_page_extract_with_single_proxy(watch_url, proxies)
             if page_url:
                 is_hls = ('.m3u8' in page_url or 'manifest' in page_url)
                 return {'url': page_url, 'proxy': proxy, 'user_agent': self.default_ua, 'is_hls': is_hls, 'client': 'page'}
 
-            # 尝试请求 API 获取 HLS
             info = self._try_player_api_with_single_proxy(video_id, watch_url, proxy, proxies)
             if info and info.get('url'):
                 return info
@@ -453,7 +461,7 @@ class Spider(BaseSpider):
             if not api_key_match: return None
             api_url = f'https://www.youtube.com/youtubei/v1/player?key={api_key_match.group(1)}'
 
-            # 【核心修复】强迫使用 IOS 和 ANDROID，它们极大概率下发 hlsManifestUrl（点播也下发）
+            # 强制推 IOS / ANDROID 客户端，争取拿到点播的 HLS
             client_configs = [
                 ('ios', {'clientName': 'IOS', 'clientVersion': '19.29.1', 'deviceMake': 'Apple', 'deviceModel': 'iPhone14,2'}, 'com.google.ios.youtube/19.29.1 (iPhone14,2; U; CPU iOS 17_5_1 like Mac OS X; en_US)'),
                 ('android', {'clientName': 'ANDROID', 'clientVersion': '21.02.35', 'androidSdkVersion': 30}, 'com.google.android.youtube/21.02.35 (Linux; U; Android 11) gzip'),
@@ -473,7 +481,6 @@ class Spider(BaseSpider):
                         if hls:
                             return {'url': hls, 'proxy': proxy, 'user_agent': ua, 'is_hls': True, 'client': client_tag}
 
-                        # 如果没拿到 hlsManifestUrl，退而求其次拿直链
                         vod_url = self._pick_best_vod_url(streaming_data)
                         if vod_url:
                             return {'url': vod_url, 'proxy': proxy, 'user_agent': ua, 'is_hls': False, 'client': client_tag}
@@ -601,7 +608,6 @@ class Spider(BaseSpider):
             resp, _ = self.request_with_proxy_fallback("GET", f"https://www.youtube.com/playlist?list={playlist_id}", timeout=10)
             if not resp or resp.status_code != 200: return [], ""
             
-            # 【核心修复】用 og:title 提取网页真实标题，100% 准确
             m_og = re.search(r'<meta property="og:title" content="(.*?)">', resp.text, re.DOTALL)
             if m_og: 
                 playlist_title = m_og.group(1).replace(" - YouTube", "").strip()

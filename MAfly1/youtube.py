@@ -11,7 +11,7 @@ from urllib.parse import quote, urljoin
 from base.spider import Spider as BaseSpider
 
 # ============================================================
-# 📺 OKTVBox YouTube 直播与点播源 Python 爬虫 (最终完美版)
+# 📺 OKTVBox YouTube 直播与点播源 Python 爬虫 (HLS强制分片代理版)
 # ============================================================
 
 HEADER_EPG = "https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz"
@@ -22,8 +22,8 @@ PROMO_LOGO_PIC = "https://seep.eu.org/https://www.maflya.com/MAfly1/pic/logo-png
 TV_LOGO_WATERMARK = "https://seep.eu.org/https://www.maflya.com/MAfly1/pic/alien_8bit.gif"
 
 USE_SOCKS5 = False
-# 只有直播流才走代理，点播绝不会被截断
-VOD_MAX_CHUNK_BYTES = 10 * 1024 * 1024
+# 点播如果走 HLS 代理，单个分片只有几百KB到2MB，限制2MB完美防超时
+VOD_MAX_CHUNK_BYTES = 2 * 1024 * 1024
 
 CHANNEL_LOGOS = {
     "promo_1": PROMO_LOGO_PIC,
@@ -201,8 +201,7 @@ def get_base_proxy_candidates():
 DEBUG_LOG = '/sdcard/Download/ytb_live_debug.log'
 
 def debug_log(message, data=None):
-    if not DEBUG_LOG:
-        return
+    if not DEBUG_LOG: return
     try:
         line = f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] {message}"
         if data is not None:
@@ -216,8 +215,7 @@ def debug_log(message, data=None):
         pass
 
 def get_proxies_dict(proxy):
-    if not proxy:
-        return None
+    if not proxy: return None
     return {'http': proxy, 'https': proxy}
 
 
@@ -321,13 +319,11 @@ class Spider(BaseSpider):
 
     def _get_promo_items(self):
         date_str = self._get_current_date_str()
-        promo_1_name = f"更新时间{date_str}"
         promo_1_pic = self.get_channel_logo("promo_1") or PROMO_LOGO_PIC
-        promo_2_name = "永久官网https://maflya.com"
         promo_2_pic = self.get_channel_logo("promo_2") or PROMO_LOGO_PIC
         return [
-            {"vod_id": "promo_1", "vod_name": promo_1_name, "vod_pic": self._get_proxy_pic_url(promo_1_pic), "vod_remarks": "📢宣传", "style": {"type": "rect", "ratio": 1.33}},
-            {"vod_id": "promo_2", "vod_name": promo_2_name, "vod_pic": self._get_proxy_pic_url(promo_2_pic), "vod_remarks": "🌐官网", "style": {"type": "rect", "ratio": 1.33}}
+            {"vod_id": "promo_1", "vod_name": f"更新时间{date_str}", "vod_pic": self._get_proxy_pic_url(promo_1_pic), "vod_remarks": "📢宣传", "style": {"type": "rect", "ratio": 1.33}},
+            {"vod_id": "promo_2", "vod_name": "永久官网https://maflya.com", "vod_pic": self._get_proxy_pic_url(promo_2_pic), "vod_remarks": "🌐官网", "style": {"type": "rect", "ratio": 1.33}}
         ]
 
     def get_channel_logo(self, channel_id):
@@ -345,8 +341,7 @@ class Spider(BaseSpider):
     def homeVideoContent(self):
         promo_list = self._get_promo_items()
         first_group = list(CHANNEL_GROUPS.keys())[0]
-        category_res = self.categoryContent(first_group, "1", False, {})
-        cat_list = category_res.get("list", [])
+        cat_list = self.categoryContent(first_group, "1", False, {}).get("list", [])
         combined_list = promo_list + cat_list
         return {"list": combined_list, "page": 1, "pagecount": 1, "limit": len(combined_list), "total": len(combined_list)}
 
@@ -359,12 +354,7 @@ class Spider(BaseSpider):
         for vid, name in channels:
             custom_logo = self.get_channel_logo(vid)
             pic_url = custom_logo if custom_logo else f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
-            items.append({
-                "vod_id": vid,
-                "vod_name": name,
-                "vod_pic": self._get_proxy_pic_url(pic_url),
-                "vod_remarks": "LIVE/VOD"
-            })
+            items.append({"vod_id": vid, "vod_name": name, "vod_pic": self._get_proxy_pic_url(pic_url), "vod_remarks": "LIVE/VOD"})
         return {"list": items, "page": 1, "pagecount": 1, "limit": len(items), "total": len(items)}
 
     def detailContent(self, ids):
@@ -392,12 +382,8 @@ class Spider(BaseSpider):
         return {"list": [{"vod_id": vid, "vod_name": name, "vod_pic": self._get_proxy_pic_url(pic_url), "vod_play_from": "YouTube直播点播", "vod_play_url": f"直播点播线路${vid}@vod"}]}
 
     def _clean_youtube_url(self, url):
-        """剥离会导致播放器 403 Bad HTTP Status 的 IP 校验参数"""
         if not url: return url
-        url = re.sub(r'&ip=[^&]+', '', url)
-        url = re.sub(r'&ipbits=[^&]+', '', url)
-        url = re.sub(r'&range=[^&]+', '', url)
-        return url
+        return re.sub(r'&ip=[^&]+', '', url)
 
     def playerContent(self, flag, pid, vipFlags):
         raw_pid = pid.split('$')[-1]
@@ -409,37 +395,74 @@ class Spider(BaseSpider):
         stream_info = self._get_video_stream_info(video_id)
         media_url = self._clean_youtube_url(stream_info.get('url', ''))
         used_ua = stream_info.get('user_agent') or self.default_ua
-        is_live_hls = stream_info.get('is_hls', False)
-
-        debug_log(f"playerContent vid={video_id}", {"is_live_hls": is_live_hls, "has_url": bool(media_url), "client": stream_info.get('client', '')})
 
         if media_url:
-            if is_live_hls:
-                # 直播走本地代理（因为 m3u8 分片很小，不会导致崩溃）
-                play_url = self._cache_hls_url(media_url, video_id=video_id, kind='master', proxy=stream_info.get('proxy'), user_agent=used_ua)
-                return {
-                    "parse": 0,
-                    "jx": 0,
-                    "url": play_url,
-                    "header": self.headers,
-                    "format": "application/x-mpegURL",
-                    "logo": TV_LOGO_WATERMARK
-                }
-            else:
-                # 【核心修复】点播直出，带上 Origin 和 Referer，解决挂梯子的 403 限制
-                return {
-                    "parse": 0,
-                    "jx": 0,
-                    "url": media_url,
-                    "header": {
-                        "User-Agent": used_ua,
-                        "Referer": "https://www.youtube.com/",
-                        "Origin": "https://www.youtube.com"
-                    },
-                    "logo": TV_LOGO_WATERMARK
-                }
+            # 【终极核心修复】无论是直播还是点播，一律走本地 HLS 代理！
+            # 因为只要强制拿 HLS，点播就会变成几百个小分片，每个分片只有1MB，代理下载秒回，绝对不超时！
+            kind = 'master' if stream_info.get('is_hls', False) else 'vod_hls'
+            play_url = self._cache_hls_url(media_url, video_id=video_id, kind=kind, proxy=stream_info.get('proxy'), user_agent=used_ua)
+            return {
+                "parse": 0,
+                "jx": 0,
+                "url": play_url,
+                "header": self.headers,
+                "format": "application/x-mpegURL",
+                "logo": TV_LOGO_WATERMARK
+            }
 
         return {"parse": 1, "url": f'https://www.youtube.com/watch?v={video_id}', "header": self.headers, "logo": TV_LOGO_WATERMARK}
+
+    def _get_video_stream_info(self, video_id):
+        watch_url = f'https://www.youtube.com/watch?v={video_id}'
+        for proxy in self.iter_proxies_in_order():
+            proxies = get_proxies_dict(proxy)
+            info = self._try_player_api_with_single_proxy(video_id, watch_url, proxy, proxies)
+            if info and info.get('url'):
+                return info
+            page_url = self._try_page_extract_with_single_proxy(watch_url, proxies)
+            if page_url:
+                is_hls = ('.m3u8' in page_url or 'manifest' in page_url) and 'googlevideo.com' not in page_url
+                return {'url': page_url, 'proxy': proxy, 'user_agent': self.default_ua, 'is_hls': is_hls, 'client': 'page'}
+        return {}
+
+    def _try_player_api_with_single_proxy(self, video_id, watch_url, proxy, proxies):
+        try:
+            resp = self.session.get(watch_url, proxies=proxies, timeout=6)
+            if resp.status_code != 200: return None
+            api_key_match = re.search(r'"INNERTUBE_API_KEY":"([^"]+)"', resp.text)
+            if not api_key_match: return None
+            api_url = f'https://www.youtube.com/youtubei/v1/player?key={api_key_match.group(1)}'
+
+            # 强制使用 IOS / ANDROID 客户端，它们极大概率会返回点播视频的 hlsManifestUrl！
+            client_configs = [
+                ('ios', {'clientName': 'IOS', 'clientVersion': '19.29.1', 'deviceMake': 'Apple', 'deviceModel': 'iPhone14,2'}, 'com.google.ios.youtube/19.29.1 (iPhone14,2; U; CPU iOS 17_5_1 like Mac OS X; en_US)'),
+                ('android', {'clientName': 'ANDROID', 'clientVersion': '21.02.35', 'androidSdkVersion': 30}, 'com.google.android.youtube/21.02.35 (Linux; U; Android 11) gzip'),
+                ('mweb', {'clientName': 'MWEB', 'clientVersion': '2.20240310.01.00'}, 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1')
+            ]
+            for client_tag, config, ua in client_configs:
+                try:
+                    payload = {'context': {'client': config}, 'videoId': video_id, 'contentCheckOk': True, 'racyCheckOk': True}
+                    api_resp = self.session.post(api_url, json=payload, headers={'Content-Type': 'application/json', 'User-Agent': ua}, proxies=proxies, timeout=6)
+                    if api_resp.status_code == 200:
+                        data = api_resp.json()
+                        if (data.get('playabilityStatus') or {}).get('status', '') not in ('OK', 'LIVE_STREAM_OFFLINE'): continue
+                        
+                        streaming_data = data.get('streamingData') or {}
+                        hls = (streaming_data.get('hlsManifestUrl') or '').strip()
+                        
+                        # 如果拿到了 HLS，即使是点播，也走 HLS 分片代理！
+                        if hls:
+                            return {'url': hls, 'proxy': proxy, 'user_agent': ua, 'is_hls': True, 'client': client_tag}
+
+                        # 极少数拿不到 HLS 的，直接返回直链去直出（如果设备挂了梯子能播，没挂必超时）
+                        vod_url = self._pick_best_vod_url(streaming_data)
+                        if vod_url:
+                            return {'url': vod_url, 'proxy': proxy, 'user_agent': ua, 'is_hls': False, 'client': client_tag}
+                except Exception:
+                    continue
+        except Exception as e:
+            debug_log(f"_try_player_api error: {e}")
+        return None
 
     def _pick_best_vod_url(self, streaming_data):
         formats = streaming_data.get('formats') or []
@@ -473,58 +496,6 @@ class Spider(BaseSpider):
             return fallback_candidates[0][2]
         return ''
 
-    def _get_video_stream_info(self, video_id):
-        watch_url = f'https://www.youtube.com/watch?v={video_id}'
-        for proxy in self.iter_proxies_in_order():
-            proxies = get_proxies_dict(proxy)
-            # 优先使用 WEB API 解析，这样获取的直链限制较少
-            info = self._try_player_api_with_single_proxy(video_id, watch_url, proxy, proxies)
-            if info and info.get('url'):
-                return info
-            page_url = self._try_page_extract_with_single_proxy(watch_url, proxies)
-            if page_url:
-                is_hls = ('.m3u8' in page_url or 'manifest' in page_url) and 'googlevideo.com' not in page_url
-                return {'url': page_url, 'proxy': proxy, 'user_agent': self.default_ua, 'is_hls': is_hls, 'client': 'page'}
-        return {}
-
-    def _try_player_api_with_single_proxy(self, video_id, watch_url, proxy, proxies):
-        try:
-            resp = self.session.get(watch_url, proxies=proxies, timeout=6)
-            if resp.status_code != 200: return None
-            page = resp.text
-            api_key_match = re.search(r'"INNERTUBE_API_KEY":"([^"]+)"', page)
-            if not api_key_match: return None
-            api_key = api_key_match.group(1)
-            api_url = f'https://www.youtube.com/youtubei/v1/player?key={api_key}'
-
-            client_configs = [
-                ('web', {'clientName': 'WEB', 'clientVersion': '2.20240310.01.00'}, self.default_ua),
-                ('mweb', {'clientName': 'MWEB', 'clientVersion': '2.20240310.01.00'}, 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1'),
-                ('android', {'clientName': 'ANDROID', 'clientVersion': '21.02.35', 'androidSdkVersion': 30}, 'com.google.android.youtube/21.02.35 (Linux; U; Android 11) gzip'),
-            ]
-            for client_tag, config, ua in client_configs:
-                try:
-                    payload = {'context': {'client': config}, 'videoId': video_id, 'contentCheckOk': True, 'racyCheckOk': True}
-                    req_headers = {'Content-Type': 'application/json', 'User-Agent': ua}
-                    api_resp = self.session.post(api_url, json=payload, headers=req_headers, proxies=proxies, timeout=6)
-                    if api_resp.status_code == 200:
-                        data = api_resp.json()
-                        if (data.get('playabilityStatus') or {}).get('status', '') not in ('OK', 'LIVE_STREAM_OFFLINE'): continue
-                        streaming_data = data.get('streamingData') or {}
-
-                        hls = (streaming_data.get('hlsManifestUrl') or '').strip()
-                        if hls:
-                            return {'url': hls, 'proxy': proxy, 'user_agent': ua, 'is_hls': True, 'client': client_tag}
-
-                        vod_url = self._pick_best_vod_url(streaming_data)
-                        if vod_url:
-                            return {'url': vod_url, 'proxy': proxy, 'user_agent': ua, 'is_hls': False, 'client': client_tag}
-                except Exception:
-                    continue
-        except Exception as e:
-            debug_log(f"_try_player_api error: {e}")
-        return None
-
     def _try_page_extract_with_single_proxy(self, watch_url, proxies):
         try:
             resp = self.session.get(watch_url, proxies=proxies, timeout=6)
@@ -539,14 +510,11 @@ class Spider(BaseSpider):
         if match: return match.group(1).replace(r'\/', '/')
         urls = re.findall(r'"url"\s*:\s*"(https://[^"]+?googlevideo\.com[^"]+)"', page)
         if urls: return urls[0].replace(r'\/', '/')
-        matches = re.findall(r'"(https://[^"]*?\.m3u8[^"]*)"', page)
-        if matches: return matches[0].replace(r'\/', '/')
         return ''
 
     def _get_proxy_pic_url(self, original_url):
         if not original_url: return ""
-        encoded = base64.b64encode(original_url.encode('utf-8')).decode('utf-8')
-        return f'http://127.0.0.1:9978/proxy?do=py&type=pic&url={encoded}'
+        return f'http://127.0.0.1:9978/proxy?do=py&type=pic&url={base64.b64encode(original_url.encode("utf-8")).decode("utf-8")}'
 
     def _resolve_channel_ucid(self, handle):
         try:
@@ -554,8 +522,8 @@ class Spider(BaseSpider):
             if resp and resp.status_code == 200:
                 m = re.search(r'itemprop="channelId"\s+content="(UC[^"]+)"', resp.text) or re.search(r'"channelId":"(UC[^"]+)"', resp.text)
                 if m: return m.group(1)
-        except Exception as e:
-            debug_log(f"_resolve_channel_ucid error {handle}: {e}")
+        except Exception:
+            pass
         return ""
 
     def _dynamic_playlist_categories(self, channel_key):
@@ -581,8 +549,8 @@ class Spider(BaseSpider):
             if not resp or resp.status_code != 200: return []
             m = re.search(r'ytInitialData\s*=\s*({.+?});</script>', resp.text) or re.search(r'ytInitialData\s*=\s*({.+?});', resp.text)
             if m: return self._parse_playlist_grid(json.loads(m.group(1)))
-        except Exception as e:
-            debug_log(f"_fetch_channel_playlists error {ucid}: {e}")
+        except Exception:
+            pass
         return []
 
     def _parse_playlist_grid(self, data):
@@ -603,58 +571,36 @@ class Spider(BaseSpider):
             return {"list": [{"vod_id": f"playlist:{playlist_id}", "vod_name": playlist_title or f"播放列表 {playlist_id}", "vod_play_from": "YouTube播放列表", "vod_play_url": ""}]}
         play_urls = "#".join([f"{v['title']}${v['id']}@vod" for v in videos])
         return {"list": [{
-            "vod_id": f"playlist:{playlist_id}",
-            "vod_name": playlist_title or f"播放列表 {playlist_id}",
+            "vod_id": f"playlist:{playlist_id}", "vod_name": playlist_title or f"播放列表 {playlist_id}",
             "vod_pic": self._get_proxy_pic_url(videos[0].get("thumbnail", "")),
-            "vod_play_from": "YouTube播放列表",
-            "vod_play_url": play_urls
+            "vod_play_from": "YouTube播放列表", "vod_play_url": play_urls
         }]}
 
     def _fetch_playlist_videos(self, playlist_id):
-        videos = []
-        playlist_title = ""
-        url = f"https://www.youtube.com/playlist?list={playlist_id}"
+        videos, playlist_title = [], ""
         try:
-            resp, _ = self.request_with_proxy_fallback("GET", url, timeout=10)
+            resp, _ = self.request_with_proxy_fallback("GET", f"https://www.youtube.com/playlist?list={playlist_id}", timeout=10)
             if not resp or resp.status_code != 200: return [], ""
             
-            # 【核心修复】提取最精准的网页标题
+            # 【核心修复】完美提取网页真实标题，绝对不再是一长串简介
             m_og = re.search(r'<meta property="og:title" content="(.*?)">', resp.text, re.DOTALL)
-            if m_og:
-                playlist_title = m_og.group(1).replace(" - YouTube", "").strip()
+            if m_og: playlist_title = m_og.group(1).replace(" - YouTube", "").strip()
             else:
                 m_title = re.search(r'<title>(.*?)</title>', resp.text, re.DOTALL)
                 if m_title: playlist_title = m_title.group(1).replace(" - YouTube", "").strip()
 
             m_data = re.search(r'ytInitialData\s*=\s*({.+?});</script>', resp.text) or re.search(r'ytInitialData\s*=\s*({.+?});', resp.text)
-            if m_data:
-                data = json.loads(m_data.group(1))
-                if not playlist_title:
-                    playlist_title = self._extract_playlist_title(data) or f"播放列表 {playlist_id}"
-                videos = self._parse_playlist_videos(data)
-        except Exception as e:
-            debug_log(f"_fetch_playlist_videos error {playlist_id}: {e}")
+            if m_data: videos = self._parse_playlist_videos(json.loads(m_data.group(1)))
+        except Exception:
+            pass
         return videos, playlist_title
-
-    def _extract_playlist_title(self, data):
-        for header in self._deep_find(data, "playlistHeaderRenderer"):
-            title = self._runs_text(header.get("title"))
-            if title: return title
-        for header in self._deep_find(data, "pageHeaderViewModel"):
-            title_obj = header.get("title") or {}
-            if "dynamicTextViewModel" in title_obj:
-                text = title_obj["dynamicTextViewModel"].get("text") or {}
-                if "content" in text: return text["content"]
-            title = self._runs_text(title_obj)
-            if title: return title
-        return ""
 
     def _parse_playlist_videos(self, data):
         out = []
         for r in self._deep_find(data, "playlistVideoRenderer"):
             vid = r.get("videoId", "")
-            if not vid or r.get("isPlayable") is False: continue
-            out.append({"id": vid, "title": self._runs_text(r.get("title")) or vid, "thumbnail": self._deep_thumbnail(r)})
+            if vid and r.get("isPlayable") is not False:
+                out.append({"id": vid, "title": self._runs_text(r.get("title")) or vid, "thumbnail": self._deep_thumbnail(r)})
         if not out:
             for lockup in self._deep_find(data, "lockupViewModel"):
                 if lockup.get("contentType") == "LOCKUP_CONTENT_TYPE_VIDEO":
@@ -681,27 +627,20 @@ class Spider(BaseSpider):
         return ""
 
     def _lockup_title(self, lockup):
-        try:
-            meta = (lockup.get("metadata") or {}).get("lockupMetadataViewModel") or {}
-            return self._runs_text(meta.get("title") or {})
-        except Exception:
-            return ""
+        try: return self._runs_text(((lockup.get("metadata") or {}).get("lockupMetadataViewModel") or {}).get("title") or {})
+        except Exception: return ""
 
     def _lockup_thumbnail(self, lockup):
         try:
             sources = ((lockup.get("contentImage") or {}).get("thumbnailViewModel") or {}).get("image", {}).get("sources", [])
-            if sources: return sources[-1].get("url", "")
-        except Exception:
-            pass
-        return ""
+            return sources[-1].get("url", "") if sources else ""
+        except Exception: return ""
 
     def _deep_thumbnail(self, renderer):
         try:
             thumbnails = (renderer.get("thumbnail") or {}).get("thumbnails") or []
-            if thumbnails: return thumbnails[-1].get("url", "")
-        except Exception:
-            pass
-        return ""
+            return thumbnails[-1].get("url", "") if thumbnails else ""
+        except Exception: return ""
 
     def _cache_hls_url(self, target_url, video_id='', kind='media', proxy=None, user_agent=None):
         self.hls_key_seq += 1
@@ -745,8 +684,7 @@ class Spider(BaseSpider):
             return [500, 'text/plain', f'Error: {str(e)}']
 
     def _read_bounded_stream(self, resp, max_bytes=VOD_MAX_CHUNK_BYTES, chunk_size=65536):
-        chunks = []
-        total = 0
+        chunks, total = [], 0
         try:
             for chunk in resp.iter_content(chunk_size=chunk_size):
                 if not chunk: continue
@@ -771,12 +709,13 @@ class Spider(BaseSpider):
 
         try:
             headers = self._hls_headers(kind, user_agent=stored_ua)
-            resp, used_proxy = self.request_with_proxy_fallback('GET', target_url, preferred_proxy=preferred_proxy, headers=headers, stream=True, timeout=10, max_proxies=2)
+            # 限制超时时间和代理数，防止卡死
+            resp, used_proxy = self.request_with_proxy_fallback('GET', target_url, preferred_proxy=preferred_proxy, headers=headers, stream=True, timeout=8, max_proxies=2)
             if not resp: return [502, 'text/plain', 'HLS proxy failed']
             if used_proxy: item['proxy'] = used_proxy
 
             content_type = resp.headers.get('content-type') or ''
-            is_m3u8 = (kind in ('master', 'playlist') or 'mpegurl' in content_type.lower() or target_url.endswith('.m3u8'))
+            is_m3u8 = (kind in ('master', 'playlist', 'vod_hls') or 'mpegurl' in content_type.lower() or target_url.endswith('.m3u8'))
 
             if is_m3u8:
                 try: text = resp.text
@@ -789,6 +728,7 @@ class Spider(BaseSpider):
             body = self._read_bounded_stream(resp, max_bytes=VOD_MAX_CHUNK_BYTES)
             if not body: return [504, 'text/plain', 'Empty stream data']
 
+            # 严格返回 3 元组，防止 OK影视 崩溃
             return [200, content_type or 'video/mp2t', body]
         except Exception as e:
             debug_log(f"_proxy_hls error ({kind}) vid={item.get('video_id')}:", str(e))
@@ -798,10 +738,10 @@ class Spider(BaseSpider):
         headers = self.headers.copy()
         headers['User-Agent'] = user_agent or self.default_ua
         headers['Accept'] = '*/*'
-        if kind in ('master', 'playlist'):
+        if kind in ('master', 'playlist', 'vod_hls'):
             headers['Origin'] = 'https://www.youtube.com'
             headers['Referer'] = 'https://www.youtube.com/'
-        elif kind in ('media', 'vod'):
+        else:
             headers.pop('Origin', None)
             headers.pop('Referer', None)
         return headers

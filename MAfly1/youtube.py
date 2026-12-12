@@ -40,84 +40,63 @@ VOD_MAX_CHUNK_BYTES = 4 * 1024 * 1024
 CHANNEL_LOGOS = {
     "promo_1": PROMO_LOGO_PIC,
     "promo_2": PROMO_LOGO_PIC,
-    "Jxk39FR22so": "CGTN LIVE",
-    "vYRfQo6JMxc": "United Nations联合国",
-    "X-HTZdV960U": "CCTV-4",
-    "gCNeDWCI0vo": "Al Jazeera English",
-    "LuKwFajn37U": "DW News",
-    "Ry--eMIjYLQ": "凤凰卫视",
-    "GotlA1KKWoo": "CNN Headlines: 24/7 Live News",
-    "SIYoSJ-KvHQ": "YOASOBI - STATION",
-    "ouGgxvUNhok": "432Hz + 963Hz + 528Hz 深层疗愈：全身再生，缓解压力和焦虑40",
-    "PUqkUzXEtuI": "黃明志千萬點閱神曲精選",
-    "wKolkRh5-_k": "古风歌曲合集",
-    "DP8Esat08rs": "金庸武俠大戲✚",
-    "N9FnqYgXuHo": "戲腔集合",
-    "EOJQdKv-dIs": "【五音療癒】百病生於氣，止於音｜宮商角徵羽・疏肝解鬱・清心安神・健脾祛濕・舒緩焦慮內耗｜Chinese Zen Music・癒し音楽\")",
-    "400k2SKoeh4": "🔴 LIVE: Tom and Jerry",
-    "rLTpM-5-Yg0": "TOP Persian Deep House Songs 2026",
-    "oqvC0MLOMCU": "Old Persia Journey — Deep Focus Mix for Calm Study & Quiet Productivity (Ideal For Late Night)",
-    "wIicpuUDgv4": "正德电视台",
-    "YyOrp1NBkDM": "生命电视台",
-    "m_dhMSvUCIc": "TVBS NEWS",
-    "o_-hSMgpAzs": "TVBS NEWS1",
-    "2mCSYvcfhtc": "TVBS 新闻HD",
-    "kMwoV2js-B4": "三立财经",
-    "E0zhe2gkXBs": "东森LIVE",
-    "V1p33hqPrUk": "东森新闻",
-    "1I2iq41Akmo": "东森财经",
-    "vr3XyVCR4T0": "中天新闻",
-    "hg4nYb3jE9A": "公视新闻",
-    "jD79P0pWBc4": "台视新闻",
-    "wM0g8EoUZ_E": "华视新闻",
-    "ylYJSBUgaMA": "民视新闻",
-    "yeYC0mbSIOo": "三立新闻网",
-    "6IquAgfvYmc": "环宇新闻",
-    "w87VGpgd90U": "环宇新闻台湾台",
-    "yAUQQ0DhPxI": "环宇财经",
-    "5n0y6b0Q25o": "镜新闻",
-    "xLqt2p6Dowo": "非凡财经",
-    "wAUx3pywTt8": "USTV非凡電視",
-    "XCaNQ7RFL48": "86版 西游记",
-    "t4IqvJ9eMI0": "三国演义",
-    "HEYnMz9zGhY": "楊麗花歌仔戲24小時不無聊直播",
-    "clQL5keqAEQ": "康熙王朝Kangxi Dynasty",
-    "VaTLqXjEz0k": "雍正王朝The Era of Emperor Yongzheng",
-    "EYWCfX0lNiA": "甄嬛传 24小时 可持续马拉松循环直播",
-    "tlecfLhC0RA": "末代皇帝The Last Emperor",
-    "2nhLErwKwbw": "琅琊榜Nirvana in Fire",
-    "muzKo2VjSAY": "天上聖母媽祖",
-    "rUxCcE-kIyw": "笑傲江湖II東方不敗 (國語) Swordsman II",
-    "-xozi2BLZ6A": "笑傲江湖II東方不敗 粵語(Swordsman II)",
-    "HPWr8JMWU5k": "《猛鬼差館》",
-    "NyrdWXddfR4": "台湾奇案",
-    "K2qsju6byIg": "藍色水玲瓏",
-    "OhA_G0s9pqw": "現代嘉慶君",
-    "6ZowCmLBcMY": "台灣靈異事件",
-    "o8zhfqIIpj4": "包青天",
-    "DFqBPb7EW5g": "豬哥會社",
-    "FS7IPxmfEms": "不良林",
-    "epaQ9FmRooc": "jc-nf那坨",
-    "SlMSj7qTTtM": "猿猿松",
-    "bE0gcW3cbkc": "猿猿松1",
-    "All8POKilFU": "华元",
-    "64-Y4LrWGJA": "梯子1",
-    "A7e3CjMq61Y": "vpnforgame",
-    "FP0fo1uVSkg": "布偶叔",
-    "eHkFgEVwefI": "華藏衛視",
-    "XWQTHTOj6VU": "悟道法師講經直播台",
-    "Y_OIcysppaA": "大悲咒",
-    "KSIwUaDOl3A": "心经 The Heart Sutra",
-    "xJv_2lF1eb4": "地藏菩薩本願經",
-    "jgUdjPLf2tY": "地藏王菩薩心咒",
-    "xCHeilSLxHU": "綠度母心咒 108遍",
-    "aAZ3-OZb5K4": "《安土地真言108遍",
-    "gahE0BDf_uc": "金剛薩埵百字明咒21遍",
-    "8TBKZE3rd1Y": "九天應元雷聲普化天尊",
-    "Bn7GsaDY614": "《八大神咒》孟圆辉",
-    "9m-_A7ubjLQ": "妙觉 24/7 佛曲电台",
-    "Oc51BmM0dq0": "齊豫 清淨心靈 經典佛曲",
-    "E3XJOvJMXBY": "12部经典佛经咒语净心合集",
+    "Jxk39FR22so": "",
+    "vYRfQo6JMxc": "",
+    "gCNeDWCI0vo": "",
+    "LuKwFajn37U": "",
+    "Ry--eMIjYLQ": "",
+    "SIYoSJ-KvHQ": "",
+    "ouGgxvUNhok": "",
+    "PUqkUzXEtuI": "",
+    "wKolkRh5-_k": "",
+    "DP8Esat08rs": "",
+    "N9FnqYgXuHo": "",
+    "EOJQdKv-dIs": "",
+    "GybSrkCk0wo": "",
+    "wIicpuUDgv4": "",
+    "YyOrp1NBkDM": "",
+    "m_dhMSvUCIc": "",
+    "o_-hSMgpAzs": "",
+    "2mCSYvcfhtc": "",
+    "kMwoV2js-B4": "",
+    "E0zhe2gkXBs": "",
+    "V1p33hqPrUk": "",
+    "1I2iq41Akmo": "",
+    "vr3XyVCR4T0": "",
+    "hg4nYb3jE9A": "",
+    "jD79P0pWBc4": "",
+    "wM0g8EoUZ_E": "",
+    "ylYJSBUgaMA": "",
+    "yeYC0mbSIOo": "",
+    "6IquAgfvYmc": "",
+    "w87VGpgd90U": "",
+    "yAUQQ0DhPxI": "",
+    "5n0y6b0Q25o": "",
+    "xLqt2p6Dowo": "",
+    "wAUx3pywTt8": "",
+    "UgOi92IvONg": "",
+    "HEYnMz9zGhY": "",
+    "NyrdWXddfR4": "",
+    "K2qsju6byIg": "",
+    "OhA_G0s9pqw": "",
+    "6ZowCmLBcMY": "",
+    "FS7IPxmfEms": "",
+    "epaQ9FmRooc": "",
+    "hWWFQd9aMvc": "",
+    "eHkFgEVwefI": "",
+    "XWQTHTOj6VU": "",
+    "Y_OIcysppaA": "",
+    "KSIwUaDOl3A": "",
+    "xJv_2lF1eb4": "",
+    "jgUdjPLf2tY": "",
+    "xCHeilSLxHU": "",
+    "aAZ3-OZb5K4": "",
+    "gahE0BDf_uc": "",
+    "8TBKZE3rd1Y": "",
+    "Bn7GsaDY614": "",
+    "9m-_A7ubjLQ": "",
+    "Oc51BmM0dq0": "",
+    "E3XJOvJMXBY": "",
 }
 
 # ============================================================
@@ -127,23 +106,19 @@ CHANNEL_GROUPS = {
     "国际新闻": [
         ("Jxk39FR22so", "CGTN LIVE"),
         ("vYRfQo6JMxc", "United Nations联合国"),
-        ("X-HTZdV960U", "CCTV-4"),
         ("gCNeDWCI0vo", "Al Jazeera English"),
         ("LuKwFajn37U", "DW News"),
         ("Ry--eMIjYLQ", "凤凰卫视"),
-        ("GotlA1KKWoo", "CNN Headlines: 24/7 Live News"),
     ],
     "儿歌/音乐": [
         ("SIYoSJ-KvHQ", "YOASOBI - STATION"),
-        ("ouGgxvUNhok", "432Hz + 963Hz + 528Hz 深层疗愈：全身再生，缓解压力和焦虑40"),
+        ("ouGgxvUNhok", "432Hz + 963Hz + 528Hz 深层疗愈"),
         ("PUqkUzXEtuI", "黃明志千萬點閱神曲精選"),
         ("wKolkRh5-_k", "古风歌曲合集"),
-        ("DP8Esat08rs", "金庸武俠大戲✚"),
+        ("DP8Esat08rs", "金庸武俠大戲"),
         ("N9FnqYgXuHo", "戲腔集合"),
-        ("EOJQdKv-dIs", "【五音療癒】百病生於氣，止於音｜宮商角徵羽・疏肝解鬱・清心安神・健脾祛濕・舒緩焦慮內耗｜Chinese Zen Music・癒し音楽\")"),
-        ("400k2SKoeh4", "🔴 LIVE: Tom and Jerry"),
-        ("rLTpM-5-Yg0", "TOP Persian Deep House Songs 2026"),
-        ("oqvC0MLOMCU", "Old Persia Journey — Deep Focus Mix for Calm Study & Quiet Productivity (Ideal For Late Night)"),
+        ("EOJQdKv-dIs", "【五音療癒】百病生於氣，止於音｜宮商角徵羽・疏肝解鬱・清心安神・健脾祛濕・舒緩焦慮內耗｜Chinese Zen Music・癒し音楽"),
+        ("GybSrkCk0wo", "GREGORIAN TECHNO III"),
     ],
     "台湾新闻/财经/宗教": [
         ("wIicpuUDgv4", "正德电视台"),
@@ -169,38 +144,19 @@ CHANNEL_GROUPS = {
         ("wAUx3pywTt8", "USTV非凡電視"),
     ],
     "电视剧": [
-        ("XCaNQ7RFL48", "86版 西游记"),
-        ("t4IqvJ9eMI0", "三国演义"),
+        ("UgOi92IvONg", "86版 西游记"),
         ("HEYnMz9zGhY", "楊麗花歌仔戲24小時不無聊直播"),
-        ("clQL5keqAEQ", "康熙王朝Kangxi Dynasty"),
-        ("VaTLqXjEz0k", "雍正王朝The Era of Emperor Yongzheng"),
-        ("EYWCfX0lNiA", "甄嬛传 24小时 可持续马拉松循环直播"),
-        ("tlecfLhC0RA", "末代皇帝The Last Emperor"),
-        ("2nhLErwKwbw", "琅琊榜Nirvana in Fire"),
-        ("muzKo2VjSAY", "天上聖母媽祖"),
-    ],
-    "电影": [
-        ("rUxCcE-kIyw", "笑傲江湖II東方不敗 (國語) Swordsman II"),
-        ("-xozi2BLZ6A", "笑傲江湖II東方不敗 粵語(Swordsman II)"),
-        ("HPWr8JMWU5k", "《猛鬼差館》"),
     ],
     "台湾电视剧/综艺": [
         ("NyrdWXddfR4", "台湾奇案"),
         ("K2qsju6byIg", "藍色水玲瓏"),
         ("OhA_G0s9pqw", "現代嘉慶君"),
         ("6ZowCmLBcMY", "台灣靈異事件"),
-        ("o8zhfqIIpj4", "包青天"),
-        ("DFqBPb7EW5g", "豬哥會社"),
     ],
     "科技分享": [
         ("FS7IPxmfEms", "不良林"),
         ("epaQ9FmRooc", "jc-nf那坨"),
-        ("SlMSj7qTTtM", "猿猿松"),
-        ("bE0gcW3cbkc", "猿猿松1"),
-        ("All8POKilFU", "华元"),
-        ("64-Y4LrWGJA", "梯子1"),
-        ("A7e3CjMq61Y", "vpnforgame"),
-        ("FP0fo1uVSkg", "布偶叔"),
+        ("hWWFQd9aMvc", "爱分享的小企鹅"),
     ],
     "宗教/佛经": [
         ("eHkFgEVwefI", "華藏衛視"),
@@ -221,6 +177,18 @@ CHANNEL_GROUPS = {
 }
 
 # ============================================================
+# 📺 动态播放列表频道配置
+# 键为频道 handle（不含 @），首次使用时可留空 ucid，自动解析
+# ============================================================
+DYNAMIC_PLAYLIST_CHANNELS = {
+    "8-hkmovie": {
+        "name": "8-hkmovie 播放列表",
+        "handle": "@8-hkmovie",
+        "ucid": "",
+    },
+}
+
+# ============================================================
 # 🌐 YouTube 代理配置（全量显式展开 SOCKS5 与所有备用代理）
 # ============================================================
 SOCKS5_PROXIES = [
@@ -229,9 +197,10 @@ SOCKS5_PROXIES = [
 ]
 
 PRIMARY_PROXIES = [
+    "http://192.168.10.2:20171",       # 本地软路由设置为这个IP,优选读取整个代理在往下
     "https://fan.240104.xyz:443",       # HK香港
     "https://fan.226278.xyz:443",       # US美国
-     "https://103.97.88.154:443",       # 荷兰_1
+    "https://103.97.88.154:443",       # 荷兰_1
     "https://137.175.22.88:443",       # US美国2
 ]
 
@@ -424,6 +393,14 @@ class Spider(BaseSpider):
 
     def homeContent(self, filter):
         classes = [{"type_id": name, "type_name": name} for name in CHANNEL_GROUPS.keys()]
+
+        # 追加动态播放列表频道
+        for key, meta in DYNAMIC_PLAYLIST_CHANNELS.items():
+            classes.append({
+                "type_id": f"dyn_pl:{key}",
+                "type_name": meta["name"]
+            })
+
         result = {
             "class": classes,
             "header": {
@@ -450,6 +427,11 @@ class Spider(BaseSpider):
         }
 
     def categoryContent(self, tid, pg, filter, extend):
+        # ---- 动态播放列表频道：返回该频道下的播放列表作为子分类 ----
+        if tid.startswith("dyn_pl:"):
+            return self._dynamic_playlist_categories(tid.split(":", 1)[1])
+
+        # ---- 原有硬编码分类逻辑 ----
         items = []
         channels = CHANNEL_GROUPS.get(tid, [])
         for vid, name in channels:
@@ -466,6 +448,12 @@ class Spider(BaseSpider):
 
     def detailContent(self, ids):
         vid = ids[0]
+
+        # ---- 播放列表详情：展开为该列表下的视频列表 ----
+        if vid.startswith("playlist:"):
+            return self._playlist_detail(vid.split(":", 1)[1])
+
+        # ---- 原有 promo / 频道逻辑 ----
         if vid == "promo_1":
             date_str = self._get_current_date_str()
             promo_1_pic = self.get_channel_logo("promo_1") or PROMO_LOGO_PIC
@@ -731,6 +719,352 @@ class Spider(BaseSpider):
             return ""
         encoded = base64.b64encode(original_url.encode('utf-8')).decode('utf-8')
         return f'http://127.0.0.1:9978/proxy?do=py&type=pic&url={encoded}'
+
+    # ============================================================
+    # 🆕 动态播放列表相关方法
+    # ============================================================
+
+    def _resolve_channel_ucid(self, handle):
+        """通过频道 handle（如 @8-hkmovie）解析 UCID"""
+        url = f"https://www.youtube.com/{handle}"
+        try:
+            resp, _ = self.request_with_proxy_fallback("GET", url, timeout=8)
+            if resp and resp.status_code == 200:
+                # 优先从 meta 标签提取
+                m = re.search(r'itemprop="channelId"\s+content="(UC[^"]+)"', resp.text)
+                if m:
+                    return m.group(1)
+                # 兜底从 JSON 中提取
+                m = re.search(r'"channelId":"(UC[^"]+)"', resp.text)
+                if m:
+                    return m.group(1)
+        except Exception as e:
+            debug_log(f"_resolve_channel_ucid error {handle}: {e}")
+        return ""
+
+    def _dynamic_playlist_categories(self, channel_key):
+        """返回指定频道下的播放列表作为子分类"""
+        meta = DYNAMIC_PLAYLIST_CHANNELS.get(channel_key)
+        if not meta:
+            return {"list": [], "page": 1, "pagecount": 0, "limit": 0, "total": 0}
+
+        ucid = meta.get("ucid") or self._resolve_channel_ucid(meta["handle"])
+        if not ucid:
+            debug_log(f"无法解析频道 UCID: {meta['handle']}")
+            return {"list": [], "page": 1, "pagecount": 0, "limit": 0, "total": 0}
+
+        cache_key = f"plgrid:{ucid}"
+        cached = self.hls_cache.get(cache_key)
+        if cached and cached.get("expires", 0) > time.time():
+            playlists = cached["data"]
+        else:
+            playlists = self._fetch_channel_playlists(ucid)
+            self.hls_cache[cache_key] = {
+                "data": playlists,
+                "expires": time.time() + 3600,
+            }
+
+        items = []
+        for pl in playlists:
+            pl_id = pl["id"]
+            items.append({
+                "vod_id": f"playlist:{pl_id}",
+                "vod_name": pl["title"],
+                "vod_pic": self._get_proxy_pic_url(pl.get("thumbnail", "")),
+                "vod_remarks": "播放列表",
+            })
+
+        return {"list": items, "page": 1, "pagecount": 1, "limit": len(items), "total": len(items)}
+
+    def _fetch_channel_playlists(self, ucid):
+        """通过 InnerTube browse 获取频道的播放列表网格"""
+        channel_url = f"https://www.youtube.com/channel/{ucid}/playlists"
+        try:
+            resp, _ = self.request_with_proxy_fallback("GET", channel_url, timeout=8)
+            if not resp or resp.status_code != 200:
+                return []
+
+            params = self._extract_playlists_params(resp.text)
+            if not params:
+                debug_log(f"未找到 playlists params for {ucid}")
+                return []
+
+            return self._browse_playlists_by_params(ucid, params)
+        except Exception as e:
+            debug_log(f"_fetch_channel_playlists error {ucid}: {e}")
+            return []
+
+    def _extract_playlists_params(self, page):
+        """从频道页 HTML 中提取 playlists 标签对应的 params"""
+        # 优先：找 tabRenderer 中 title 含 Playlist 的 params
+        m = re.search(
+            r'"tabRenderer".{0,600}?"title":"[^"]*[Pp]laylist[^"]*".{0,600}?"params":"([^"]+)"',
+            page, re.DOTALL
+        )
+        if m:
+            return m.group(1)
+        # 兜底：取第一个长度合理的 params
+        all_params = re.findall(r'"params":"([^"]{20,})"', page)
+        return all_params[0] if all_params else ""
+
+    def _browse_playlists_by_params(self, ucid, params):
+        payload = {
+            "context": {
+                "client": {
+                    "clientName": "WEB",
+                    "clientVersion": "2.20251110.01.00",
+                    "hl": "zh-TW",
+                    "gl": "TW",
+                }
+            },
+            "browseId": ucid,
+            "params": params,
+        }
+        resp, _ = self.request_with_proxy_fallback(
+            "POST",
+            "https://www.youtube.com/youtubei/v1/browse?prettyPrint=false",
+            json=payload,
+            headers={"Content-Type": "application/json"},
+            timeout=8,
+        )
+        if not resp or resp.status_code != 200:
+            return []
+        return self._parse_playlist_grid(resp.json())
+
+    def _parse_playlist_grid(self, data):
+        """解析播放列表网格：兼容 lockupViewModel（新）和 gridPlaylistRenderer（旧）"""
+        results = []
+
+        # 新结构：lockupViewModel，contentType 为 LOCKUP_CONTENT_TYPE_PLAYLIST
+        for lockup in self._deep_find(data, "lockupViewModel"):
+            if lockup.get("contentType") != "LOCKUP_CONTENT_TYPE_PLAYLIST":
+                continue
+            pl_id = lockup.get("contentId", "")
+            if not pl_id:
+                continue
+            title = self._lockup_title(lockup) or pl_id
+            thumb = self._lockup_thumbnail(lockup)
+            results.append({"id": pl_id, "title": title, "thumbnail": thumb})
+
+        if results:
+            return results
+
+        # 旧结构：gridPlaylistRenderer
+        for renderer in self._deep_find(data, "gridPlaylistRenderer"):
+            pl_id = renderer.get("playlistId", "")
+            if not pl_id:
+                continue
+            title = self._runs_text(renderer.get("title")) or pl_id
+            thumb = self._deep_thumbnail(renderer)
+            results.append({"id": pl_id, "title": title, "thumbnail": thumb})
+
+        return results
+
+    def _playlist_detail(self, playlist_id):
+        """将播放列表展开为视频列表，每个视频的 play_url 格式为 videoId@vod"""
+        videos, playlist_title = self._fetch_playlist_videos(playlist_id, max_pages=3)
+
+        if not videos:
+            return {"list": [{
+                "vod_id": f"playlist:{playlist_id}",
+                "vod_name": playlist_title or f"播放列表 {playlist_id}",
+                "vod_play_from": "YouTube播放列表",
+                "vod_play_url": "",
+            }]}
+
+        play_urls = "#".join([
+            f"{v['title']}${v['id']}@vod"
+            for v in videos
+        ])
+
+        first = videos[0]
+        return {"list": [{
+            "vod_id": f"playlist:{playlist_id}",
+            "vod_name": playlist_title or f"播放列表 {playlist_id}",
+            "vod_pic": self._get_proxy_pic_url(first.get("thumbnail", "")),
+            "vod_play_from": "YouTube播放列表",
+            "vod_play_url": play_urls,
+        }]}
+
+    def _fetch_playlist_videos(self, playlist_id, max_pages=3):
+        """通过 browse（browseId = VL+playlistId）分页抓取视频，支持 continuation"""
+        videos = []
+        playlist_title = ""
+        continuation = None
+
+        for _ in range(max_pages):
+            payload = {
+                "context": {
+                    "client": {
+                        "clientName": "WEB",
+                        "clientVersion": "2.20251110.01.00",
+                        "hl": "zh-TW",
+                        "gl": "TW",
+                    }
+                },
+            }
+            if continuation:
+                payload["continuation"] = continuation
+            else:
+                # 关键：播放列表的 browseId 必须带 VL 前缀
+                payload["browseId"] = f"VL{playlist_id}"
+
+            resp, _ = self.request_with_proxy_fallback(
+                "POST",
+                "https://www.youtube.com/youtubei/v1/browse?prettyPrint=false",
+                json=payload,
+                headers={"Content-Type": "application/json"},
+                timeout=10,
+            )
+            if not resp or resp.status_code != 200:
+                break
+
+            data = resp.json()
+            if not playlist_title:
+                playlist_title = self._extract_playlist_title(data) or ""
+
+            page_videos = self._parse_playlist_videos(data)
+            videos.extend(page_videos)
+
+            continuation = self._find_continuation(data)
+            if not continuation:
+                break
+
+        return videos, playlist_title
+
+    def _extract_playlist_title(self, data):
+        """从播放列表响应中提取播放列表标题"""
+        for header in self._deep_find(data, "playlistHeaderRenderer"):
+            title = self._runs_text(header.get("title"))
+            if title:
+                return title
+        # 新结构可能在 pageHeaderViewModel 中
+        for header in self._deep_find(data, "pageHeaderViewModel"):
+            title = self._runs_text(header.get("title"))
+            if title:
+                return title
+        return ""
+
+    def _parse_playlist_videos(self, data):
+        """解析播放列表视频：兼容 playlistVideoRenderer（旧）和 lockupViewModel（新）"""
+        out = []
+
+        # 旧结构
+        for r in self._deep_find(data, "playlistVideoRenderer"):
+            vid = r.get("videoId", "")
+            if not vid or r.get("isPlayable") is False:
+                continue
+            title = self._runs_text(r.get("title")) or vid
+            thumb = self._deep_thumbnail(r)
+            out.append({"id": vid, "title": title, "thumbnail": thumb})
+
+        if out:
+            return out
+
+        # 新结构：lockupViewModel，contentType 为 LOCKUP_CONTENT_TYPE_VIDEO
+        for lockup in self._deep_find(data, "lockupViewModel"):
+            if lockup.get("contentType") != "LOCKUP_CONTENT_TYPE_VIDEO":
+                continue
+            vid = lockup.get("contentId", "")
+            if not vid or not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
+                continue
+            title = self._lockup_title(lockup) or vid
+            thumb = self._lockup_thumbnail(lockup)
+            out.append({"id": vid, "title": title, "thumbnail": thumb})
+
+        return out
+
+    def _deep_find(self, data, key):
+        """递归查找所有指定 key 的 dict 值"""
+        results = []
+        if isinstance(data, dict):
+            if key in data and isinstance(data[key], dict):
+                results.append(data[key])
+            for v in data.values():
+                results.extend(self._deep_find(v, key))
+        elif isinstance(data, list):
+            for item in data:
+                results.extend(self._deep_find(item, key))
+        return results
+
+    def _runs_text(self, obj):
+        """兼容 runs 数组和 simpleText / content 字符串"""
+        if not obj:
+            return ""
+        if isinstance(obj, str):
+            return obj
+        if "simpleText" in obj:
+            return obj["simpleText"]
+        if "content" in obj:
+            return obj["content"]
+        if "runs" in obj:
+            return "".join(r.get("text", "") for r in obj["runs"])
+        return ""
+
+    def _lockup_title(self, lockup):
+        """从 lockupViewModel 中提取标题"""
+        try:
+            meta = (lockup.get("metadata") or {}).get("lockupMetadataViewModel") or {}
+            title_obj = meta.get("title") or {}
+            return self._runs_text(title_obj)
+        except Exception:
+            return ""
+
+    def _lockup_thumbnail(self, lockup):
+        """从 lockupViewModel 中提取缩略图 URL"""
+        try:
+            ci = lockup.get("contentImage") or {}
+            tvm = ci.get("thumbnailViewModel") or {}
+            image = tvm.get("image") or {}
+            sources = image.get("sources") or []
+            if sources:
+                return sources[-1].get("url", "")
+        except Exception:
+            pass
+        return ""
+
+    def _deep_thumbnail(self, renderer):
+        """从旧版 renderer 中提取缩略图"""
+        try:
+            thumb = renderer.get("thumbnail") or {}
+            thumbnails = thumb.get("thumbnails") or []
+            if thumbnails:
+                return thumbnails[-1].get("url", "")
+        except Exception:
+            pass
+        return ""
+
+    def _find_continuation(self, data):
+        """从响应中提取 continuation token"""
+        # 常见位置 1：continuationItemRenderer
+        for item in self._deep_find(data, "continuationItemRenderer"):
+            token = (
+                item.get("continuationEndpoint", {})
+                .get("continuationCommand", {})
+                .get("token")
+            )
+            if token:
+                return token
+
+        # 常见位置 2：onResponseReceivedActions
+        actions = data.get("onResponseReceivedActions") or []
+        for action in actions:
+            items = action.get("appendContinuationItemsAction", {}).get("continuationItems", [])
+            for item in items:
+                token = (
+                    item.get("continuationItemRenderer", {})
+                    .get("continuationEndpoint", {})
+                    .get("continuationCommand", {})
+                    .get("token")
+                )
+                if token:
+                    return token
+
+        return None
+
+    # ============================================================
+    # HLS / 图片代理相关（保持不变）
+    # ============================================================
 
     def _cache_hls_url(self, target_url, video_id='', kind='media', proxy=None, user_agent=None):
         self.hls_key_seq += 1

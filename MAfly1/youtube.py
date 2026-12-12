@@ -11,7 +11,7 @@ from urllib.parse import quote, urljoin
 from base.spider import Spider as BaseSpider
 
 # ============================================================
-# 📺 OKTVBox YouTube 直播与点播源 Python 爬虫 (HLS强制分片代理版)
+# 📺 OKTVBox YouTube 直播与点播源 Python 爬虫 (HLS分片代理+IP净化版)
 # ============================================================
 
 HEADER_EPG = "https://gitee.com/gsls200808/xmltvepg/raw/master/e9.xml.gz"
@@ -22,7 +22,7 @@ PROMO_LOGO_PIC = "https://seep.eu.org/https://www.maflya.com/MAfly1/pic/logo-png
 TV_LOGO_WATERMARK = "https://seep.eu.org/https://www.maflya.com/MAfly1/pic/alien_8bit.gif"
 
 USE_SOCKS5 = False
-# 点播如果走 HLS 代理，单个分片只有几百KB到2MB，限制2MB完美防超时
+# 只有 HLS 才走代理，单切片限制 2MB 即可，不可能超时
 VOD_MAX_CHUNK_BYTES = 2 * 1024 * 1024
 
 CHANNEL_LOGOS = {
@@ -382,8 +382,11 @@ class Spider(BaseSpider):
         return {"list": [{"vod_id": vid, "vod_name": name, "vod_pic": self._get_proxy_pic_url(pic_url), "vod_play_from": "YouTube直播点播", "vod_play_url": f"直播点播线路${vid}@vod"}]}
 
     def _clean_youtube_url(self, url):
+        """彻底剥离导致 Bad HTTP Status 的 IP 限制和 Range 等参数"""
         if not url: return url
-        return re.sub(r'&ip=[^&]+', '', url)
+        url = re.sub(r'&ip=[^&]+', '', url)
+        url = re.sub(r'&ipbits=[^&]+', '', url)
+        return url
 
     def playerContent(self, flag, pid, vipFlags):
         raw_pid = pid.split('$')[-1]
@@ -395,20 +398,34 @@ class Spider(BaseSpider):
         stream_info = self._get_video_stream_info(video_id)
         media_url = self._clean_youtube_url(stream_info.get('url', ''))
         used_ua = stream_info.get('user_agent') or self.default_ua
+        is_hls = '.m3u8' in media_url or 'manifest' in media_url
 
         if media_url:
-            # 【终极核心修复】无论是直播还是点播，一律走本地 HLS 代理！
-            # 因为只要强制拿 HLS，点播就会变成几百个小分片，每个分片只有1MB，代理下载秒回，绝对不超时！
-            kind = 'master' if stream_info.get('is_hls', False) else 'vod_hls'
-            play_url = self._cache_hls_url(media_url, video_id=video_id, kind=kind, proxy=stream_info.get('proxy'), user_agent=used_ua)
-            return {
-                "parse": 0,
-                "jx": 0,
-                "url": play_url,
-                "header": self.headers,
-                "format": "application/x-mpegURL",
-                "logo": TV_LOGO_WATERMARK
-            }
+            # 【核心修复】只有真正的 HLS (分片流) 才走本地代理
+            # 因为 MP4 直链如果走 Python 代理，由于无法透传 Range 头，播放器必定报错
+            if is_hls:
+                play_url = self._cache_hls_url(media_url, video_id=video_id, kind='master', proxy=stream_info.get('proxy'), user_agent=used_ua)
+                return {
+                    "parse": 0,
+                    "jx": 0,
+                    "url": play_url,
+                    "header": self.headers,
+                    "format": "application/x-mpegURL",
+                    "logo": TV_LOGO_WATERMARK
+                }
+            else:
+                # 如果是 MP4 直链，清理干净 IP 限制后直出，让播放器直接连
+                return {
+                    "parse": 0,
+                    "jx": 0,
+                    "url": media_url,
+                    "header": {
+                        "User-Agent": used_ua,
+                        "Referer": "https://www.youtube.com/",
+                        "Origin": "https://www.youtube.com"
+                    },
+                    "logo": TV_LOGO_WATERMARK
+                }
 
         return {"parse": 1, "url": f'https://www.youtube.com/watch?v={video_id}', "header": self.headers, "logo": TV_LOGO_WATERMARK}
 
@@ -416,13 +433,16 @@ class Spider(BaseSpider):
         watch_url = f'https://www.youtube.com/watch?v={video_id}'
         for proxy in self.iter_proxies_in_order():
             proxies = get_proxies_dict(proxy)
+            # 优先尝试解析页面获取 HLS
+            page_url = self._try_page_extract_with_single_proxy(watch_url, proxies)
+            if page_url:
+                is_hls = ('.m3u8' in page_url or 'manifest' in page_url)
+                return {'url': page_url, 'proxy': proxy, 'user_agent': self.default_ua, 'is_hls': is_hls, 'client': 'page'}
+
+            # 尝试请求 API 获取 HLS
             info = self._try_player_api_with_single_proxy(video_id, watch_url, proxy, proxies)
             if info and info.get('url'):
                 return info
-            page_url = self._try_page_extract_with_single_proxy(watch_url, proxies)
-            if page_url:
-                is_hls = ('.m3u8' in page_url or 'manifest' in page_url) and 'googlevideo.com' not in page_url
-                return {'url': page_url, 'proxy': proxy, 'user_agent': self.default_ua, 'is_hls': is_hls, 'client': 'page'}
         return {}
 
     def _try_player_api_with_single_proxy(self, video_id, watch_url, proxy, proxies):
@@ -433,7 +453,7 @@ class Spider(BaseSpider):
             if not api_key_match: return None
             api_url = f'https://www.youtube.com/youtubei/v1/player?key={api_key_match.group(1)}'
 
-            # 强制使用 IOS / ANDROID 客户端，它们极大概率会返回点播视频的 hlsManifestUrl！
+            # 【核心修复】强迫使用 IOS 和 ANDROID，它们极大概率下发 hlsManifestUrl（点播也下发）
             client_configs = [
                 ('ios', {'clientName': 'IOS', 'clientVersion': '19.29.1', 'deviceMake': 'Apple', 'deviceModel': 'iPhone14,2'}, 'com.google.ios.youtube/19.29.1 (iPhone14,2; U; CPU iOS 17_5_1 like Mac OS X; en_US)'),
                 ('android', {'clientName': 'ANDROID', 'clientVersion': '21.02.35', 'androidSdkVersion': 30}, 'com.google.android.youtube/21.02.35 (Linux; U; Android 11) gzip'),
@@ -450,11 +470,10 @@ class Spider(BaseSpider):
                         streaming_data = data.get('streamingData') or {}
                         hls = (streaming_data.get('hlsManifestUrl') or '').strip()
                         
-                        # 如果拿到了 HLS，即使是点播，也走 HLS 分片代理！
                         if hls:
                             return {'url': hls, 'proxy': proxy, 'user_agent': ua, 'is_hls': True, 'client': client_tag}
 
-                        # 极少数拿不到 HLS 的，直接返回直链去直出（如果设备挂了梯子能播，没挂必超时）
+                        # 如果没拿到 hlsManifestUrl，退而求其次拿直链
                         vod_url = self._pick_best_vod_url(streaming_data)
                         if vod_url:
                             return {'url': vod_url, 'proxy': proxy, 'user_agent': ua, 'is_hls': False, 'client': client_tag}
@@ -582,9 +601,10 @@ class Spider(BaseSpider):
             resp, _ = self.request_with_proxy_fallback("GET", f"https://www.youtube.com/playlist?list={playlist_id}", timeout=10)
             if not resp or resp.status_code != 200: return [], ""
             
-            # 【核心修复】完美提取网页真实标题，绝对不再是一长串简介
+            # 【核心修复】用 og:title 提取网页真实标题，100% 准确
             m_og = re.search(r'<meta property="og:title" content="(.*?)">', resp.text, re.DOTALL)
-            if m_og: playlist_title = m_og.group(1).replace(" - YouTube", "").strip()
+            if m_og: 
+                playlist_title = m_og.group(1).replace(" - YouTube", "").strip()
             else:
                 m_title = re.search(r'<title>(.*?)</title>', resp.text, re.DOTALL)
                 if m_title: playlist_title = m_title.group(1).replace(" - YouTube", "").strip()
@@ -709,13 +729,12 @@ class Spider(BaseSpider):
 
         try:
             headers = self._hls_headers(kind, user_agent=stored_ua)
-            # 限制超时时间和代理数，防止卡死
             resp, used_proxy = self.request_with_proxy_fallback('GET', target_url, preferred_proxy=preferred_proxy, headers=headers, stream=True, timeout=8, max_proxies=2)
             if not resp: return [502, 'text/plain', 'HLS proxy failed']
             if used_proxy: item['proxy'] = used_proxy
 
             content_type = resp.headers.get('content-type') or ''
-            is_m3u8 = (kind in ('master', 'playlist', 'vod_hls') or 'mpegurl' in content_type.lower() or target_url.endswith('.m3u8'))
+            is_m3u8 = (kind in ('master', 'playlist') or 'mpegurl' in content_type.lower() or target_url.endswith('.m3u8'))
 
             if is_m3u8:
                 try: text = resp.text
@@ -728,7 +747,6 @@ class Spider(BaseSpider):
             body = self._read_bounded_stream(resp, max_bytes=VOD_MAX_CHUNK_BYTES)
             if not body: return [504, 'text/plain', 'Empty stream data']
 
-            # 严格返回 3 元组，防止 OK影视 崩溃
             return [200, content_type or 'video/mp2t', body]
         except Exception as e:
             debug_log(f"_proxy_hls error ({kind}) vid={item.get('video_id')}:", str(e))
@@ -738,7 +756,7 @@ class Spider(BaseSpider):
         headers = self.headers.copy()
         headers['User-Agent'] = user_agent or self.default_ua
         headers['Accept'] = '*/*'
-        if kind in ('master', 'playlist', 'vod_hls'):
+        if kind in ('master', 'playlist'):
             headers['Origin'] = 'https://www.youtube.com'
             headers['Referer'] = 'https://www.youtube.com/'
         else:

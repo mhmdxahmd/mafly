@@ -1,44 +1,44 @@
 <tv generator-info-name="youtube-live-epg" generator-info-url="https://github.com/your-repo">
-  <channel id="Zhengde.yt">
-    <display-name lang="en">正德电视台</display-name>
+  <channel id="CGTN.yt">
+    <display-name lang="en">CGTN LIVE</display-name>
   </channel>
-  <programme channel="Zhengde.yt" start="20261212210000 +0000" stop="20261213000000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=wIicpuUDgv4</title>
+  <programme channel="CGTN.yt" start="20261213000000 +0000" stop="20261213030000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="Zhengde.yt" start="20261213000000 +0000" stop="20261213030000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=wIicpuUDgv4</title>
+  <programme channel="CGTN.yt" start="20261213030000 +0000" stop="20261213060000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="Zhengde.yt" start="20261213030000 +0000" stop="20261213060000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=wIicpuUDgv4</title>
+  <programme channel="CGTN.yt" start="20261213060000 +0000" stop="20261213090000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="Zhengde.yt" start="20261213060000 +0000" stop="20261213090000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=wIicpuUDgv4</title>
+  <programme channel="CGTN.yt" start="20261213090000 +0000" stop="20261213120000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="Zhengde.yt" start="20261213090000 +0000" stop="20261213120000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=wIicpuUDgv4</title>
+  <programme channel="CGTN.yt" start="20261213120000 +0000" stop="20261213150000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="Zhengde.yt" start="20261213120000 +0000" stop="20261213150000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=wIicpuUDgv4</title>
+  <programme channel="CGTN.yt" start="20261213150000 +0000" stop="20261213180000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="Zhengde.yt" start="20261213150000 +0000" stop="20261213180000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=wIicpuUDgv4</title>
+  <programme channel="CGTN.yt" start="20261213180000 +0000" stop="20261213210000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="Zhengde.yt" start="20261213180000 +0000" stop="20261213210000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=wIicpuUDgv4</title>
+  <programme channel="CGTN.yt" start="20261213210000 +0000" stop="20261214000000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>

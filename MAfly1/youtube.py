@@ -31,8 +31,8 @@ TV_LOGO_WATERMARK = "https://seep.eu.org/https://www.maflya.com/MAfly1/pic/alien
 # ============================================================
 USE_SOCKS5 = False
 
-# 单次拉取媒体字节数上限 (30MB，防止大文件下载超时和内存溢出)
-VOD_MAX_CHUNK_BYTES = 30 * 1024 * 1024
+# HLS 单次拉取上限 (10MB，只用于直播分片，绝对不用于点播)
+VOD_MAX_CHUNK_BYTES = 10 * 1024 * 1024
 
 # ============================================================
 # 📺 YouTube 频道独立配置字典（显式展开）
@@ -266,7 +266,6 @@ class Spider(BaseSpider):
             'master': 6 * 3600,
             'playlist': 6 * 3600,
             'media': 300,
-            'vod': 600,
             'pic': 3600,
         }
         self.proxy_health_status = {}
@@ -513,23 +512,37 @@ class Spider(BaseSpider):
         })
 
         if media_url:
-            # 点播和直播统一走本地代理，解决设备无法直连 googlevideo 的问题
-            kind = 'master' if is_live_hls else 'vod'
-            play_url = self._cache_hls_url(
-                media_url,
-                video_id=video_id,
-                kind=kind,
-                proxy=used_proxy,
-                user_agent=used_ua
-            )
-            return {
-                "parse": 0,
-                "jx": 0,
-                "url": play_url,
-                "header": self.headers,
-                "format": "application/x-mpegURL" if is_live_hls else "",
-                "logo": TV_LOGO_WATERMARK
-            }
+            # 核心修复：只有 HLS (直播或流媒体) 才走本地代理
+            # 纯点播 MP4 绝对不经过 Python 代理，防止超时、内存溢出或 OK影视崩溃！
+            if is_live_hls or '.m3u8' in media_url:
+                play_url = self._cache_hls_url(
+                    media_url,
+                    video_id=video_id,
+                    kind='master',
+                    proxy=used_proxy,
+                    user_agent=used_ua
+                )
+                return {
+                    "parse": 0,
+                    "jx": 0,
+                    "url": play_url,
+                    "header": self.headers,
+                    "format": "application/x-mpegURL",
+                    "logo": TV_LOGO_WATERMARK
+                }
+            else:
+                # 点播直出，让播放器直接请求 googlevideo.com（前提是设备网络通畅）
+                return {
+                    "parse": 0,
+                    "jx": 0,
+                    "url": media_url,
+                    "header": {
+                        "User-Agent": used_ua,
+                        "Referer": "https://www.youtube.com/",
+                        "Origin": "https://www.youtube.com"
+                    },
+                    "logo": TV_LOGO_WATERMARK
+                }
 
         debug_log(f"fallback parse=1 for vid={video_id}")
         return {
@@ -578,9 +591,7 @@ class Spider(BaseSpider):
         watch_url = f'https://www.youtube.com/watch?v={video_id}'
         for proxy in self.iter_proxies_in_order():
             proxies = get_proxies_dict(proxy)
-            info = self._try_player_api_with_single_proxy(video_id, watch_url, proxy, proxies)
-            if info and info.get('url'):
-                return info
+            # 优先尝试解析页面获取直链（速度最快）
             page_url = self._try_page_extract_with_single_proxy(watch_url, proxies)
             if page_url:
                 is_hls = ('.m3u8' in page_url or 'manifest' in page_url) and 'googlevideo.com' not in page_url
@@ -591,6 +602,10 @@ class Spider(BaseSpider):
                     'is_hls': is_hls,
                     'client': 'page'
                 }
+            # 页面解析失败，尝试请求 Player API
+            info = self._try_player_api_with_single_proxy(video_id, watch_url, proxy, proxies)
+            if info and info.get('url'):
+                return info
         return {}
 
     def _try_player_api_with_single_proxy(self, video_id, watch_url, proxy, proxies):
@@ -607,23 +622,23 @@ class Spider(BaseSpider):
 
             client_configs = [
                 (
+                    'web',
+                    {'clientName': 'WEB', 'clientVersion': '2.20240310.01.00'},
+                    self.default_ua
+                ),
+                (
+                    'mweb',
+                    {'clientName': 'MWEB', 'clientVersion': '2.20240310.01.00'},
+                    'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1'
+                ),
+                (
                     'android',
                     {'clientName': 'ANDROID', 'clientVersion': '21.02.35', 'androidSdkVersion': 30},
                     'com.google.android.youtube/21.02.35 (Linux; U; Android 11) gzip'
                 ),
                 (
-                    'ios',
-                    {'clientName': 'IOS', 'clientVersion': '19.29.1', 'deviceMake': 'Apple', 'deviceModel': 'iPhone14,2'},
-                    'com.google.ios.youtube/19.29.1 (iPhone14,2; U; CPU iOS 17_5_1 like Mac OS X; en_US)'
-                ),
-                (
                     'tv_embedded',
                     {'clientName': 'TVHTML5_SIMPLY_EMBEDDED_PLAYER', 'clientVersion': '2.0'},
-                    self.default_ua
-                ),
-                (
-                    'web',
-                    {'clientName': 'WEB', 'clientVersion': '2.20240310.01.00'},
                     self.default_ua
                 ),
             ]
@@ -836,14 +851,15 @@ class Spider(BaseSpider):
             if not resp or resp.status_code != 200:
                 return [], ""
             
-            # 1. 优先从 <title> 标签精准提取播放列表名
-            m = re.search(r'<title>(.*?)</title>', resp.text)
-            if m:
-                title = m.group(1).replace(" - YouTube", "").strip()
-                if title and "YouTube" not in title:
-                    playlist_title = title
+            # 1. 完美提取标题：优先抓取 og:title，最精准
+            m_og = re.search(r'<meta property="og:title" content="(.*?)">', resp.text)
+            if m_og:
+                playlist_title = m_og.group(1).replace(" - YouTube", "").strip()
+            else:
+                m_title = re.search(r'<title>(.*?)</title>', resp.text)
+                if m_title:
+                    playlist_title = m_title.group(1).replace(" - YouTube", "").strip()
 
-            # 2. 从 ytInitialData 提取视频列表
             m_data = re.search(r'ytInitialData\s*=\s*({.+?});</script>', resp.text)
             if not m_data:
                 m_data = re.search(r'ytInitialData\s*=\s*({.+?});', resp.text)
@@ -943,7 +959,7 @@ class Spider(BaseSpider):
         return ""
 
     # ============================================================
-    # HLS / 图片代理相关 (解决崩溃与超时)
+    # HLS / 图片代理相关 (彻底防崩溃)
     # ============================================================
 
     def _cache_hls_url(self, target_url, video_id='', kind='media', proxy=None, user_agent=None):
@@ -1029,18 +1045,14 @@ class Spider(BaseSpider):
 
         try:
             headers = self._hls_headers(kind, user_agent=stored_ua)
-            # 点播强制拉取头部 30MB，保证能顺畅播放较长时间，不再返回 4MB 截断
-            if kind == 'vod':
-                headers['Range'] = f'bytes=0-{VOD_MAX_CHUNK_BYTES - 1}'
-
-            # 增加超时时间，让后台有足够时间去拉取点播数据
+            # 严格限制拉取数据量，只用来拉取直播分片(TS)
             resp, used_proxy = self.request_with_proxy_fallback(
                 'GET',
                 target_url,
                 preferred_proxy=preferred_proxy,
                 headers=headers,
                 stream=True,
-                timeout=15,
+                timeout=10,
                 max_proxies=2
             )
             if not resp:
@@ -1071,7 +1083,7 @@ class Spider(BaseSpider):
             if not body:
                 return [504, 'text/plain', 'Empty stream data']
 
-            mime = content_type or 'video/mp4'
+            mime = content_type or 'video/mp2t'
             return [200, mime, body]
         except Exception as e:
             debug_log(f"_proxy_hls error ({kind}) vid={item.get('video_id')}:", str(e))

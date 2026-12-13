@@ -1,44 +1,44 @@
 <tv generator-info-name="youtube-live-epg" generator-info-url="https://github.com/your-repo">
-  <channel id="CGTN.yt">
-    <display-name lang="en">CGTN LIVE</display-name>
+  <channel id="cctv4.yt">
+    <display-name lang="en">CCTV-4</display-name>
   </channel>
-  <programme channel="CGTN.yt" start="20261213100000 +0000" stop="20261213130000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="cctv4.yt" start="20261213110000 +0000" stop="20261213140000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=X-HTZdV960U</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261213130000 +0000" stop="20261213160000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="cctv4.yt" start="20261213140000 +0000" stop="20261213170000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=X-HTZdV960U</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261213160000 +0000" stop="20261213190000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="cctv4.yt" start="20261213170000 +0000" stop="20261213200000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=X-HTZdV960U</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261213190000 +0000" stop="20261213220000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="cctv4.yt" start="20261213200000 +0000" stop="20261213230000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=X-HTZdV960U</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261213220000 +0000" stop="20261214010000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="cctv4.yt" start="20261213230000 +0000" stop="20261214020000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=X-HTZdV960U</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261214010000 +0000" stop="20261214040000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="cctv4.yt" start="20261214020000 +0000" stop="20261214050000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=X-HTZdV960U</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261214040000 +0000" stop="20261214070000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="cctv4.yt" start="20261214050000 +0000" stop="20261214080000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=X-HTZdV960U</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="CGTN.yt" start="20261214070000 +0000" stop="20261214100000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
+  <programme channel="cctv4.yt" start="20261214080000 +0000" stop="20261214110000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=X-HTZdV960U</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>

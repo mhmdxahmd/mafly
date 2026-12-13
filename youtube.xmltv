@@ -1,44 +1,44 @@
 <tv generator-info-name="youtube-live-epg" generator-info-url="https://github.com/your-repo">
-  <channel id="TVBSnewshd.yt">
-    <display-name lang="en">TVBS 新闻HD</display-name>
+  <channel id="CGTN.yt">
+    <display-name lang="en">CGTN LIVE</display-name>
   </channel>
-  <programme channel="TVBSnewshd.yt" start="20261213160000 +0000" stop="20261213190000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=2mCSYvcfhtc</title>
+  <programme channel="CGTN.yt" start="20261213180000 +0000" stop="20261213210000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="TVBSnewshd.yt" start="20261213190000 +0000" stop="20261213220000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=2mCSYvcfhtc</title>
+  <programme channel="CGTN.yt" start="20261213210000 +0000" stop="20261214000000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="TVBSnewshd.yt" start="20261213220000 +0000" stop="20261214010000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=2mCSYvcfhtc</title>
+  <programme channel="CGTN.yt" start="20261214000000 +0000" stop="20261214030000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="TVBSnewshd.yt" start="20261214010000 +0000" stop="20261214040000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=2mCSYvcfhtc</title>
+  <programme channel="CGTN.yt" start="20261214030000 +0000" stop="20261214060000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="TVBSnewshd.yt" start="20261214040000 +0000" stop="20261214070000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=2mCSYvcfhtc</title>
+  <programme channel="CGTN.yt" start="20261214060000 +0000" stop="20261214090000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="TVBSnewshd.yt" start="20261214070000 +0000" stop="20261214100000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=2mCSYvcfhtc</title>
+  <programme channel="CGTN.yt" start="20261214090000 +0000" stop="20261214120000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="TVBSnewshd.yt" start="20261214100000 +0000" stop="20261214130000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=2mCSYvcfhtc</title>
+  <programme channel="CGTN.yt" start="20261214120000 +0000" stop="20261214150000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>
-  <programme channel="TVBSnewshd.yt" start="20261214130000 +0000" stop="20261214160000 +0000">
-    <title lang="en">https://www.youtube.com/watch?v=2mCSYvcfhtc</title>
+  <programme channel="CGTN.yt" start="20261214150000 +0000" stop="20261214180000 +0000">
+    <title lang="en">https://www.youtube.com/watch?v=Jxk39FR22so</title>
     <desc lang="en">No description</desc>
     <icon src=""/>
   </programme>

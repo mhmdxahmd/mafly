@@ -1,0 +1,29 @@
+# 关注TG: @flymaf
+# https://www.maflya.com
+# MAFLYA 自动爬虫,自动生成
+# 每6-12小时自动测速 / 自动更新 GitHub 文件
+# 生成时间：2026-12-13 13:45:23 (UTC+8)
+# 节点总数：8 | 可用：5 | 不可用：3 | 待检测：0
+# type:anytls 可用:5 | 不可用:3 | 待检测:0
+
+# 当前文件仅包含 type:anytls
+# ===== 可用节点 =====
+# [available] [TCP 145ms] 1007 | 🇺🇸 USA | ANYTLS | 📺 YT | TG: @YoutubeUnBlockRu
+anytls://afacef5b14b6e315f63a996d@72.249.200.68:8443?security=tls&type=tcp#1007 | 🇺🇸 USA | ANYTLS | 📺 YT | TG: @YoutubeUnBlockRu
+# [available] [TCP 145ms] 1843 | 🇺🇸 USA | ANYTLS | 📺 YT | TG: @YoutubeUnBlockRu
+anytls://afacef5b14b6e315f63a996d@72.249.200.68:8443?security=tls&sni=72.249.200.68&fp=chrome&type=tcp#1843 | 🇺🇸 USA | ANYTLS | 📺 YT | TG: @YoutubeUnBlockRu
+# [available] [TCP 1221ms] 0688 | 🇺🇸 USA | ANYTLS | 📺 YT | TG: @YoutubeUnBlockRu
+anytls://01a2471c-8430-7592-81d4-f7ae9bfa2a00@us014.fjolskylduoryggisverndar.com:443?sni=us014.fjolskylduoryggisverndar.com#0688 | 🇺🇸 USA | ANYTLS | 📺 YT | TG: @YoutubeUnBlockRu
+# [available] [TCP 1640ms] 0496 | 🇺🇸 USA | ANYTLS | 📺 YT | TG: @YoutubeUnBlockRu
+anytls://01a2471c-8430-7592-81d4-f7ae9bfa2a00@us010.fjolskylduoryggisverndar.com:443?sni=us010.fjolskylduoryggisverndar.com#0496 | 🇺🇸 USA | ANYTLS | 📺 YT | TG: @YoutubeUnBlockRu
+# [available] [TCP 2001ms] 1579 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+anytls://0324fbc29561@5641sdds.df6h451rh.xin:443?insecure=1&sni=images.ctfassets.net#1579 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+# ===== 不可用节点 =====
+# [unavailable] [握手:TCP 握手超时] 0101 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+anytls://0324fbc29561@a54ge.df6h451rh.xin:443?insecure=1&sni=docs.microsoft.com&fp=chrome#0101 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+# [unavailable] [握手:TCP 握手超时] 1561 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+anytls://2902c46c8493@ibsdsf.df6h451rh.xin:443?insecure=1&sni=docs.microsoft.com&fp=chrome#1561 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+# [unavailable] [握手:TCP 握手超时] 1794 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+anytls://2902c46c8493@rtifgjdr.df6h451rh.xin:443?insecure=1&sni=docs.microsoft.com#1794 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+# ===== 待检测节点 =====
+

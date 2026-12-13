@@ -105,6 +105,12 @@ MAFly-IOS-猫源md5订阅  V3
 
 https://gh-proxy.org/https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/MAfly1/mao/tangs/index.js.md5  
 
+9580-iptv看球直播  
+APTV 所有线路都能看  
+- 刷新就可以看到最新   全自动  
+
+实时刷新IPTV体育直播: https://9580cc.maflya.com/live.m3u  
+
 Maflya-TVBOX解密加密  
 
 https://tvboxjm.maflya.com/  

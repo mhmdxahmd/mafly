@@ -93,15 +93,19 @@ MAFly-youtube-iptv 免翻直播
 
 https://x.maflya.com/api/proxy?target=https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/youtube.m3u  
 
-MAFly-youtube-免翻直播
+MAFly-youtube-iptv 免翻直播2-新闻  
 
-https://x.maflya.com/
+https://x.maflya.com/api/proxy?target=https://raw.githubusercontent.com/mhmdxahmd/mafly/main/MAfly1/HTTPandSocks5-live/youtube.m3u  
 
-MAFly-IOS-猫源md5订阅  V1
+MAFly-youtube-免翻直播  
+
+https://x.maflya.com/  
+
+MAFly-IOS-猫源md5订阅  V1  
 
 https://gh-proxy.org/https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/MAfly1/mao/index.js.md5  
 
-MAFly-IOS-猫源md5订阅  V3
+MAFly-IOS-猫源md5订阅  V3  
 
 https://gh-proxy.org/https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/MAfly1/mao/tangs/index.js.md5  
 

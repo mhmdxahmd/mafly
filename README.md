@@ -109,7 +109,8 @@ https://gh-proxy.org/https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/head
 APTV 所有线路都能看  
 - 刷新就可以看到最新   全自动  
 
-实时刷新IPTV体育直播: https://9580cc.maflya.com/live.m3u  
+实时刷新IPTV体育直播地址:  
+https://9580cc.maflya.com/live.m3u  
 
 Maflya-TVBOX解密加密  
 

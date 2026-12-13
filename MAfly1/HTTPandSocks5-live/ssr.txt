@@ -2,16 +2,16 @@
 # https://www.maflya.com
 # MAFLYA 自动爬虫,自动生成
 # 每6-12小时自动测速 / 自动更新 GitHub 文件
-# 生成时间：2026-12-13 14:32:45 (UTC+8)
+# 生成时间：2026-12-13 20:38:21 (UTC+8)
 # 节点总数：2 | 可用：1 | 不可用：1 | 待检测：0
 # type:ssr 可用:1 | 不可用:1 | 待检测:0
 
 # 当前文件仅包含 type:ssr
 # ===== 可用节点 =====
-# [available] [TCP 1232ms] 0502 | 🌐 Unknown | SSR | TG: @YoutubeUnBlockRu
-ssr://c3NyMi43NjI5ODgueHl6OjMzMzM2OmF1dGhfY2hhaW5fYTpjaGFjaGEyMC1pZXRmOnRsczEuMl90aWNrZXRfYXV0aDpaRzl1WjNSaGFYZGhibWN1WTI5dC8/b2Jmc3BhcmFtPSZyZW1hcmtzPThKJTJCSHMlMkZDZmg3Rk9UQzB4TURrdU1UQTBMakUxTXk0ME15MHdNakEwJnByb3RvcGFyYW09#0502 | 🌐 Unknown | SSR | TG: @YoutubeUnBlockRu
+# [available] [TCP 1388ms] 1129 | 🌐 Unknown | SSR | TG: @YoutubeUnBlockRu
+ssr://c3NyMi43NjI5ODgueHl6OjMzMzM2OmF1dGhfY2hhaW5fYTpjaGFjaGEyMC1pZXRmOnRsczEuMl90aWNrZXRfYXV0aDpaRzl1WjNSaGFYZGhibWN1WTI5dC8/b2Jmc3BhcmFtPSZyZW1hcmtzPThKJTJCSHV2Q2ZoN2hWVXkweE5EQXVNVGc0TGpjekxqRXlPUzB3TWpVNSZwcm90b3BhcmFtPQ==#1129 | 🌐 Unknown | SSR | TG: @YoutubeUnBlockRu
 # ===== 不可用节点 =====
-# [unavailable] [握手:TCP 握手超时] 1083 | 🌐 Unknown | SSR | TG: @YoutubeUnBlockRu
-ssr://c3NyMi43NjI5ODgueHl6OjMzMzM2OmF1dGhfY2hhaW5fYTpjaGFjaGEyMC1pZXRmOnRsczEuMl90aWNrZXRfYXV0aDpaRzl1WjNSaGFYZGhibWN1WTI5dC8/b2Jmc3BhcmFtPSZyZW1hcmtzPThKJTJCSHV2Q2ZoN2hWVXkweE5EQXVNVGc0TGpjekxqRXlPUzB3TWpVNSZwcm90b3BhcmFtPQ==#1083 | 🌐 Unknown | SSR | TG: @YoutubeUnBlockRu
+# [unavailable] [握手:TCP 握手超时] 0524 | 🌐 Unknown | SSR | TG: @YoutubeUnBlockRu
+ssr://c3NyMi43NjI5ODgueHl6OjMzMzM2OmF1dGhfY2hhaW5fYTpjaGFjaGEyMC1pZXRmOnRsczEuMl90aWNrZXRfYXV0aDpaRzl1WjNSaGFYZGhibWN1WTI5dC8/b2Jmc3BhcmFtPSZyZW1hcmtzPThKJTJCSHMlMkZDZmg3Rk9UQzB4TURrdU1UQTBMakUxTXk0ME15MHdNakEwJnByb3RvcGFyYW09#0524 | 🌐 Unknown | SSR | TG: @YoutubeUnBlockRu
 # ===== 待检测节点 =====
 

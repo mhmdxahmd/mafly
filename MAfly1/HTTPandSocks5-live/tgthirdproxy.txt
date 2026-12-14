@@ -2,221 +2,203 @@
 # https://www.maflya.com
 # MAFLYA Telegram 内置代理专用文件
 # 每6小时随第三方反代测速结果自动更新
-# 生成时间：2026-12-14 12:07:43 (UTC+8)
-# SOCKS5 可用节点：70
-# HTTP/HTTPS 可用节点：21
+# 生成时间：2026-12-14 18:11:04 (UTC+8)
+# SOCKS5 可用节点：64
+# HTTP/HTTPS 可用节点：35
 # Telegram 原生代理只生成 SOCKS5 导入链接；HTTP/HTTPS 不支持 t.me/socks，故不伪装转换。
 # 格式一：https://t.me/socks?server=...&port=...&user=...&pass=...
 # 格式二：tg://socks?server=...&port=...&user=...&pass=...
 # Telegram 会在导入后自行连接/延迟测试；本文件测速结果仅用于预排序。
 
-# 1. SOCKS5-46.174.120.163:8090 | 322 ms | 46.174.120.163:8090
-https://t.me/socks?server=46.174.120.163&port=8090
-tg://socks?server=46.174.120.163&port=8090
-# 2. SOCKS5-185.215.247.132:8443 | 366 ms | 185.215.247.132:8443
-https://t.me/socks?server=185.215.247.132&port=8443
-tg://socks?server=185.215.247.132&port=8443
-# 3. SOCKS5-65.21.252.66:10809 | 731 ms | 65.21.252.66:10809
-https://t.me/socks?server=65.21.252.66&port=10809
-tg://socks?server=65.21.252.66&port=10809
-# 4. SOCKS5-144.126.234.231:10000 | 1011 ms | 144.126.234.231:10000
-https://t.me/socks?server=144.126.234.231&port=10000
-tg://socks?server=144.126.234.231&port=10000
-# 5. SOCKS5-104.238.176.200:10808 | 1195 ms | 104.238.176.200:10808
+# 1. SOCKS5-104.238.176.200:10808 | 85 ms | 104.238.176.200:10808
 https://t.me/socks?server=104.238.176.200&port=10808
 tg://socks?server=104.238.176.200&port=10808
-# 6. SOCKS5-91.107.179.68:10809 | 1617 ms | 91.107.179.68:10809
-https://t.me/socks?server=91.107.179.68&port=10809
-tg://socks?server=91.107.179.68&port=10809
-# 7. SOCKS5-65.21.252.66:10805 | 1632 ms | 65.21.252.66:10805
-https://t.me/socks?server=65.21.252.66&port=10805
-tg://socks?server=65.21.252.66&port=10805
-# 8. SOCKS5-188.132.249.148:2026 | 1689 ms | 188.132.249.148:2026
-https://t.me/socks?server=188.132.249.148&port=2026
-tg://socks?server=188.132.249.148&port=2026
-# 9. SOCKS5-103.136.106.5:1081 | 1758 ms | 103.136.106.5:1081
-https://t.me/socks?server=103.136.106.5&port=1081
-tg://socks?server=103.136.106.5&port=1081
-# 10. SOCKS5-101.36.104.239:10808 | 1894 ms | 101.36.104.239:10808
-https://t.me/socks?server=101.36.104.239&port=10808
-tg://socks?server=101.36.104.239&port=10808
-# 11. SOCKS5-183.60.148.6:20000 | 2110 ms | 183.60.148.6:20000
-https://t.me/socks?server=183.60.148.6&port=20000
-tg://socks?server=183.60.148.6&port=20000
-# 12. 印度尼西亚-雅加达-05【家宽】 | 2189 ms | 202.155.99.119:62000
-https://t.me/socks?server=202.155.99.119&port=62000&user=gebHTLF6&pass=APJ7RmY9
-tg://socks?server=202.155.99.119&port=62000&user=gebHTLF6&pass=APJ7RmY9
-# 13. 印度尼西亚-雅加达-07【家宽】 | 2192 ms | 202.155.99.222:62000
-https://t.me/socks?server=202.155.99.222&port=62000&user=gebHTLF6&pass=APJ7RmY9
-tg://socks?server=202.155.99.222&port=62000&user=gebHTLF6&pass=APJ7RmY9
-# 14. SOCKS5-101.36.112.205:1081 | 2203 ms | 101.36.112.205:1081
-https://t.me/socks?server=101.36.112.205&port=1081
-tg://socks?server=101.36.112.205&port=1081
-# 15. TH泰国 | 2275 ms | 87.84.49.245:62000
-https://t.me/socks?server=87.84.49.245&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
-tg://socks?server=87.84.49.245&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
-# 16. 泰国-曼谷-20【家宽】 | 2276 ms | 87.83.236.186:62000
-https://t.me/socks?server=87.83.236.186&port=62000&user=ks8783236c597&pass=-D3s0GRfhYcd9Z4vaBy04ina
-tg://socks?server=87.83.236.186&port=62000&user=ks8783236c597&pass=-D3s0GRfhYcd9Z4vaBy04ina
-# 17. 印度尼西亚 | 2485 ms | 198.87.102.86:62000
-https://t.me/socks?server=198.87.102.86&port=62000&user=Q7rN4d2S&pass=KzL82W3E
-tg://socks?server=198.87.102.86&port=62000&user=Q7rN4d2S&pass=KzL82W3E
-# 18. 印度尼西亚-雅加达-06【家宽】 | 2487 ms | 198.87.102.86:62000
-https://t.me/socks?server=198.87.102.86&port=62000&user=Q7rN4d2S&pass=KzL82W3E
-tg://socks?server=198.87.102.86&port=62000&user=Q7rN4d2S&pass=KzL82W3E
-# 19. 泰国-曼谷-14【家宽】 | 2493 ms | 87.81.70.254:42000
-https://t.me/socks?server=87.81.70.254&port=42000&user=user2523&pass=Ksnervw2
-tg://socks?server=87.81.70.254&port=42000&user=user2523&pass=Ksnervw2
-# 20. 泰国-曼谷-19【家宽】 | 2572 ms | 87.81.71.89:42000
-https://t.me/socks?server=87.81.71.89&port=42000&user=user9353&pass=KsIJdV2U
-tg://socks?server=87.81.71.89&port=42000&user=user9353&pass=KsIJdV2U
-# 21. 泰国-曼谷-21【家宽】 | 2595 ms | 87.84.49.206:62000
-https://t.me/socks?server=87.84.49.206&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
-tg://socks?server=87.84.49.206&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
-# 22. SOCKS5-111.119.162.248:10911 | 2608 ms | 111.119.162.248:10911
-https://t.me/socks?server=111.119.162.248&port=10911
-tg://socks?server=111.119.162.248&port=10911
-# 23. SOCKS5-69.87.200.101:20075 | 2635 ms | 69.87.200.101:20075
-https://t.me/socks?server=69.87.200.101&port=20075
-tg://socks?server=69.87.200.101&port=20075
-# 24. 泰国-曼谷-16【家宽】 | 2827 ms | 87.84.49.140:62000
-https://t.me/socks?server=87.84.49.140&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
-tg://socks?server=87.84.49.140&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
-# 25. 泰国-曼谷-29【家宽】 | 2827 ms | 87.84.49.245:62000
-https://t.me/socks?server=87.84.49.245&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
-tg://socks?server=87.84.49.245&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
-# 26. SOCKS5-111.119.162.248:10909 | 2898 ms | 111.119.162.248:10909
-https://t.me/socks?server=111.119.162.248&port=10909
-tg://socks?server=111.119.162.248&port=10909
-# 27. 墨西哥-墨西哥城-13【家宽】 | 2917 ms | 94.194.166.52:42000
-https://t.me/socks?server=94.194.166.52&port=42000&user=userLRgK&pass=KsPAxZGn
-tg://socks?server=94.194.166.52&port=42000&user=userLRgK&pass=KsPAxZGn
-# 28. 泰国-曼谷-22【家宽】 | 2919 ms | 87.81.70.239:42000
-https://t.me/socks?server=87.81.70.239&port=42000&user=user2523&pass=Ksnervw2
-tg://socks?server=87.81.70.239&port=42000&user=user2523&pass=Ksnervw2
-# 29. SOCKS5-103.176.187.228:9090 | 3182 ms | 103.176.187.228:9090
-https://t.me/socks?server=103.176.187.228&port=9090
-tg://socks?server=103.176.187.228&port=9090
-# 30. 泰国-曼谷-12【家宽】 | 3192 ms | 87.81.70.159:42000
-https://t.me/socks?server=87.81.70.159&port=42000&user=user2523&pass=Ksnervw2
-tg://socks?server=87.81.70.159&port=42000&user=user2523&pass=Ksnervw2
-# 31. 泰国-曼谷-13【家宽】 | 3276 ms | 87.81.70.250:42000
-https://t.me/socks?server=87.81.70.250&port=42000&user=user2523&pass=Ksnervw2
-tg://socks?server=87.81.70.250&port=42000&user=user2523&pass=Ksnervw2
-# 32. TH泰国 | 3279 ms | 87.84.49.140:62000
-https://t.me/socks?server=87.84.49.140&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
-tg://socks?server=87.84.49.140&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
-# 33. 泰国-曼谷-07【家宽】 | 3280 ms | 109.66.135.179:62000
-https://t.me/socks?server=109.66.135.179&port=62000&user=BKE6uict&pass=iPCfwOuw
-tg://socks?server=109.66.135.179&port=62000&user=BKE6uict&pass=iPCfwOuw
-# 34. 泰国-曼谷-15【家宽】 | 3285 ms | 87.83.236.228:62000
-https://t.me/socks?server=87.83.236.228&port=62000&user=ks8783236c597&pass=-D3s0GRfhYcd9Z4vaBy04ina
-tg://socks?server=87.83.236.228&port=62000&user=ks8783236c597&pass=-D3s0GRfhYcd9Z4vaBy04ina
-# 35. SOCKS5-121.169.46.116:1090 | 3394 ms | 121.169.46.116:1090
-https://t.me/socks?server=121.169.46.116&port=1090
-tg://socks?server=121.169.46.116&port=1090
-# 36. SOCKS5-104.222.245.104:20187 | 3407 ms | 104.222.245.104:20187
-https://t.me/socks?server=104.222.245.104&port=20187
-tg://socks?server=104.222.245.104&port=20187
-# 37. SOCKS5-123.58.219.171:10808 | 3496 ms | 123.58.219.171:10808
-https://t.me/socks?server=123.58.219.171&port=10808
-tg://socks?server=123.58.219.171&port=10808
-# 38. 菲律宾 | 3776 ms | 103.18.230.167:42000
-https://t.me/socks?server=103.18.230.167&port=42000&user=upnti4lz&pass=1ivrel5u
-tg://socks?server=103.18.230.167&port=42000&user=upnti4lz&pass=1ivrel5u
-# 39. SOCKS5-43.252.238.252:69 | 3808 ms | 43.252.238.252:69
-https://t.me/socks?server=43.252.238.252&port=69
-tg://socks?server=43.252.238.252&port=69
-# 40. SOCKS5-45.61.188.134:44499 | 3830 ms | 45.61.188.134:44499
+# 2. SOCKS5-176.9.107.170:1083 | 411 ms | 176.9.107.170:1083
+https://t.me/socks?server=176.9.107.170&port=1083
+tg://socks?server=176.9.107.170&port=1083
+# 3. SOCKS5-31.44.5.192:1081 | 411 ms | 31.44.5.192:1081
+https://t.me/socks?server=31.44.5.192&port=1081
+tg://socks?server=31.44.5.192&port=1081
+# 4. SOCKS5-185.215.247.132:8443 | 446 ms | 185.215.247.132:8443
+https://t.me/socks?server=185.215.247.132&port=8443
+tg://socks?server=185.215.247.132&port=8443
+# 5. SOCKS5-45.61.188.134:44499 | 452 ms | 45.61.188.134:44499
 https://t.me/socks?server=45.61.188.134&port=44499
 tg://socks?server=45.61.188.134&port=44499
-# 41. JP日本 | 3883 ms | 101.36.104.239:10808
-https://t.me/socks?server=101.36.104.239&port=10808
-tg://socks?server=101.36.104.239&port=10808
-# 42. SOCKS5-101.36.104.46:10808 | 3898 ms | 101.36.104.46:10808
-https://t.me/socks?server=101.36.104.46&port=10808
-tg://socks?server=101.36.104.46&port=10808
-# 43. SOCKS5-103.215.76.207:7890 | 4197 ms | 103.215.76.207:7890
-https://t.me/socks?server=103.215.76.207&port=7890
-tg://socks?server=103.215.76.207&port=7890
-# 44. SOCKS5-172.184.147.237:2080 | 4903 ms | 172.184.147.237:2080
-https://t.me/socks?server=172.184.147.237&port=2080
-tg://socks?server=172.184.147.237&port=2080
-# 45. SOCKS5-111.119.162.248:10905 | 5202 ms | 111.119.162.248:10905
-https://t.me/socks?server=111.119.162.248&port=10905
-tg://socks?server=111.119.162.248&port=10905
-# 46. SOCKS5-65.21.252.66:10808 | 5253 ms | 65.21.252.66:10808
-https://t.me/socks?server=65.21.252.66&port=10808
-tg://socks?server=65.21.252.66&port=10808
-# 47. SOCKS5-104.222.242.132:20043 | 5895 ms | 104.222.242.132:20043
-https://t.me/socks?server=104.222.242.132&port=20043
-tg://socks?server=104.222.242.132&port=20043
-# 48. SOCKS5-111.119.162.248:10927 | 6126 ms | 111.119.162.248:10927
-https://t.me/socks?server=111.119.162.248&port=10927
-tg://socks?server=111.119.162.248&port=10927
-# 49. SOCKS5-223.25.109.146:8199 | 6409 ms | 223.25.109.146:8199
-https://t.me/socks?server=223.25.109.146&port=8199
-tg://socks?server=223.25.109.146&port=8199
-# 50. SOCKS5-104.222.245.104:20138 | 6665 ms | 104.222.245.104:20138
-https://t.me/socks?server=104.222.245.104&port=20138
-tg://socks?server=104.222.245.104&port=20138
-# 51. SOCKS5-69.197.186.119:1090 | 7028 ms | 69.197.186.119:1090
-https://t.me/socks?server=69.197.186.119&port=1090
-tg://socks?server=69.197.186.119&port=1090
-# 52. SOCKS5-104.222.242.137:20204 | 7625 ms | 104.222.242.137:20204
-https://t.me/socks?server=104.222.242.137&port=20204
-tg://socks?server=104.222.242.137&port=20204
-# 53. SOCKS5-82.180.146.251:10800 | 8021 ms | 82.180.146.251:10800
-https://t.me/socks?server=82.180.146.251&port=10800
-tg://socks?server=82.180.146.251&port=10800
-# 54. SOCKS5-111.193.226.105:7890 | 8231 ms | 111.193.226.105:7890
-https://t.me/socks?server=111.193.226.105&port=7890
-tg://socks?server=111.193.226.105&port=7890
-# 55. SOCKS5-119.148.7.10:22122 | 8353 ms | 119.148.7.10:22122
-https://t.me/socks?server=119.148.7.10&port=22122
-tg://socks?server=119.148.7.10&port=22122
-# 56. SOCKS5-104.222.245.104:20201 | 8600 ms | 104.222.245.104:20201
-https://t.me/socks?server=104.222.245.104&port=20201
-tg://socks?server=104.222.245.104&port=20201
-# 57. SOCKS5-111.119.162.248:10929 | 8995 ms | 111.119.162.248:10929
-https://t.me/socks?server=111.119.162.248&port=10929
-tg://socks?server=111.119.162.248&port=10929
-# 58. US美国 58 | 9104 ms | 104.222.245.104:20100
-https://t.me/socks?server=104.222.245.104&port=20100
-tg://socks?server=104.222.245.104&port=20100
-# 59. SOCKS5-104.222.242.132:20147 | 9620 ms | 104.222.242.132:20147
-https://t.me/socks?server=104.222.242.132&port=20147
-tg://socks?server=104.222.242.132&port=20147
-# 60. SOCKS5-172.80.122.50:20013 | 9648 ms | 172.80.122.50:20013
-https://t.me/socks?server=172.80.122.50&port=20013
-tg://socks?server=172.80.122.50&port=20013
-# 61. SOCKS5-208.87.128.239:9150 | 10836 ms | 208.87.128.239:9150
-https://t.me/socks?server=208.87.128.239&port=9150
-tg://socks?server=208.87.128.239&port=9150
-# 62. SOCKS5-111.119.162.248:10906 | 10908 ms | 111.119.162.248:10906
-https://t.me/socks?server=111.119.162.248&port=10906
-tg://socks?server=111.119.162.248&port=10906
-# 63. SOCKS5-144.168.118.8:20013 | 10925 ms | 144.168.118.8:20013
-https://t.me/socks?server=144.168.118.8&port=20013
-tg://socks?server=144.168.118.8&port=20013
-# 64. SOCKS5-185.80.91.174:1081 | 11015 ms | 185.80.91.174:1081
-https://t.me/socks?server=185.80.91.174&port=1081
-tg://socks?server=185.80.91.174&port=1081
-# 65. SOCKS5-104.222.242.132:20204 | 11203 ms | 104.222.242.132:20204
-https://t.me/socks?server=104.222.242.132&port=20204
-tg://socks?server=104.222.242.132&port=20204
-# 66. SOCKS5-120.133.82.62:44236 | 11474 ms | 120.133.82.62:44236
-https://t.me/socks?server=120.133.82.62&port=44236
-tg://socks?server=120.133.82.62&port=44236
-# 67. SOCKS5-104.222.242.132:20167 | 12859 ms | 104.222.242.132:20167
-https://t.me/socks?server=104.222.242.132&port=20167
-tg://socks?server=104.222.242.132&port=20167
-# 68. SOCKS5-65.21.252.66:10802 | 14905 ms | 65.21.252.66:10802
+# 6. SOCKS5-104.222.242.132:20157 | 646 ms | 104.222.242.132:20157
+https://t.me/socks?server=104.222.242.132&port=20157
+tg://socks?server=104.222.242.132&port=20157
+# 7. 墨西哥-墨西哥城-13【家宽】 | 780 ms | 94.194.166.52:42000
+https://t.me/socks?server=94.194.166.52&port=42000&user=userLRgK&pass=KsPAxZGn
+tg://socks?server=94.194.166.52&port=42000&user=userLRgK&pass=KsPAxZGn
+# 8. 印度尼西亚 | 891 ms | 198.87.102.86:62000
+https://t.me/socks?server=198.87.102.86&port=62000&user=Q7rN4d2S&pass=KzL82W3E
+tg://socks?server=198.87.102.86&port=62000&user=Q7rN4d2S&pass=KzL82W3E
+# 9. 印度尼西亚-雅加达-06【家宽】 | 891 ms | 198.87.102.86:62000
+https://t.me/socks?server=198.87.102.86&port=62000&user=Q7rN4d2S&pass=KzL82W3E
+tg://socks?server=198.87.102.86&port=62000&user=Q7rN4d2S&pass=KzL82W3E
+# 10. 印度尼西亚-雅加达-07【家宽】 | 933 ms | 202.155.99.222:62000
+https://t.me/socks?server=202.155.99.222&port=62000&user=gebHTLF6&pass=APJ7RmY9
+tg://socks?server=202.155.99.222&port=62000&user=gebHTLF6&pass=APJ7RmY9
+# 11. 泰国-曼谷-07【家宽】 | 974 ms | 109.66.135.179:62000
+https://t.me/socks?server=109.66.135.179&port=62000&user=BKE6uict&pass=iPCfwOuw
+tg://socks?server=109.66.135.179&port=62000&user=BKE6uict&pass=iPCfwOuw
+# 12. 泰国-曼谷-20【家宽】 | 979 ms | 87.83.236.186:62000
+https://t.me/socks?server=87.83.236.186&port=62000&user=ks8783236c597&pass=-D3s0GRfhYcd9Z4vaBy04ina
+tg://socks?server=87.83.236.186&port=62000&user=ks8783236c597&pass=-D3s0GRfhYcd9Z4vaBy04ina
+# 13. 泰国-曼谷-16【家宽】 | 980 ms | 87.84.49.140:62000
+https://t.me/socks?server=87.84.49.140&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
+tg://socks?server=87.84.49.140&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
+# 14. TH泰国 | 988 ms | 87.84.49.140:62000
+https://t.me/socks?server=87.84.49.140&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
+tg://socks?server=87.84.49.140&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
+# 15. 泰国-曼谷-29【家宽】 | 990 ms | 87.84.49.245:62000
+https://t.me/socks?server=87.84.49.245&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
+tg://socks?server=87.84.49.245&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
+# 16. 泰国-曼谷-19【家宽】 | 993 ms | 87.81.71.89:42000
+https://t.me/socks?server=87.81.71.89&port=42000&user=user9353&pass=KsIJdV2U
+tg://socks?server=87.81.71.89&port=42000&user=user9353&pass=KsIJdV2U
+# 17. 泰国-曼谷-15【家宽】 | 1003 ms | 87.83.236.228:62000
+https://t.me/socks?server=87.83.236.228&port=62000&user=ks8783236c597&pass=-D3s0GRfhYcd9Z4vaBy04ina
+tg://socks?server=87.83.236.228&port=62000&user=ks8783236c597&pass=-D3s0GRfhYcd9Z4vaBy04ina
+# 18. 泰国-曼谷-21【家宽】 | 1006 ms | 87.84.49.206:62000
+https://t.me/socks?server=87.84.49.206&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
+tg://socks?server=87.84.49.206&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
+# 19. TH泰国 | 1013 ms | 87.84.49.245:62000
+https://t.me/socks?server=87.84.49.245&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
+tg://socks?server=87.84.49.245&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4
+# 20. 印度尼西亚-雅加达-05【家宽】 | 1105 ms | 202.155.99.119:62000
+https://t.me/socks?server=202.155.99.119&port=62000&user=gebHTLF6&pass=APJ7RmY9
+tg://socks?server=202.155.99.119&port=62000&user=gebHTLF6&pass=APJ7RmY9
+# 21. 泰国-曼谷-13【家宽】 | 1306 ms | 87.81.70.250:42000
+https://t.me/socks?server=87.81.70.250&port=42000&user=user2523&pass=Ksnervw2
+tg://socks?server=87.81.70.250&port=42000&user=user2523&pass=Ksnervw2
+# 22. 泰国-曼谷-12【家宽】 | 1315 ms | 87.81.70.159:42000
+https://t.me/socks?server=87.81.70.159&port=42000&user=user2523&pass=Ksnervw2
+tg://socks?server=87.81.70.159&port=42000&user=user2523&pass=Ksnervw2
+# 23. 泰国-曼谷-14【家宽】 | 1319 ms | 87.81.70.254:42000
+https://t.me/socks?server=87.81.70.254&port=42000&user=user2523&pass=Ksnervw2
+tg://socks?server=87.81.70.254&port=42000&user=user2523&pass=Ksnervw2
+# 24. 菲律宾 | 1361 ms | 103.18.230.167:42000
+https://t.me/socks?server=103.18.230.167&port=42000&user=upnti4lz&pass=1ivrel5u
+tg://socks?server=103.18.230.167&port=42000&user=upnti4lz&pass=1ivrel5u
+# 25. SOCKS5-144.168.125.135:20083 | 1604 ms | 144.168.125.135:20083
+https://t.me/socks?server=144.168.125.135&port=20083
+tg://socks?server=144.168.125.135&port=20083
+# 26. SOCKS5-172.80.117.44:20013 | 1617 ms | 172.80.117.44:20013
+https://t.me/socks?server=172.80.117.44&port=20013
+tg://socks?server=172.80.117.44&port=20013
+# 27. SOCKS5-104.222.245.104:20058 | 1625 ms | 104.222.245.104:20058
+https://t.me/socks?server=104.222.245.104&port=20058
+tg://socks?server=104.222.245.104&port=20058
+# 28. SOCKS5-65.21.252.66:10802 | 1860 ms | 65.21.252.66:10802
 https://t.me/socks?server=65.21.252.66&port=10802
 tg://socks?server=65.21.252.66&port=10802
-# 69. SOCKS5-120.133.82.62:44192 | 16885 ms | 120.133.82.62:44192
-https://t.me/socks?server=120.133.82.62&port=44192
-tg://socks?server=120.133.82.62&port=44192
-# 70. SOCKS5-191.217.215.54:43335 | 17689 ms | 191.217.215.54:43335
-https://t.me/socks?server=191.217.215.54&port=43335
-tg://socks?server=191.217.215.54&port=43335
+# 29. 泰国-曼谷-22【家宽】 | 2101 ms | 87.81.70.239:42000
+https://t.me/socks?server=87.81.70.239&port=42000&user=user2523&pass=Ksnervw2
+tg://socks?server=87.81.70.239&port=42000&user=user2523&pass=Ksnervw2
+# 30. SOCKS5-47.85.9.228:10800 | 2159 ms | 47.85.9.228:10800
+https://t.me/socks?server=47.85.9.228&port=10800
+tg://socks?server=47.85.9.228&port=10800
+# 31. SOCKS5-101.36.104.46:10808 | 2223 ms | 101.36.104.46:10808
+https://t.me/socks?server=101.36.104.46&port=10808
+tg://socks?server=101.36.104.46&port=10808
+# 32. SOCKS5-91.107.179.68:10809 | 2542 ms | 91.107.179.68:10809
+https://t.me/socks?server=91.107.179.68&port=10809
+tg://socks?server=91.107.179.68&port=10809
+# 33. SOCKS5-172.80.122.50:20013 | 2625 ms | 172.80.122.50:20013
+https://t.me/socks?server=172.80.122.50&port=20013
+tg://socks?server=172.80.122.50&port=20013
+# 34. SOCKS5-104.222.245.104:20202 | 2627 ms | 104.222.245.104:20202
+https://t.me/socks?server=104.222.245.104&port=20202
+tg://socks?server=104.222.245.104&port=20202
+# 35. SOCKS5-101.36.112.205:1081 | 2875 ms | 101.36.112.205:1081
+https://t.me/socks?server=101.36.112.205&port=1081
+tg://socks?server=101.36.112.205&port=1081
+# 36. SOCKS5-172.184.147.237:2080 | 3235 ms | 172.184.147.237:2080
+https://t.me/socks?server=172.184.147.237&port=2080
+tg://socks?server=172.184.147.237&port=2080
+# 37. SOCKS5-111.119.162.248:10913 | 3460 ms | 111.119.162.248:10913
+https://t.me/socks?server=111.119.162.248&port=10913
+tg://socks?server=111.119.162.248&port=10913
+# 38. SOCKS5-111.119.162.248:10932 | 3594 ms | 111.119.162.248:10932
+https://t.me/socks?server=111.119.162.248&port=10932
+tg://socks?server=111.119.162.248&port=10932
+# 39. SOCKS5-123.58.219.171:10808 | 3830 ms | 123.58.219.171:10808
+https://t.me/socks?server=123.58.219.171&port=10808
+tg://socks?server=123.58.219.171&port=10808
+# 40. SOCKS5-43.135.145.201:10808 | 3997 ms | 43.135.145.201:10808
+https://t.me/socks?server=43.135.145.201&port=10808
+tg://socks?server=43.135.145.201&port=10808
+# 41. SOCKS5-111.119.162.248:10929 | 4296 ms | 111.119.162.248:10929
+https://t.me/socks?server=111.119.162.248&port=10929
+tg://socks?server=111.119.162.248&port=10929
+# 42. SOCKS5-111.119.162.248:10900 | 4603 ms | 111.119.162.248:10900
+https://t.me/socks?server=111.119.162.248&port=10900
+tg://socks?server=111.119.162.248&port=10900
+# 43. SOCKS5-111.119.162.248:10909 | 4666 ms | 111.119.162.248:10909
+https://t.me/socks?server=111.119.162.248&port=10909
+tg://socks?server=111.119.162.248&port=10909
+# 44. SOCKS5-104.222.245.104:20152 | 4690 ms | 104.222.245.104:20152
+https://t.me/socks?server=104.222.245.104&port=20152
+tg://socks?server=104.222.245.104&port=20152
+# 45. SOCKS5-111.119.162.248:10928 | 4707 ms | 111.119.162.248:10928
+https://t.me/socks?server=111.119.162.248&port=10928
+tg://socks?server=111.119.162.248&port=10928
+# 46. SOCKS5-111.119.162.248:10931 | 4713 ms | 111.119.162.248:10931
+https://t.me/socks?server=111.119.162.248&port=10931
+tg://socks?server=111.119.162.248&port=10931
+# 47. SOCKS5-111.119.162.248:10906 | 5029 ms | 111.119.162.248:10906
+https://t.me/socks?server=111.119.162.248&port=10906
+tg://socks?server=111.119.162.248&port=10906
+# 48. SOCKS5-69.197.186.119:1090 | 5584 ms | 69.197.186.119:1090
+https://t.me/socks?server=69.197.186.119&port=1090
+tg://socks?server=69.197.186.119&port=1090
+# 49. SOCKS5-82.180.146.251:10800 | 6129 ms | 82.180.146.251:10800
+https://t.me/socks?server=82.180.146.251&port=10800
+tg://socks?server=82.180.146.251&port=10800
+# 50. SOCKS5-65.21.252.66:10805 | 6623 ms | 65.21.252.66:10805
+https://t.me/socks?server=65.21.252.66&port=10805
+tg://socks?server=65.21.252.66&port=10805
+# 51. SOCKS5-111.119.162.248:10920 | 7406 ms | 111.119.162.248:10920
+https://t.me/socks?server=111.119.162.248&port=10920
+tg://socks?server=111.119.162.248&port=10920
+# 52. SOCKS5-104.222.242.132:20043 | 7855 ms | 104.222.242.132:20043
+https://t.me/socks?server=104.222.242.132&port=20043
+tg://socks?server=104.222.242.132&port=20043
+# 53. SOCKS5-111.119.162.248:10927 | 8094 ms | 111.119.162.248:10927
+https://t.me/socks?server=111.119.162.248&port=10927
+tg://socks?server=111.119.162.248&port=10927
+# 54. SOCKS5-111.119.162.248:10911 | 8137 ms | 111.119.162.248:10911
+https://t.me/socks?server=111.119.162.248&port=10911
+tg://socks?server=111.119.162.248&port=10911
+# 55. SOCKS5-111.119.162.248:10916 | 8301 ms | 111.119.162.248:10916
+https://t.me/socks?server=111.119.162.248&port=10916
+tg://socks?server=111.119.162.248&port=10916
+# 56. SOCKS5-111.119.162.248:10922 | 8833 ms | 111.119.162.248:10922
+https://t.me/socks?server=111.119.162.248&port=10922
+tg://socks?server=111.119.162.248&port=10922
+# 57. SOCKS5-111.119.162.248:10926 | 9772 ms | 111.119.162.248:10926
+https://t.me/socks?server=111.119.162.248&port=10926
+tg://socks?server=111.119.162.248&port=10926
+# 58. SOCKS5-69.87.200.101:20014 | 9852 ms | 69.87.200.101:20014
+https://t.me/socks?server=69.87.200.101&port=20014
+tg://socks?server=69.87.200.101&port=20014
+# 59. SOCKS5-104.222.245.104:20167 | 9931 ms | 104.222.245.104:20167
+https://t.me/socks?server=104.222.245.104&port=20167
+tg://socks?server=104.222.245.104&port=20167
+# 60. SOCKS5-69.87.200.101:20058 | 10659 ms | 69.87.200.101:20058
+https://t.me/socks?server=69.87.200.101&port=20058
+tg://socks?server=69.87.200.101&port=20058
+# 61. SOCKS5-111.119.162.248:10905 | 11480 ms | 111.119.162.248:10905
+https://t.me/socks?server=111.119.162.248&port=10905
+tg://socks?server=111.119.162.248&port=10905
+# 62. SOCKS5-69.87.200.101:20083 | 11730 ms | 69.87.200.101:20083
+https://t.me/socks?server=69.87.200.101&port=20083
+tg://socks?server=69.87.200.101&port=20083
+# 63. SOCKS5-37.221.248.119:10002 | 12570 ms | 37.221.248.119:10002
+https://t.me/socks?server=37.221.248.119&port=10002
+tg://socks?server=37.221.248.119&port=10002
+# 64. SOCKS5-104.222.242.132:20193 | 15684 ms | 104.222.242.132:20193
+https://t.me/socks?server=104.222.242.132&port=20193
+tg://socks?server=104.222.242.132&port=20193

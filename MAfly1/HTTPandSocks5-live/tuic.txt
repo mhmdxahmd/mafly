@@ -2,12 +2,14 @@
 # https://www.maflya.com
 # MAFLYA 自动爬虫,自动生成
 # 每6-12小时自动测速 / 自动更新 GitHub 文件
-# 生成时间：2026-12-15 15:20:24 (UTC+8)
-# 节点总数：0 | 可用：0 | 不可用：0 | 待检测：0
-# type:tuic 可用:0 | 不可用:0 | 待检测:0
+# 生成时间：2026-12-15 21:27:13 (UTC+8)
+# 节点总数：1 | 可用：0 | 不可用：0 | 待检测：1
+# type:tuic 可用:0 | 不可用:0 | 待检测:1
 
 # 当前文件仅包含 type:tuic
 # ===== 可用节点 =====
 # ===== 不可用节点 =====
 # ===== 待检测节点 =====
+# [pending] [握手:UDP 协议：未执行协议级 QUIC 握手] 🇩🇪 🎮 Германия TUIC ⚡ Gemini 🤖
+tuic://c4512a04-c2db-4996-bcb5-9fab168c348a:t2lvBYjIC4MotWkAiOwURbQKd25rtE3O@hhhhh.apruxdomain.lol:8443/?congestion_control=bbr&udp_relay_mode=native&sni=hhhhh.apruxdomain.lol&alpn=h3#🇩🇪 🎮 Германия TUIC ⚡ Gemini 🤖
 

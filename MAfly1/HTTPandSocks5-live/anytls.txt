@@ -2,24 +2,20 @@
 # https://www.maflya.com
 # MAFLYA 自动爬虫,自动生成
 # 每6-12小时自动测速 / 自动更新 GitHub 文件
-# 生成时间：2026-12-16 03:33:09 (UTC+8)
-# 节点总数：6 | 可用：5 | 不可用：1 | 待检测：0
-# type:anytls 可用:5 | 不可用:1 | 待检测:0
+# 生成时间：2026-12-16 09:39:20 (UTC+8)
+# 节点总数：4 | 可用：2 | 不可用：2 | 待检测：0
+# type:anytls 可用:2 | 不可用:2 | 待检测:0
 
 # 当前文件仅包含 type:anytls
 # ===== 可用节点 =====
-# [available] [TCP 694ms] 0552 | 🇺🇸 USA | ANYTLS | 📺 YT | TG: @YoutubeUnBlockRu
-anytls://01a2471c-8430-7592-81d4-f7ae9bfa2a00@us014.fjolskylduoryggisverndar.com:443?sni=us014.fjolskylduoryggisverndar.com#0552 | 🇺🇸 USA | ANYTLS | 📺 YT | TG: @YoutubeUnBlockRu
-# [available] [TCP 791ms] 0403 | 🇺🇸 USA | ANYTLS | 📺 YT | TG: @YoutubeUnBlockRu
-anytls://01a2471c-8430-7592-81d4-f7ae9bfa2a00@us010.fjolskylduoryggisverndar.com:443?sni=us010.fjolskylduoryggisverndar.com#0403 | 🇺🇸 USA | ANYTLS | 📺 YT | TG: @YoutubeUnBlockRu
-# [available] [TCP 2217ms] 0082 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
-anytls://0324fbc29561@a54ge.df6h451rh.xin:443?insecure=1&sni=docs.microsoft.com&fp=chrome#0082 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
-# [available] [TCP 2508ms] 1344 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
-anytls://2902c46c8493@ibsdsf.df6h451rh.xin:443?insecure=1&sni=docs.microsoft.com&fp=chrome#1344 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
-# [available] [TCP 3201ms] 1562 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
-anytls://2902c46c8493@rtifgjdr.df6h451rh.xin:443?insecure=1&sni=docs.microsoft.com#1562 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+# [available] [TCP 2244ms] 0067 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+anytls://0324fbc29561@a54ge.df6h451rh.xin:443?insecure=1&sni=docs.microsoft.com&fp=chrome#0067 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+# [available] [TCP 3126ms] 1150 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+anytls://2902c46c8493@rtifgjdr.df6h451rh.xin:443?insecure=1&sni=docs.microsoft.com#1150 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
 # ===== 不可用节点 =====
-# [unavailable] [握手:TCP 握手超时] 1365 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
-anytls://0324fbc29561@5641sdds.df6h451rh.xin:443?insecure=1&sni=images.ctfassets.net#1365 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+# [unavailable] [握手:TCP 握手超时] 1001 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+anytls://2902c46c8493@ibsdsf.df6h451rh.xin:443?insecure=1&sni=docs.microsoft.com&fp=chrome#1001 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+# [unavailable] [握手:TCP 握手超时] 1015 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+anytls://0324fbc29561@5641sdds.df6h451rh.xin:443?insecure=1&sni=images.ctfassets.net#1015 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
 # ===== 待检测节点 =====
 

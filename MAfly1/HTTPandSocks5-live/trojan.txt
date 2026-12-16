@@ -2,28 +2,30 @@
 # https://www.maflya.com
 # MAFLYA 自动爬虫,自动生成
 # 每6-12小时自动测速 / 自动更新 GitHub 文件
-# 生成时间：2026-12-16 03:33:09 (UTC+8)
-# 节点总数：231 | 可用：205 | 不可用：26 | 待检测：0
-# type:trojan 可用:205 | 不可用:26 | 待检测:0
+# 生成时间：2026-12-16 09:39:20 (UTC+8)
+# 节点总数：235 | 可用：205 | 不可用：30 | 待检测：0
+# type:trojan 可用:205 | 不可用:30 | 待检测:0
 
 # 当前文件仅包含 type:trojan
 # ===== 可用节点 =====
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #1
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.155.54:443?security=tls&sni=learn.nextjobopportunityandclaimyouridealrole.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%231
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #10
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@208.69.78.222:443?security=tls&sni=yourultimateprofessionalcareerhub.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%2310
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #71
-trojan://dba20dcb635e430fa4d3bfc303a149d2@216.106.186.32:443?security=tls&sni=blog.findlocaljobnetworkandbuildcommunityconnections.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%2371
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #32
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@193.108.119.96:443?security=tls&sni=learn.iloverussia2026.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%2332
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #41
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.106.186.82:443?security=tls&sni=courses.findlocaljobnetworkandbuildcommunityconnections.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%2341
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #63
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.112.13:443?security=tls&sni=blog.unlockyourfuturefindyourperfectcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%2363
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #68
+trojan://ks3og6wZ9kH8UJv1bmpvwXbfgDNNaTd1Lk@38.54.64.247:443?security=tls&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%2368
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #99
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@208.69.78.29:443?security=tls&sni=learn.yourultimateprofessionalcareerhub.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%2399
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #130
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.118.251:443?security=tls&sni=resources.discovergreatjobsandadvanceyourcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23130
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #135
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.122.30:443?security=tls&sni=resources.searchnationwidecareerchangehelperandguidancetoday.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23135
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #110
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@193.108.119.134:443?security=tls&sni=api.iloverussia2026.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23110
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #151
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@208.69.78.19:443?security=tls&sni=www.yourultimateprofessionalcareerhub.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23151
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #155
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.112.171:443?security=tls&sni=learn.unlockyourfuturefindyourperfectcareer.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23155
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #157
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@170.101.101.237:443?security=tls&sni=cdn.explorecreativejobsandenhanceyourcareerportfolio.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23157
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #162
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.114.132:443?security=tls&sni=courses.findconnectwithemployersandbuildprofessionalnetwork.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23162
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #166
@@ -40,18 +42,24 @@ trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.155.158:443?security=tls&sni=r
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.106.186.46:443?security=tls&sni=cdn.findlocaljobnetworkandbuildcommunityconnections.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23207
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #216
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@170.101.101.112:443?security=tls&sni=resources.explorecreativejobsandenhanceyourcareerportfolio.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23216
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #225
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.112.147:443?security=tls&sni=courses.unlockyourfuturefindyourperfectcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23225
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #228
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.122.46:443?security=tls&sni=searchnationwidecareerchangehelperandguidancetoday.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23228
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #234
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@208.69.78.60:443?security=tls&sni=cdn.yourultimateprofessionalcareerhub.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23234
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #248
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.112.242:443?security=tls&sni=resources.unlockyourfuturefindyourperfectcareer.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23248
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #274
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@169.197.140.214:443?security=tls&sni=courses.discoverfreshgraduatejobsstartyourprofessionaljourney.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23274
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #276
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@139.84.231.142:443?security=tls&sni=explorecareerpathsandunlockprofessionalsuccesstoday.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23276
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #285
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.147.85:443?security=tls&sni=cdn.connectingpeoplewithgreatjobs.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23285
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #295
 trojan://tFjD2X1F6i9FfWp2GDU5Vbi1conuaChDKIYbw9zMFrqvMoSz@43.249.172.27:443?security=tls&sni=hongkong.kingonestar.com&fp=qq&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23295
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #316
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@208.69.78.208:443?security=tls&sni=resources.yourultimateprofessionalcareerhub.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23316
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #327
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.114.45:443?security=tls&sni=cdn.findconnectwithemployersandbuildprofessionalnetwork.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23327
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #328
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.156.81:443?security=tls&sni=www.healthcarejobshubenhancemedicalprofessionalskillstoday.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23328
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #345
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.118.203:443?security=tls&sni=blog.discovergreatjobsandadvanceyourcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23345
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #348
@@ -64,16 +72,16 @@ trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.118.40:443?security=tls&sni=cdn
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@169.197.140.218:443?security=tls&sni=learn.discoverfreshgraduatejobsstartyourprofessionaljourney.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23395
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #398
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.155.176:443?security=tls&sni=blog.nextjobopportunityandclaimyouridealrole.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23398
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #399
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.127.155:443?security=tls&sni=indyourperfectremotetechjobfromthecomfortofhome.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23399
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #418
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.156.212:443?security=tls&sni=courses.healthcarejobshubenhancemedicalprofessionalskillstoday.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23418
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #424
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.118.115:443?security=tls&sni=discovergreatjobsandadvanceyourcareer.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23424
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #432
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.127.44:443?security=tls&sni=learn.indyourperfectremotetechjobfromthecomfortofhome.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23432
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #439
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.156.49:443?security=tls&sni=cdn.healthcarejobshubenhancemedicalprofessionalskillstoday.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23439
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #451
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.114.166:443?security=tls&sni=blog.findconnectwithemployersandbuildprofessionalnetwork.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23451
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #460
+trojan://Jbg-RebNAdmgs5hQdbFcAmuwFkDyQs6v@151.115.101.137:443?security=tls&sni=static.24ip.me&alpn=h2,http/1.1&fp=firefox&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23460
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #463
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.127.225:443?security=tls&sni=cdn.indyourperfectremotetechjobfromthecomfortofhome.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23463
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #485
@@ -82,104 +90,60 @@ trojan://h8dhLh-35rDZgGLgWpDQsZXQ1FUR0vHR@151.115.101.137:443?security=tls&sni=s
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@193.108.119.34:443?security=tls&sni=cdn.iloverussia2026.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23503
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #508
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@169.197.140.245:443?security=tls&sni=www.discoverfreshgraduatejobsstartyourprofessionaljourney.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23508
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #518
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.156.212:443?security=tls&sni=courses.healthcarejobshubenhancemedicalprofessionalskillstoday.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23518
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #523
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.112.76:443?security=tls&sni=api.unlockyourfuturefindyourperfectcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23523
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #547
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.156.42:443?security=tls&sni=blog.healthcarejobshubenhancemedicalprofessionalskillstoday.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23547
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #555
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@170.101.101.131:443?security=tls&sni=blog.explorecreativejobsandenhanceyourcareerportfolio.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23555
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #563
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.127.154:443?security=tls&sni=www.indyourperfectremotetechjobfromthecomfortofhome.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23563
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #578
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.127.9:443?security=tls&sni=resources.indyourperfectremotetechjobfromthecomfortofhome.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23578
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #579
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.147.201:443?security=tls&sni=resources.connectingpeoplewithgreatjobs.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23579
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #580
 trojan://bp5vE3EF4eXZAECBsRmtd7rHCR28B0-w@151.115.101.137:443?security=tls&sni=static.24ip.me&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23580
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #583
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.122.25:443?security=tls&sni=cdn.searchnationwidecareerchangehelperandguidancetoday.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23583
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #592
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.112.31:443?security=tls&sni=unlockyourfuturefindyourperfectcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23592
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #594
-trojan://UX82473651@185.14.47.138:443?security=tls&sni=peaceful-lamprey.otter826.click&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23594
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #597
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.156.65:443?security=tls&sni=learn.healthcarejobshubenhancemedicalprofessionalskillstoday.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23597
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #598
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.155.131:443?security=tls&sni=www.nextjobopportunityandclaimyouridealrole.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23598
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #603
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@193.108.119.15:443?security=tls&sni=courses.iloverussia2026.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23603
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #604
-trojan://f0eb8c92ce8946aaba856569cff1a16b@216.106.186.33:443?security=tls&sni=resources.findlocaljobnetworkandbuildcommunityconnections.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23604
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #615
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.106.186.66:443?security=tls&sni=www.findlocaljobnetworkandbuildcommunityconnections.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23615
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #619
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@208.69.78.33:443?security=tls&sni=courses.yourultimateprofessionalcareerhub.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23619
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #622
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@170.101.101.19:443?security=tls&sni=learn.explorecreativejobsandenhanceyourcareerportfolio.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23622
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #635
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.147.48:443?security=tls&sni=courses.connectingpeoplewithgreatjobs.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23635
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #646
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.118.62:443?security=tls&sni=courses.discovergreatjobsandadvanceyourcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23646
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #650
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.118.244:443?security=tls&sni=api.discovergreatjobsandadvanceyourcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23650
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #658
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.122.26:443?security=tls&sni=blog.searchnationwidecareerchangehelperandguidancetoday.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23658
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #591
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.112.121:443?security=tls&sni=www.unlockyourfuturefindyourperfectcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23591
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #686
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.147.79:443?security=tls&sni=blog.connectingpeoplewithgreatjobs.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23686
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White Keys #700
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.112.142:443?security=tls&sni=cdn.unlockyourfuturefindyourperfectcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23700
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #811
-trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.163:443?mode=auto&path=%2F&security=tls&insecure=1&host=mi4utu834wxu.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=chrome#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23811
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #813
-trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.163:443?mode=auto&path=%2F&security=tls&insecure=1&host=mi4utu834wxu.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=qq#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23813
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #814
-trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.163:443?mode=auto&path=%2F&security=tls&insecure=1&host=mi4utu834wxu.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=safari#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23814
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #815
-trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=%2F&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=firefox#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23815
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #816
-trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=%2F&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=ios#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23816
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #818
-trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=%2F&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=safari#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23818
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #819
-trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=/&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&fp=chrome&type=xhttp&allowInsecure=1&sni=office.net#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23819
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #1019
+trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.163:443?mode=auto&path=%2F&security=tls&insecure=1&host=mi4utu834wxu.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=firefox#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%231019
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #1020
+trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.163:443?mode=auto&path=%2F&security=tls&insecure=1&host=mi4utu834wxu.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=qq#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%231020
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #1021
+trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.163:443?mode=auto&path=%2F&security=tls&insecure=1&host=mi4utu834wxu.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=safari#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%231021
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #1022
+trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=%2F&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=firefox#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%231022
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #1024
+trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=%2F&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=qq#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%231024
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #1025
+trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=%2F&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=safari#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%231025
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #1026
+trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=/&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&fp=chrome&type=xhttp&allowInsecure=1&sni=office.net#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%231026
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #1028
+trojan://SvCfTrojanbcdd0a945ddc@188.114.98.0:443?security=tls&type=ws&host=proxy.csctvawtfagent.com&path=%2Ftrojan-cf&sni=proxy.csctvawtfagent.com&alpn=http%2F1.1&fp=unsafe&cs=TLS_AES_256_GCM_SHA384%3ATLS_CHACHA20_POLY1305_SHA256%3ATLS_AES_128_GCM_SHA256%3ATLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384%3ATLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384%3ATLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256%3ATLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256%3ATLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256%3ATLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256%3ATLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA%3ATLS_ECDHE_RSA_WITH_AES_256_CBC_SHA%3ATLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256%3ATLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256&fm=%7B%22tcp%22%3A%20%5B%7B%22type%22%3A%20%22fragment%22%2C%20%22settings%22%3A%20%7B%22packets%22%3A%20%22tlshello%22%2C%20%22lengths%22%3A%20%5B%220%22%2C%20%22104%22%2C%20%221%22%5D%2C%20%22delays%22%3A%20%5B%220%22%5D%2C%20%22maxSplit%22%3A%20%220%22%7D%7D%2C%7B%22type%22%3A%20%22fragment%22%2C%20%22settings%22%3A%20%7B%22packets%22%3A%20%221-1%22%2C%20%22lengths%22%3A%20%5B%22114%22%2C%20%221%22%5D%2C%20%22delays%22%3A%20%5B%221%22%5D%2C%20%22maxSplit%22%3A%20%2211%22%7D%7D%5D%7D#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%231028
+# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #835
+trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.163:443?mode=auto&path=%2F&security=tls&insecure=1&host=mi4utu834wxu.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=firefox#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23835
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #836
 trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.163:443?mode=auto&path=%2F&security=tls&insecure=1&host=mi4utu834wxu.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=qq#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23836
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #837
-trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.163:443?mode=auto&path=%2F&security=tls&insecure=1&host=mi4utu834wxu.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=safari#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23837
-# [available] [TCP 0ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #841
-trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=%2F&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=qq#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23841
 # [available] [TCP 0ms] Generation-Liberty | 🇨🇦 Canada
 trojan://humanity@104.18.32.47:443?path=%2Fassignment&security=tls&insecure=1&host=www.multiplydose.com&type=ws&allowInsecure=1&sni=www.multiplydose.com#Generation-Liberty | 🇨🇦 Canada
-# [available] [TCP 0ms] Full 🇺🇸 США @FreeCFGHub
-trojan://F9uC3FnWeXPZ9KqEd7oZrcJxfNvvkegq@78.159.250.189:443/?type=tcp&security=tls&sni=node228.overgroup.cloud&alpn=h2%2Chttp%2F1.1&fp=firefox#Full%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%40FreeCFGHub
-# [available] [TCP 0ms] Full 🇺🇸 США @FreeCFGHub
-trojan://174rUJ1RGKdZ4ETwzu9uhT2GEeof2zrp@78.159.250.189:443/?type=tcp&security=tls&sni=node228.overgroup.cloud&alpn=h2%2Chttp%2F1.1&fp=firefox#Full%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%40FreeCFGHub
-# [available] [TCP 0ms] 🇩🇪 Бункер 😻 | Germany | 111
-trojan://humanity@45.128.76.242:443?security=tls&sni=www.trusteeforward.com&insecure=0&allowInsecure=0&type=ws&host=www.trusteeforward.com&path=%2Fassignment#%F0%9F%87%A9%F0%9F%87%AA%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Germany%20%7C%20111
 # [available] [TCP 0ms] 🇩🇪 Бункер 😻 | Germany | 129
 trojan://humanity@45.128.76.242:443?security=tls&sni=www.trusteeforward.com&type=ws&path=%2Fassignment#%F0%9F%87%A9%F0%9F%87%AA%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Germany%20%7C%20129
 # [available] [TCP 0ms] 🇫🇷 Бункер 😻 | France | 173
 trojan://humanity@207.180.209.128:443?security=tls&sni=www.cordweave.com&insecure=1&allowInsecure=1&type=ws&path=%2Fassignment#%F0%9F%87%AB%F0%9F%87%B7%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20France%20%7C%20173
 # [available] [TCP 0ms] 🇺🇸 Бункер 😻 | United States | 197
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@170.101.101.53:443?security=tls&sni=www.explorecreativejobsandenhanceyourcareerportfolio.com&insecure=0&allowInsecure=0&type=tcp&headerType=none#%F0%9F%87%BA%F0%9F%87%B8%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20United%20States%20%7C%20197
-# [available] [TCP 0ms] 🇺🇸 Бункер 😻 | United States | 203
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.156.81:443?security=tls&sni=www.healthcarejobshubenhancemedicalprofessionalskillstoday.com&insecure=1&allowInsecure=1&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20United%20States%20%7C%20203
 # [available] [TCP 0ms] 🇺🇸 Бункер 😻 | United States | 207
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.122.7:443?security=tls&sni=www.searchnationwidecareerchangehelperandguidancetoday.com&fp=chrome&insecure=1&allowInsecure=1&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20United%20States%20%7C%20207
+# [available] [TCP 0ms] 🇨🇦 Бункер 😻 | Canada | 208
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.147.79:443?security=tls&sni=blog.connectingpeoplewithgreatjobs.com&insecure=0&allowInsecure=0&type=tcp&headerType=none#%F0%9F%87%A8%F0%9F%87%A6%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Canada%20%7C%20208
 # [available] [TCP 0ms] 🇺🇸 Бункер 😻 | United States | 211
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@170.101.101.53:443?security=tls&sni=www.explorecreativejobsandenhanceyourcareerportfolio.com&fp=firefox&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20United%20States%20%7C%20211
 # [available] [TCP 0ms] 🇺🇸 Бункер 😻 | United States | 214
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.156.81:443?security=tls&sni=www.healthcarejobshubenhancemedicalprofessionalskillstoday.com&insecure=0&allowInsecure=0&type=tcp&headerType=none#%F0%9F%87%BA%F0%9F%87%B8%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20United%20States%20%7C%20214
-# [available] [TCP 0ms] 🇨🇭 Бункер 😻 | Switzerland | 220
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@208.69.78.19:443?security=tls&sni=www.yourultimateprofessionalcareerhub.com&fp=firefox&type=tcp#%F0%9F%87%A8%F0%9F%87%AD%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Switzerland%20%7C%20220
 # [available] [TCP 0ms] 🇺🇸 Бункер 😻 | United States | 221
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.155.131:443?security=tls&sni=www.nextjobopportunityandclaimyouridealrole.com&insecure=0&allowInsecure=0&type=tcp&headerType=none#%F0%9F%87%BA%F0%9F%87%B8%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20United%20States%20%7C%20221
-# [available] [TCP 0ms] 🇺🇸 Бункер 😻 | United States | 227
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.155.131:443?security=tls&sni=www.nextjobopportunityandclaimyouridealrole.com&fp=chrome&insecure=1&allowInsecure=1&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20United%20States%20%7C%20227
-# [available] [TCP 0ms] 🇺🇸 Бункер 😻 | United States | 246
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.114.106:443?security=tls&sni=www.findconnectwithemployersandbuildprofessionalnetwork.com&insecure=0&allowInsecure=0&type=tcp&headerType=none#%F0%9F%87%BA%F0%9F%87%B8%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20United%20States%20%7C%20246
+# [available] [TCP 0ms] 🇨🇭 Бункер 😻 | Switzerland | 243
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@208.69.78.19:443?security=tls&sni=www.yourultimateprofessionalcareerhub.com&insecure=0&allowInsecure=0&type=tcp&headerType=none#%F0%9F%87%A8%F0%9F%87%AD%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Switzerland%20%7C%20243
 # [available] [TCP 0ms] 🇫🇷 Бункер 😻 | France | 255
 trojan://humanity@169.58.44.174:443?security=tls&sni=www.cordweave.com&insecure=1&allowInsecure=1&type=ws&path=%2Fassignment#%F0%9F%87%AB%F0%9F%87%B7%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20France%20%7C%20255
 # [available] [TCP 0ms] 🇺🇸 Бункер 😻 | United States | 258
@@ -196,228 +160,264 @@ trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.122.7:443?security=tls&sni=www.
 trojan://humanity@109.248.170.245:443?security=tls&sni=www.cordweave.com&type=ws&host=www.cordweave.com&path=%2Fassignment#%F0%9F%87%B0%F0%9F%87%BF%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Kazakhstan%20%7C%20316
 # [available] [TCP 0ms] 🇦🇺 Бункер 😻 | Australia | 384
 trojan://humanity@125.7.24.251:443?security=tls&sni=www.cordweave.com&type=ws&host=www.cordweave.com&path=%2Fassignment#%F0%9F%87%A6%F0%9F%87%BA%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Australia%20%7C%20384
+# [available] [TCP 0ms] Lite 🇺🇸 США @FreeCFGHub
+trojan://174rUJ1RGKdZ4ETwzu9uhT2GEeof2zrp@78.159.250.189:443/?type=tcp&security=tls&sni=node228.overgroup.cloud&alpn=h2%2Chttp%2F1.1&fp=firefox#Lite%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%40FreeCFGHub
+# [available] [TCP 0ms] Full 🇺🇸 США @FreeCFGHub
+trojan://F9uC3FnWeXPZ9KqEd7oZrcJxfNvvkegq@78.159.250.189:443/?type=tcp&security=tls&sni=node228.overgroup.cloud&alpn=h2%2Chttp%2F1.1&fp=firefox#Full%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%40FreeCFGHub
+# [available] [TCP 0ms] Full 🇺🇸 США @FreeCFGHub
+trojan://174rUJ1RGKdZ4ETwzu9uhT2GEeof2zrp@78.159.250.189:443/?type=tcp&security=tls&sni=node228.overgroup.cloud&alpn=h2%2Chttp%2F1.1&fp=firefox#Full%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%40FreeCFGHub
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White List #1
 trojan://UX82473651@185.244.208.185:443?security=tls&sni=dear-cockatoo.otter826.click#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%231
 # [available] [TCP 0ms] 🌀 CYBERPORTAL | White List #2
 trojan://UX82473651@185.244.208.185:443?security=tls&sni=dear-cockatoo.otter826.click&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20List%20%232
+# [available] [TCP 0ms] 🇸🇬 SG | faithful-lemming.otter826.click | TROJAN [E952] | @ScDevNetwork
+trojan://UX82473651@45.135.228.80:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=faithful-lemming.otter826.click#%F0%9F%87%B8%F0%9F%87%AC%20SG%20%7C%20faithful-lemming.otter826.click%20%7C%20TROJAN%20%5BE952%5D%20%7C%20%40ScDevNetwork
 # [available] [TCP 0ms] 🇯🇵 JP | logical-kodiak.otter826.click | TROJAN [430B] | @ScDevNetwork
 trojan://UX82473651@94.177.131.173:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=logical-kodiak.otter826.click#%F0%9F%87%AF%F0%9F%87%B5%20JP%20%7C%20logical-kodiak.otter826.click%20%7C%20TROJAN%20%5B430B%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 0ms] 🇲🇾 MY | 47.250.84.25 | TROJAN [20B1] | @ScDevNetwork
+trojan://5931134d1cde66bf83a54acdfebe7ab2@47.250.84.25:443?allowInsecure=1&insecure=1&type=tcp&security=tls#%F0%9F%87%B2%F0%9F%87%BE%20MY%20%7C%2047.250.84.25%20%7C%20TROJAN%20%5B20B1%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 0ms] 🇦🇺 AU | glad-mallard.otter826.click | TROJAN [BD1D] | @ScDevNetwork
+trojan://UX82473651@87.121.33.113:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=glad-mallard.otter826.click#%F0%9F%87%A6%F0%9F%87%BA%20AU%20%7C%20glad-mallard.otter826.click%20%7C%20TROJAN%20%5BBD1D%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 0ms] 🇭🇰 HK | peaceful-lamprey.otter826.click | TROJAN [34D5] | @ScDevNetwork
+trojan://UX82473651@185.14.47.138:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=peaceful-lamprey.otter826.click#%F0%9F%87%AD%F0%9F%87%B0%20HK%20%7C%20peaceful-lamprey.otter826.click%20%7C%20TROJAN%20%5B34D5%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 0ms] 🇦🇺 AU | inviting-serval.otter826.click | TROJAN [1405] | @ScDevNetwork
+trojan://UX82473651@87.121.33.206:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=inviting-serval.otter826.click#%F0%9F%87%A6%F0%9F%87%BA%20AU%20%7C%20inviting-serval.otter826.click%20%7C%20TROJAN%20%5B1405%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 0ms] 0214 | ☁️ Cloudflare | TROJAN | TG: @YoutubeUnBlockRu
+trojan://NISHIKUITAN222@104.19.71.99:443?type=tcp&security=tls&fp=chrome#0214 | ☁️ Cloudflare | TROJAN | TG: @YoutubeUnBlockRu
+# [available] [TCP 0ms] 0286 | ☁️ Cloudflare | TROJAN | TG: @YoutubeUnBlockRu
+trojan://auto@104.20.18.244:443?type=ws&security=tls&fp=chrome&host=b96ef9ae.trojanfree-76s.pages.dev#0286 | ☁️ Cloudflare | TROJAN | TG: @YoutubeUnBlockRu
+# [available] [TCP 0ms] 1298 | ☁️ Cloudflare | TROJAN | TG: @YoutubeUnBlockRu
+trojan://669d0ac7b5b64ebbb1abb75d5d540a5c@104.16.192.145:443?type=ws&security=tls&fp=chrome&sni=jobscareerforlawyers.com&host=jobscareerforlawyers.com#1298 | ☁️ Cloudflare | TROJAN | TG: @YoutubeUnBlockRu
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #1
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.155.54:443?security=tls&sni=learn.nextjobopportunityandclaimyouridealrole.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%231
 # [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #21
 trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.106.186.155:443?security=tls&sni=api.findlocaljobnetworkandbuildcommunityconnections.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%2321
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #32
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@193.108.119.96:443?security=tls&sni=learn.iloverussia2026.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%2332
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #41
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.106.186.82:443?security=tls&sni=courses.findlocaljobnetworkandbuildcommunityconnections.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%2341
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #68
-trojan://ks3og6wZ9kH8UJv1bmpvwXbfgDNNaTd1Lk@38.54.64.247:443?security=tls&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%2368
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #110
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@193.108.119.134:443?security=tls&sni=api.iloverussia2026.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23110
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #151
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@208.69.78.19:443?security=tls&sni=www.yourultimateprofessionalcareerhub.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23151
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #228
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.122.46:443?security=tls&sni=searchnationwidecareerchangehelperandguidancetoday.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23228
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #234
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@208.69.78.60:443?security=tls&sni=cdn.yourultimateprofessionalcareerhub.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23234
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #274
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@169.197.140.214:443?security=tls&sni=courses.discoverfreshgraduatejobsstartyourprofessionaljourney.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23274
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #285
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.147.85:443?security=tls&sni=cdn.connectingpeoplewithgreatjobs.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23285
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #328
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.156.81:443?security=tls&sni=www.healthcarejobshubenhancemedicalprofessionalskillstoday.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23328
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #399
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.127.155:443?security=tls&sni=indyourperfectremotetechjobfromthecomfortofhome.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23399
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #71
+trojan://dba20dcb635e430fa4d3bfc303a149d2@216.106.186.32:443?security=tls&sni=blog.findlocaljobnetworkandbuildcommunityconnections.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%2371
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #130
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.118.251:443?security=tls&sni=resources.discovergreatjobsandadvanceyourcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23130
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #135
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.122.30:443?security=tls&sni=resources.searchnationwidecareerchangehelperandguidancetoday.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23135
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #157
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@170.101.101.237:443?security=tls&sni=cdn.explorecreativejobsandenhanceyourcareerportfolio.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23157
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #225
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.112.147:443?security=tls&sni=courses.unlockyourfuturefindyourperfectcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23225
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #316
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@208.69.78.208:443?security=tls&sni=resources.yourultimateprofessionalcareerhub.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23316
 # [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #413
 trojan://UX82473651@185.244.208.185:443?security=tls&sni=dear-cockatoo.otter826.click&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23413
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #460
-trojan://Jbg-RebNAdmgs5hQdbFcAmuwFkDyQs6v@151.115.101.137:443?security=tls&sni=static.24ip.me&alpn=h2,http/1.1&fp=firefox&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23460
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #591
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.112.121:443?security=tls&sni=www.unlockyourfuturefindyourperfectcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23591
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #812
-trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.163:443?mode=auto&path=%2F&security=tls&insecure=1&host=mi4utu834wxu.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=firefox#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23812
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #817
-trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=%2F&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=qq#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23817
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #835
-trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.163:443?mode=auto&path=%2F&security=tls&insecure=1&host=mi4utu834wxu.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=firefox#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23835
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #432
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.127.44:443?security=tls&sni=learn.indyourperfectremotetechjobfromthecomfortofhome.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23432
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #451
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.114.166:443?security=tls&sni=blog.findconnectwithemployersandbuildprofessionalnetwork.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23451
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #518
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.156.212:443?security=tls&sni=courses.healthcarejobshubenhancemedicalprofessionalskillstoday.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23518
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #547
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.156.42:443?security=tls&sni=blog.healthcarejobshubenhancemedicalprofessionalskillstoday.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23547
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #578
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.127.9:443?security=tls&sni=resources.indyourperfectremotetechjobfromthecomfortofhome.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23578
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #579
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.147.201:443?security=tls&sni=resources.connectingpeoplewithgreatjobs.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23579
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #583
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.122.25:443?security=tls&sni=cdn.searchnationwidecareerchangehelperandguidancetoday.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23583
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #594
+trojan://UX82473651@185.14.47.138:443?security=tls&sni=peaceful-lamprey.otter826.click&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23594
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #597
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.156.65:443?security=tls&sni=learn.healthcarejobshubenhancemedicalprofessionalskillstoday.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23597
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #598
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.155.131:443?security=tls&sni=www.nextjobopportunityandclaimyouridealrole.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23598
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #604
+trojan://f0eb8c92ce8946aaba856569cff1a16b@216.106.186.33:443?security=tls&sni=resources.findlocaljobnetworkandbuildcommunityconnections.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23604
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #622
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@170.101.101.19:443?security=tls&sni=learn.explorecreativejobsandenhanceyourcareerportfolio.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23622
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #650
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.118.244:443?security=tls&sni=api.discovergreatjobsandadvanceyourcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23650
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | White Keys #658
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.122.26:443?security=tls&sni=blog.searchnationwidecareerchangehelperandguidancetoday.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23658
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #1018
+trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.163:443?mode=auto&path=%2F&security=tls&insecure=1&host=mi4utu834wxu.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=chrome#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%231018
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #1023
+trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=%2F&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=ios#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%231023
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #837
+trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.163:443?mode=auto&path=%2F&security=tls&insecure=1&host=mi4utu834wxu.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=safari#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23837
 # [available] [TCP 1ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #838
 trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.163:443?mode=auto&path=/&security=tls&insecure=1&host=mi4utu834wxu.global.ssl.fastly.net&fp=chrome&type=xhttp&allowInsecure=1&sni=office.net#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23838
 # [available] [TCP 1ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #839
 trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=%2F&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=firefox#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23839
 # [available] [TCP 1ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #840
 trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=%2F&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=ios#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23840
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #842
-trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=%2F&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=safari#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23842
-# [available] [TCP 1ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #843
+# [available] [TCP 1ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #841
+trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=%2F&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=qq#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23841
+# [available] [TCP 1ms] 🇩🇪 Бункер 😻 | Germany | 111
+trojan://humanity@45.128.76.242:443?security=tls&sni=www.trusteeforward.com&insecure=0&allowInsecure=0&type=ws&host=www.trusteeforward.com&path=%2Fassignment#%F0%9F%87%A9%F0%9F%87%AA%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Germany%20%7C%20111
+# [available] [TCP 1ms] 🇺🇸 Бункер 😻 | United States | 203
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.156.81:443?security=tls&sni=www.healthcarejobshubenhancemedicalprofessionalskillstoday.com&insecure=1&allowInsecure=1&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20United%20States%20%7C%20203
+# [available] [TCP 1ms] 🇨🇭 Бункер 😻 | Switzerland | 220
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@208.69.78.19:443?security=tls&sni=www.yourultimateprofessionalcareerhub.com&fp=firefox&type=tcp#%F0%9F%87%A8%F0%9F%87%AD%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Switzerland%20%7C%20220
+# [available] [TCP 1ms] 🇺🇸 Бункер 😻 | United States | 227
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.155.131:443?security=tls&sni=www.nextjobopportunityandclaimyouridealrole.com&fp=chrome&insecure=1&allowInsecure=1&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20United%20States%20%7C%20227
+# [available] [TCP 1ms] 🇺🇸 Бункер 😻 | United States | 246
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.114.106:443?security=tls&sni=www.findconnectwithemployersandbuildprofessionalnetwork.com&insecure=0&allowInsecure=0&type=tcp&headerType=none#%F0%9F%87%BA%F0%9F%87%B8%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20United%20States%20%7C%20246
+# [available] [TCP 1ms] 🇦🇺 AU | liked-doe.otter826.click | TROJAN [A88F] | @ScDevNetwork
+trojan://UX82473651@87.121.33.34:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=liked-doe.otter826.click#%F0%9F%87%A6%F0%9F%87%BA%20AU%20%7C%20liked-doe.otter826.click%20%7C%20TROJAN%20%5BA88F%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 2ms] 🌀 CYBERPORTAL | White Keys #603
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@193.108.119.15:443?security=tls&sni=courses.iloverussia2026.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23603
+# [available] [TCP 2ms] 🌀 CYBERPORTAL | White Keys #635
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.147.48:443?security=tls&sni=courses.connectingpeoplewithgreatjobs.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23635
+# [available] [TCP 4ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #843
 trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=/&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&fp=chrome&type=xhttp&allowInsecure=1&sni=office.net#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23843
-# [available] [TCP 1ms] Lite 🇺🇸 США @FreeCFGHub
-trojan://174rUJ1RGKdZ4ETwzu9uhT2GEeof2zrp@78.159.250.189:443/?type=tcp&security=tls&sni=node228.overgroup.cloud&alpn=h2%2Chttp%2F1.1&fp=firefox#Lite%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%40FreeCFGHub
-# [available] [TCP 1ms] 🇨🇦 Бункер 😻 | Canada | 208
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.152.147.79:443?security=tls&sni=blog.connectingpeoplewithgreatjobs.com&insecure=0&allowInsecure=0&type=tcp&headerType=none#%F0%9F%87%A8%F0%9F%87%A6%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Canada%20%7C%20208
-# [available] [TCP 1ms] 🇨🇭 Бункер 😻 | Switzerland | 243
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@208.69.78.19:443?security=tls&sni=www.yourultimateprofessionalcareerhub.com&insecure=0&allowInsecure=0&type=tcp&headerType=none#%F0%9F%87%A8%F0%9F%87%AD%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Switzerland%20%7C%20243
-# [available] [TCP 1ms] 🇸🇬 SG | faithful-lemming.otter826.click | TROJAN [E952] | @ScDevNetwork
-trojan://UX82473651@45.135.228.80:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=faithful-lemming.otter826.click#%F0%9F%87%B8%F0%9F%87%AC%20SG%20%7C%20faithful-lemming.otter826.click%20%7C%20TROJAN%20%5BE952%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 5ms] 🌀 CYBERPORTAL | White Keys #63
-trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.112.13:443?security=tls&sni=blog.unlockyourfuturefindyourperfectcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%2363
-# [available] [TCP 10ms] 🇩🇪 Германия [#РКП]
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@217.217.222.230:20003?security=tls&sni=hk.catxstar.com#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%5B%23%D0%A0%D0%9A%D0%9F%5D
+# [available] [TCP 5ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #842
+trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.173:443?mode=auto&path=%2F&security=tls&insecure=1&host=i4jrcuk8lvn2.global.ssl.fastly.net&type=xhttp&allowInsecure=1&sni=office.net&fp=safari#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23842
+# [available] [TCP 10ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #1014
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@217.217.222.230:20003?allowInsecure=1&insecure=1&type=tcp&security=tls#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AC%F0%9F%87%A7%20%D0%91%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%231014
+# [available] [TCP 10ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #1015
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@217.217.222.230:20003?fp=chrome&security=tls&sni=hk.catxstar.com&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AC%F0%9F%87%A7%20%D0%91%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%231015
 # [available] [TCP 10ms] 🇩🇪 Германия — Франкфурт ⛄ 🌨️
 trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@217.217.222.230:20003?type=tcp&security=tls&sni=hk.catxstar.com#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%E2%80%94%20%D0%A4%D1%80%D0%B0%D0%BD%D0%BA%D1%84%D1%83%D1%80%D1%82%20%E2%9B%84%20%F0%9F%8C%A8%EF%B8%8F
-# [available] [TCP 13ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #808
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@217.217.222.230:20003?allowInsecure=1&insecure=1&type=tcp&security=tls#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AC%F0%9F%87%A7%20%D0%91%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%23808
-# [available] [TCP 13ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #834
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=hk.catxstar.com&host=/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AC%F0%9F%87%A7%20%D0%91%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%23834
-# [available] [TCP 31ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #845
-trojan://SvCfTrojanbcdd0a945ddc@proxy.csctvawtfagent.com:443?security=tls&sni=proxy.csctvawtfagent.com&fp=chrome&type=ws&host=proxy.csctvawtfagent.com&path=%2Ftrojan-cf#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23845
-# [available] [TCP 32ms] 🇧🇾 Бункер 😻 | Belarus | 180
-trojan://humanity@91.149.167.147:8443?security=tls&sni=www.cordweave.com&type=ws&host=www.cordweave.com&path=%2Fassignment#%F0%9F%87%A7%F0%9F%87%BE%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Belarus%20%7C%20180
-# [available] [TCP 40ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #846
-trojan://SvCfTrojanbcdd0a945ddc@proxy.csctvawtfagent.com:443?security=tls&sni=proxy.csctvawtfagent.com&type=ws&host=proxy.csctvawtfagent.com&path=%2Ftrojan-cf&fp=android#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23846
-# [available] [TCP 48ms] 🇧🇾 Бункер 😻 | Belarus | 135
+# [available] [TCP 10ms] 🇩🇪 DE | 217.217.222.230 | TROJAN [C751] | @ScDevNetwork
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@217.217.222.230:20003?allowInsecure=1&insecure=1&type=tcp&security=tls#%F0%9F%87%A9%F0%9F%87%AA%20DE%20%7C%20217.217.222.230%20%7C%20TROJAN%20%5BC751%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 11ms] 🌀 CYBERPORTAL | White Keys #619
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@208.69.78.33:443?security=tls&sni=courses.yourultimateprofessionalcareerhub.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23619
+# [available] [TCP 11ms] 🇩🇪 Германия — Франкфурт ⛄ 🌨️
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@217.217.222.230:20003?type=tcp&security=tls&sni=hk.catxstar.com&fp=chrome&alpn=h2%2Chttp%2F1.1#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%E2%80%94%20%D0%A4%D1%80%D0%B0%D0%BD%D0%BA%D1%84%D1%83%D1%80%D1%82%20%E2%9B%84%20%F0%9F%8C%A8%EF%B8%8F
+# [available] [TCP 12ms] 🌀 CYBERPORTAL | White Keys #615
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@216.106.186.66:443?security=tls&sni=www.findlocaljobnetworkandbuildcommunityconnections.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23615
+# [available] [TCP 31ms] 🇧🇾 Бункер 😻 | Belarus | 135
 trojan://humanity@91.149.167.147:8443?security=tls&sni=www.cordweave.com&insecure=1&allowInsecure=1&type=ws&path=%2Fassignment#%F0%9F%87%A7%F0%9F%87%BE%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Belarus%20%7C%20135
-# [available] [TCP 55ms] 🇸🇬 [TR] Сингапур #697 | РосТуннель t.me/rjsxrd
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@156.226.174.41:8773?security=tls&sni=t21.emnode.top&type=tcp&fp=firefox&allowInsecure=0#%F0%9F%87%B8%F0%9F%87%AC%20%5BTR%5D%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%23697%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd
+# [available] [TCP 31ms] Бесплатный VPN tg:VLESSFORU 🇸🇪
+trojan://MZ8HtXxWUuaEfk3ZykNGKAgYxFgdLpCK@95.85.241.0:2084?type=grpc&security=reality&sni=login.vk.com&pbk=Xx3r5KsSKa1I8O3avmwMbgXOWj_-MqiqzTO_7BzBxyU&sid=58c5b3ee013bdc8f&fp=chrome&serviceName=grpc-health-check#Бесплатный VPN tg:VLESSFORU 🇸🇪
+# [available] [TCP 31ms] 🇭🇰 HK | peaceful-lamprey.otter826.click | TROJAN [C229] | @ScDevNetwork
+trojan://UX82473651@peaceful-lamprey.otter826.click:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=peaceful-lamprey.otter826.click#%F0%9F%87%AD%F0%9F%87%B0%20HK%20%7C%20peaceful-lamprey.otter826.click%20%7C%20TROJAN%20%5BC229%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 49ms] 🇧🇾 Бункер 😻 | Belarus | 180
+trojan://humanity@91.149.167.147:8443?security=tls&sni=www.cordweave.com&type=ws&host=www.cordweave.com&path=%2Fassignment#%F0%9F%87%A7%F0%9F%87%BE%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Belarus%20%7C%20180
+# [available] [TCP 58ms] Бесплатный VPN tg:VLESSFORU 🇩🇪
+trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@156.226.174.41:3232?security=tls&sni=t29.emnode.top#Бесплатный VPN tg:VLESSFORU 🇩🇪
 # [available] [TCP 73ms] 🇺🇸 Бункер 😻 | United States | 326
 trojan://humanity@199.119.137.32:8443?security=tls&sni=www.cordweave.com&fp=chrome&insecure=1&allowInsecure=1&type=ws&path=%2Fassignment#%F0%9F%87%BA%F0%9F%87%B8%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20United%20States%20%7C%20326
-# [available] [TCP 105ms] 🇩🇪 DE | 217.217.222.230 | TROJAN [C751] | @ScDevNetwork
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@217.217.222.230:20003?allowInsecure=1&insecure=1&type=tcp&security=tls#%F0%9F%87%A9%F0%9F%87%AA%20DE%20%7C%20217.217.222.230%20%7C%20TROJAN%20%5BC751%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 109ms] 🇦🇺 AU | glad-mallard.otter826.click | TROJAN [BD1D] | @ScDevNetwork
-trojan://UX82473651@87.121.33.113:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=glad-mallard.otter826.click#%F0%9F%87%A6%F0%9F%87%BA%20AU%20%7C%20glad-mallard.otter826.click%20%7C%20TROJAN%20%5BBD1D%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 116ms] 🇲🇾 MY | 47.250.84.25 | TROJAN [20B1] | @ScDevNetwork
-trojan://5931134d1cde66bf83a54acdfebe7ab2@47.250.84.25:443?allowInsecure=1&insecure=1&type=tcp&security=tls#%F0%9F%87%B2%F0%9F%87%BE%20MY%20%7C%2047.250.84.25%20%7C%20TROJAN%20%5B20B1%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 126ms] 🇦🇺 AU | liked-doe.otter826.click | TROJAN [A88F] | @ScDevNetwork
-trojan://UX82473651@87.121.33.34:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=liked-doe.otter826.click#%F0%9F%87%A6%F0%9F%87%BA%20AU%20%7C%20liked-doe.otter826.click%20%7C%20TROJAN%20%5BA88F%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 140ms] 🇺🇸 США [#РКП]
+# [available] [TCP 74ms] 🌀 CYBERPORTAL | White Keys #592
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.112.31:443?security=tls&sni=unlockyourfuturefindyourperfectcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23592
+# [available] [TCP 105ms] 🌀 CYBERPORTAL | White Keys #646
+trojan://0ab6c98dae3b48e8b9c4a776b6c9c19a@66.163.118.62:443?security=tls&sni=courses.discovergreatjobsandadvanceyourcareer.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23646
+# [available] [TCP 114ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #845
+trojan://SvCfTrojanbcdd0a945ddc@proxy.csctvawtfagent.com:443?security=tls&sni=proxy.csctvawtfagent.com&fp=chrome&type=ws&host=proxy.csctvawtfagent.com&path=%2Ftrojan-cf#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23845
+# [available] [TCP 143ms] 🇺🇸 США [#РКП]
 trojan://dHv013vydkcElOjBP24jhj@107.174.218.92:8443?security=tls&sni=107.174.218.92#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%5B%23%D0%A0%D0%9A%D0%9F%5D
-# [available] [TCP 144ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #806
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@157.254.38.210:20003?security=tls&insecure=0&host=/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET&headerType=none&type=tcp&allowInsecure=0&sni=hk.catxstar.com#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AC%F0%9F%87%A7%20%D0%91%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%23806
-# [available] [TCP 145ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #844
+# [available] [TCP 144ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #1012
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@157.254.38.210:20003?security=tls&insecure=0&host=/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET&headerType=none&type=tcp&allowInsecure=0&sni=hk.catxstar.com#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AC%F0%9F%87%A7%20%D0%91%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%231012
+# [available] [TCP 145ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #1013
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@157.254.38.210:20003?security=tls&sni=hk.catxstar.com&type=tcp&fp=chrome#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AC%F0%9F%87%A7%20%D0%91%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%231013
+# [available] [TCP 145ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #1027
+trojan://GangUs2026Tr0jan@38.80.191.149:8444?security=tls&sni=www.tesla.com&allowInsecure=1&type=tcp&headerType=none#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%231027
+# [available] [TCP 145ms] 🇺🇸 US | hk.catxstar.com | TROJAN [71A2] | @ScDevNetwork
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@157.254.38.210:20003?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=hk.catxstar.com&fp=chrome#%F0%9F%87%BA%F0%9F%87%B8%20US%20%7C%20hk.catxstar.com%20%7C%20TROJAN%20%5B71A2%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 146ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #844
 trojan://GangUs2026Tr0jan@38.80.191.149:8444?security=tls&sni=www.tesla.com&allowInsecure=1&type=tcp&headerType=none#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23844
-# [available] [TCP 145ms] Бесплатный VPN tg:VLESSFORU 🇺🇸
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@157.254.38.210:20003?security=tls&sni=hk.catxstar.com&type=tcp&fp=chrome#Бесплатный VPN tg:VLESSFORU 🇺🇸
-# [available] [TCP 146ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #807
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@157.254.38.210:20003?security=tls&sni=hk.catxstar.com&type=tcp&fp=chrome#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AC%F0%9F%87%A7%20%D0%91%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%23807
-# [available] [TCP 146ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #820
-trojan://GangUs2026Tr0jan@38.80.191.149:8444?security=tls&sni=www.tesla.com&allowInsecure=1&type=tcp&headerType=none#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23820
-# [available] [TCP 146ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #832
+# [available] [TCP 148ms] Бесплатный VPN tg:VLESSFORU 🇺🇸
+trojan://dHv013vydkcElOjBP24jhj@107.174.218.92:8443?security=tls&fp=chrome&sni=107.174.218.92#Бесплатный VPN tg:VLESSFORU 🇺🇸
+# [available] [TCP 148ms] 🇺🇸 US | www.tesla.com | TROJAN [96D0] | @ScDevNetwork
+trojan://GangUs2026Tr0jan@38.80.191.149:8444?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=www.tesla.com#%F0%9F%87%BA%F0%9F%87%B8%20US%20%7C%20www.tesla.com%20%7C%20TROJAN%20%5B96D0%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 151ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #1008
+trojan://sshs8_6481354771@86.38.247.109:2087?allowInsecure=1&type=tcp&security=tls&fp=chrome&sni=ul-singapore1.09vpn.com&host=?telegram---planb_net---planb_net---planb_net---planb_net#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%231008
+# [available] [TCP 151ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #832
 trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@157.254.38.210:20003?security=tls&insecure=0&host=/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET&headerType=none&type=tcp&allowInsecure=0&sni=hk.catxstar.com#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AC%F0%9F%87%A7%20%D0%91%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%23832
-# [available] [TCP 146ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #833
+# [available] [TCP 151ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #833
 trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@157.254.38.210:20003?security=tls&sni=hk.catxstar.com&type=tcp&fp=chrome#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AC%F0%9F%87%A7%20%D0%91%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%23833
-# [available] [TCP 156ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #831
-trojan://sshs8_6481354771@86.38.247.109:2087?security=tls&sni=ul-singapore1.09vpn.com&insecure=1&allowInsecure=1&type=tcp&headerType=none#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%23831
-# [available] [TCP 159ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #802
-trojan://sshs8_6481354771@86.38.247.109:2087?allowInsecure=1&type=tcp&security=tls&fp=chrome&sni=ul-singapore1.09vpn.com&host=?telegram---planb_net---planb_net---planb_net---planb_net#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%23802
-# [available] [TCP 159ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #803
-trojan://sshs8_6481354771@86.38.247.109:2087?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=ul-singapore1.09vpn.com&host=/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%23803
-# [available] [TCP 159ms] 🇲🇾 Бункер 😻 | Malaysia | 363
-trojan://humanity@76.13.188.13:8443?security=tls&sni=www.cordweave.com&type=ws&host=www.cordweave.com&path=%2Fassignment#%F0%9F%87%B2%F0%9F%87%BE%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Malaysia%20%7C%20363
-# [available] [TCP 161ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #801
-trojan://sshs8_6481354771@86.38.247.109:2087?allowInsecure=1&type=tcp&security=tls&fp=chrome&sni=ul-singapore1.09vpn.com&host=?telegram#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%23801
-# [available] [TCP 162ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #804
-trojan://sshs8_6481354771@86.38.247.109:2087?security=tls&sni=ul-singapore1.09vpn.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%23804
-# [available] [TCP 163ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #827
-trojan://sshs8_6481354771@86.38.247.109:2087?allowInsecure=1&type=tcp&security=tls&fp=chrome&sni=ul-singapore1.09vpn.com&host=?telegram#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%23827
-# [available] [TCP 164ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #830
-trojan://sshs8_6481354771@86.38.247.109:2087?security=tls&sni=ul-singapore1.09vpn.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%23830
-# [available] [TCP 165ms] 🇩🇪 Германия | 🔗 Каскад [#РКП]
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@45.129.228.124:20003?security=tls&sni=hk.catxstar.com#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20%F0%9F%94%97%20%D0%9A%D0%B0%D1%81%D0%BA%D0%B0%D0%B4%20%5B%23%D0%A0%D0%9A%D0%9F%5D
+# [available] [TCP 152ms] Бесплатный VPN tg:VLESSFORU 🇺🇸
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@157.254.38.210:20003?security=tls&sni=hk.catxstar.com&type=tcp&fp=chrome#Бесплатный VPN tg:VLESSFORU 🇺🇸
+# [available] [TCP 152ms] 🇺🇸 US | 154.23.160.126 | TROJAN [E4BA] | @ScDevNetwork
+trojan://7791bb300c8e7840b29e95b062148425@154.23.160.126:8444?allowInsecure=1&insecure=1&type=tcp&security=tls&fp=chrome#%F0%9F%87%BA%F0%9F%87%B8%20US%20%7C%20154.23.160.126%20%7C%20TROJAN%20%5BE4BA%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 153ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #1009
+trojan://sshs8_6481354771@86.38.247.109:2087?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=ul-singapore1.09vpn.com&host=/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%231009
+# [available] [TCP 153ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #1010
+trojan://sshs8_6481354771@86.38.247.109:2087?security=tls&sni=ul-singapore1.09vpn.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%231010
+# [available] [TCP 155ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #1007
+trojan://sshs8_6481354771@86.38.247.109:2087?allowInsecure=1&type=tcp&security=tls&fp=chrome&sni=ul-singapore1.09vpn.com&host=?telegram#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%231007
+# [available] [TCP 157ms] 🇺🇸 US | hk.catxstar.com | TROJAN [0711] | @ScDevNetwork
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=hk.catxstar.com&fp=chrome#%F0%9F%87%BA%F0%9F%87%B8%20US%20%7C%20hk.catxstar.com%20%7C%20TROJAN%20%5B0711%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 159ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #1011
+trojan://sshs8_6481354771@86.38.247.109:2087?security=tls&sni=ul-singapore1.09vpn.com&insecure=1&allowInsecure=1&type=tcp&headerType=none#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%231011
+# [available] [TCP 159ms] 1058 | 🇺🇸 USA | TROJAN | 📺 YT | TG: @YoutubeUnBlockRu
+trojan://dHv013vydkcElOjBP24jhj@107.174.218.92:8443?security=tls&fp=chrome&sni=107.174.218.92#1058 | 🇺🇸 USA | TROJAN | 📺 YT | TG: @YoutubeUnBlockRu
 # [available] [TCP 165ms] Бесплатный VPN tg:VLESSFORU 🇸🇬 t.me/rjsxrd
 trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@45.129.228.124:20003?security=tls&sni=hk.catxstar.com&type=tcp#Бесплатный VPN tg:VLESSFORU 🇸🇬%20t.me%2Frjsxrd
 # [available] [TCP 165ms] Бесплатный VPN tg:VLESSFORU 🇸🇬
 trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@45.129.228.124:20003?security=tls&sni=hk.catxstar.com&type=tcp#Бесплатный VPN tg:VLESSFORU 🇸🇬
-# [available] [TCP 166ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #829
-trojan://sshs8_6481354771@86.38.247.109:2087?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=ul-singapore1.09vpn.com&host=/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%23829
-# [available] [TCP 166ms] 🇸🇬 SG | ul-singapore1.09vpn.com | TROJAN [BFF9] | @ScDevNetwork
-trojan://sshs8_6481354771@86.38.247.109:2087?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=ul-singapore1.09vpn.com#%F0%9F%87%B8%F0%9F%87%AC%20SG%20%7C%20ul-singapore1.09vpn.com%20%7C%20TROJAN%20%5BBFF9%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 183ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #805
-trojan://sshs8_6481354771@86.38.247.109:2087?security=tls&sni=ul-singapore1.09vpn.com&insecure=1&allowInsecure=1&type=tcp&headerType=none#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%23805
-# [available] [TCP 200ms] 🇦🇺 AU | inviting-serval.otter826.click | TROJAN [1405] | @ScDevNetwork
-trojan://UX82473651@87.121.33.206:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=inviting-serval.otter826.click#%F0%9F%87%A6%F0%9F%87%BA%20AU%20%7C%20inviting-serval.otter826.click%20%7C%20TROJAN%20%5B1405%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 203ms] Бесплатный VPN tg:VLESSFORU 🇺🇸
-trojan://dHv013vydkcElOjBP24jhj@107.174.218.92:8443?security=tls&fp=chrome&sni=107.174.218.92#Бесплатный VPN tg:VLESSFORU 🇺🇸
-# [available] [TCP 212ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #809
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=hk.catxstar.com&host=/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AC%F0%9F%87%A7%20%D0%91%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%23809
-# [available] [TCP 215ms] 🇭🇰 HK | peaceful-lamprey.otter826.click | TROJAN [34D5] | @ScDevNetwork
-trojan://UX82473651@185.14.47.138:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=peaceful-lamprey.otter826.click#%F0%9F%87%AD%F0%9F%87%B0%20HK%20%7C%20peaceful-lamprey.otter826.click%20%7C%20TROJAN%20%5B34D5%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 217ms] 🇭🇰 HK | peaceful-lamprey.otter826.click | TROJAN [C229] | @ScDevNetwork
-trojan://UX82473651@peaceful-lamprey.otter826.click:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=peaceful-lamprey.otter826.click#%F0%9F%87%AD%F0%9F%87%B0%20HK%20%7C%20peaceful-lamprey.otter826.click%20%7C%20TROJAN%20%5BC229%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 220ms] 🇯🇵 [TR] Япония #1229 | РосТуннель t.me/rjsxrd
-trojan://ISq73BSHZr@Ippppp-286262626---------------101010101.kafsh-topakin.ir:48835?fp=firefox&pbk=-Cx9fNgQnh6qcukIl2dC7Spxk5dNt1JLDPd3FBhL6jk&security=reality&sid=2c91a4a626&sni=cf-pages.coingecko.com&type=tcp#%F0%9F%87%AF%F0%9F%87%B5%20%5BTR%5D%20%D0%AF%D0%BF%D0%BE%D0%BD%D0%B8%D1%8F%20%231229%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd
-# [available] [TCP 233ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇯🇵 Япония #825
-trojan://F3NzMNuYnG7akU2mSlBY@193.123.160.109:8443?allowInsecure=1&insecure=1&type=tcp&security=tls#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AF%F0%9F%87%B5%20%D0%AF%D0%BF%D0%BE%D0%BD%D0%B8%D1%8F%20%23825
-# [available] [TCP 246ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇯🇵 Япония #826
-trojan://F3NzMNuYnG7akU2mSlBY@193.123.160.109:8443?security=tls&insecure=1&allowInsecure=1&fp=chrome&alpn=h2%2Chttp%2F1.1&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AF%F0%9F%87%B5%20%D0%AF%D0%BF%D0%BE%D0%BD%D0%B8%D1%8F%20%23826
-# [available] [TCP 251ms] 🇩🇪 Германия | 🔗 Каскад [#РКП]
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@144.48.80.235:20003?security=tls&sni=hk.catxstar.com#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20%F0%9F%94%97%20%D0%9A%D0%B0%D1%81%D0%BA%D0%B0%D0%B4%20%5B%23%D0%A0%D0%9A%D0%9F%5D
-# [available] [TCP 356ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #810
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&sni=sclass-c2.catcat321.com&insecure=1&allowInsecure=1&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AC%F0%9F%87%A7%20%D0%91%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%23810
-# [available] [TCP 393ms] 🇸🇬 SG | hk.catxstar.com | TROJAN [F652] | @ScDevNetwork
+# [available] [TCP 165ms] 🇸🇬 SG | hk.catxstar.com | TROJAN [F652] | @ScDevNetwork
 trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@45.129.228.124:20003?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=hk.catxstar.com#%F0%9F%87%B8%F0%9F%87%AC%20SG%20%7C%20hk.catxstar.com%20%7C%20TROJAN%20%5BF652%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 394ms] 🇺🇸 US | hk.catxstar.com | TROJAN [71A2] | @ScDevNetwork
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@157.254.38.210:20003?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=hk.catxstar.com&fp=chrome#%F0%9F%87%BA%F0%9F%87%B8%20US%20%7C%20hk.catxstar.com%20%7C%20TROJAN%20%5B71A2%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 397ms] 🇯🇵 JP | 144.48.80.235 | TROJAN [EA6A] | @ScDevNetwork
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@144.48.80.235:20003?allowInsecure=1&insecure=1&type=tcp&security=tls#%F0%9F%87%AF%F0%9F%87%B5%20JP%20%7C%20144.48.80.235%20%7C%20TROJAN%20%5BEA6A%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 402ms] 🇦🇺 AU | liked-doe.otter826.click | TROJAN [30EF] | @ScDevNetwork
-trojan://UX82473651@liked-doe.otter826.click:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=liked-doe.otter826.click#%F0%9F%87%A6%F0%9F%87%BA%20AU%20%7C%20liked-doe.otter826.click%20%7C%20TROJAN%20%5B30EF%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 407ms] 🇺🇸 US | 154.23.160.126 | TROJAN [E4BA] | @ScDevNetwork
-trojan://7791bb300c8e7840b29e95b062148425@154.23.160.126:8444?allowInsecure=1&insecure=1&type=tcp&security=tls&fp=chrome#%F0%9F%87%BA%F0%9F%87%B8%20US%20%7C%20154.23.160.126%20%7C%20TROJAN%20%5BE4BA%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 411ms] 🇺🇸 US | www.tesla.com | TROJAN [96D0] | @ScDevNetwork
-trojan://GangUs2026Tr0jan@38.80.191.149:8444?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=www.tesla.com#%F0%9F%87%BA%F0%9F%87%B8%20US%20%7C%20www.tesla.com%20%7C%20TROJAN%20%5B96D0%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 484ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇭🇰 Гонконг #800
-trojan://90872b72-de10-4bd8-8a24-d7e69ed4c073@f01.fzvip1.com:27120/?type=tcp&security=tls&sni=www.biliimg.com&allowInsecure=1#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AD%F0%9F%87%B0%20%D0%93%D0%BE%D0%BD%D0%BA%D0%BE%D0%BD%D0%B3%20%23800
-# [available] [TCP 593ms] 1433 | 🌐 Unknown | TROJAN | TG: @YoutubeUnBlockRu
-trojan://UX82473651@liked-doe.otter826.click:443?type=tcp&security=tls&fp=chrome&sni=liked-doe.otter826.click#1433 | 🌐 Unknown | TROJAN | TG: @YoutubeUnBlockRu
-# [available] [TCP 595ms] 🇺🇸 US | hk.catxstar.com | TROJAN [0711] | @ScDevNetwork
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=hk.catxstar.com&fp=chrome#%F0%9F%87%BA%F0%9F%87%B8%20US%20%7C%20hk.catxstar.com%20%7C%20TROJAN%20%5B0711%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 603ms] 🇺🇸 US | www.biliimg.com | TROJAN [6724] | @ScDevNetwork
-trojan://da2ba9e8-dccd-44a5-ac80-dacbe128609c@op.bcv1.com:11000?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=www.biliimg.com#%F0%9F%87%BA%F0%9F%87%B8%20US%20%7C%20www.biliimg.com%20%7C%20TROJAN%20%5B6724%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 778ms] 1426 | 🇺🇸 USA | TROJAN | 📺 YT | TG: @YoutubeUnBlockRu
-trojan://dHv013vydkcElOjBP24jhj@107.174.218.92:8443?security=tls&fp=chrome&sni=107.174.218.92#1426 | 🇺🇸 USA | TROJAN | 📺 YT | TG: @YoutubeUnBlockRu
-# [available] [TCP 1019ms] 0436 | 🌐 Unknown | TROJAN | TG: @YoutubeUnBlockRu
-trojan://rk7PgfkDDE1_f6fQG-LKK4-nxpPe9d7R@nd.cishosts.org:8443?type=tcp&security=tls&fp=qq&sni=nd.cishosts.org&alpn=h2,http/1.1#0436 | 🌐 Unknown | TROJAN | TG: @YoutubeUnBlockRu
-# [available] [TCP 1097ms] 🇩🇪 DE | t29.emnode.top | TROJAN [B732] | @ScDevNetwork
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t29.emnode.top:3232?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=t29.emnode.top&fp=chrome#%F0%9F%87%A9%F0%9F%87%AA%20DE%20%7C%20t29.emnode.top%20%7C%20TROJAN%20%5BB732%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 1110ms] 🌀 CYBERPORTAL | White Keys #716
-trojan://UX82473651@keen-mammal.otter826.click:443?security=tls&sni=keen-mammal.otter826.click&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23716
-# [available] [TCP 1156ms] 🇩🇪 Германия | 🔗 Каскад [#РКП]
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@157.254.38.210:20003?security=tls&sni=hk.catxstar.com#%F0%9F%87%A9%F0%9F%87%AA%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%7C%20%F0%9F%94%97%20%D0%9A%D0%B0%D1%81%D0%BA%D0%B0%D0%B4%20%5B%23%D0%A0%D0%9A%D0%9F%5D
-# [available] [TCP 1193ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #828
+# [available] [TCP 167ms] 🇸🇬 SG | ul-singapore1.09vpn.com | TROJAN [BFF9] | @ScDevNetwork
+trojan://sshs8_6481354771@86.38.247.109:2087?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=ul-singapore1.09vpn.com#%F0%9F%87%B8%F0%9F%87%AC%20SG%20%7C%20ul-singapore1.09vpn.com%20%7C%20TROJAN%20%5BBFF9%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 179ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #830
+trojan://sshs8_6481354771@86.38.247.109:2087?security=tls&sni=ul-singapore1.09vpn.com&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%23830
+# [available] [TCP 180ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #831
+trojan://sshs8_6481354771@86.38.247.109:2087?security=tls&sni=ul-singapore1.09vpn.com&insecure=1&allowInsecure=1&type=tcp&headerType=none#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%23831
+# [available] [TCP 187ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #828
 trojan://sshs8_6481354771@86.38.247.109:2087?allowInsecure=1&type=tcp&security=tls&fp=chrome&sni=ul-singapore1.09vpn.com&host=?telegram---planb_net---planb_net---planb_net---planb_net#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%23828
-# [available] [TCP 1197ms] 🇸🇬 SG | www.biliimg.com | TROJAN [6FC2] | @ScDevNetwork
-trojan://90872b72-de10-4bd8-8a24-d7e69ed4c073@f01.fzvip1.com:27120?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=www.biliimg.com#%F0%9F%87%B8%F0%9F%87%AC%20SG%20%7C%20www.biliimg.com%20%7C%20TROJAN%20%5B6FC2%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 1311ms] 🇦🇺 AU | glad-mallard.otter826.click | TROJAN [3C6B] | @ScDevNetwork
-trojan://UX82473651@glad-mallard.otter826.click:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=glad-mallard.otter826.click#%F0%9F%87%A6%F0%9F%87%BA%20AU%20%7C%20glad-mallard.otter826.click%20%7C%20TROJAN%20%5B3C6B%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 1388ms] 🇯🇵 JP | logical-kodiak.otter826.click | TROJAN [2AC5] | @ScDevNetwork
+# [available] [TCP 191ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #829
+trojan://sshs8_6481354771@86.38.247.109:2087?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=ul-singapore1.09vpn.com&host=/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%23829
+# [available] [TCP 192ms] 🇯🇵 JP | logical-kodiak.otter826.click | TROJAN [2AC5] | @ScDevNetwork
 trojan://UX82473651@logical-kodiak.otter826.click:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=logical-kodiak.otter826.click#%F0%9F%87%AF%F0%9F%87%B5%20JP%20%7C%20logical-kodiak.otter826.click%20%7C%20TROJAN%20%5B2AC5%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 1392ms] 1230 | 🌐 Unknown | TROJAN | TG: @YoutubeUnBlockRu
-trojan://UX82473651@glad-mallard.otter826.click:443?sni=glad-mallard.otter826.click&mux=1#1230 | 🌐 Unknown | TROJAN | TG: @YoutubeUnBlockRu
-# [available] [TCP 1566ms] 🌀 CYBERPORTAL | White Keys #694
-trojan://963A4918-A630-29DA-A873-093CDF8AD784@sg.foldandflyhigh.com:443?security=tls&sni=sg.foldandflyhigh.com&alpn=http/1.1&fp=&type=ws&path=/&host=sg.foldandflyhigh.com#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23694
-# [available] [TCP 1705ms] 🇺🇸 US | www.biliimg.com | TROJAN [C847] | @ScDevNetwork
-trojan://38208e6f-9957-403d-a363-ab64e9664262@op.bcv1.com:11000?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=www.biliimg.com#%F0%9F%87%BA%F0%9F%87%B8%20US%20%7C%20www.biliimg.com%20%7C%20TROJAN%20%5BC847%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 1748ms] 🌀 CYBERPORTAL | White Keys #718
-trojan://002023c45d18bca3eba2757bb683309a@ja262.magiclampcloud.cn:59443?security=tls&sni=ja262.magiclampcloud.cn&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23718
-# [available] [TCP 2398ms] 1507 | 🌐 Unknown | TROJAN | TG: @YoutubeUnBlockRu
-trojan://UX82473651@inviting-serval.otter826.click:443?type=tcp&security=tls&fp=chrome&sni=inviting-serval.otter826.click#1507 | 🌐 Unknown | TROJAN | TG: @YoutubeUnBlockRu
-# [available] [TCP 2765ms] 🌀 CYBERPORTAL | White Keys #662
-trojan://963A4918-A630-29DA-A873-093CDF8AD784@lingering-fire-1fe9.vpnetwork3567.workers.dev:443?security=tls&sni=lingering-fire-1fe9.vpnetwork3567.workers.dev&alpn=http/1.1&fp=&type=ws&path=/&host=lingering-fire-1fe9.vpnetwork3567.workers.dev#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23662
-# [available] [TCP 2891ms] 🇸🇬 SG | www.biliimg.com | TROJAN [F406] | @ScDevNetwork
+# [available] [TCP 195ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇸🇬 Сингапур #827
+trojan://sshs8_6481354771@86.38.247.109:2087?allowInsecure=1&type=tcp&security=tls&fp=chrome&sni=ul-singapore1.09vpn.com&host=?telegram#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%B8%F0%9F%87%AC%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%23827
+# [available] [TCP 199ms] 🇦🇺 AU | glad-mallard.otter826.click | TROJAN [3C6B] | @ScDevNetwork
+trojan://UX82473651@glad-mallard.otter826.click:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=glad-mallard.otter826.click#%F0%9F%87%A6%F0%9F%87%BA%20AU%20%7C%20glad-mallard.otter826.click%20%7C%20TROJAN%20%5B3C6B%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 206ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #1016
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=hk.catxstar.com&host=/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AC%F0%9F%87%A7%20%D0%91%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%231016
+# [available] [TCP 225ms] 🇦🇺 AU | liked-doe.otter826.click | TROJAN [30EF] | @ScDevNetwork
+trojan://UX82473651@liked-doe.otter826.click:443?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=liked-doe.otter826.click#%F0%9F%87%A6%F0%9F%87%BA%20AU%20%7C%20liked-doe.otter826.click%20%7C%20TROJAN%20%5B30EF%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 227ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇯🇵 Япония #1006
+trojan://F3NzMNuYnG7akU2mSlBY@193.123.160.109:8443?security=tls&insecure=1&allowInsecure=1&fp=chrome&alpn=h2%2Chttp%2F1.1&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AF%F0%9F%87%B5%20%D0%AF%D0%BF%D0%BE%D0%BD%D0%B8%D1%8F%20%231006
+# [available] [TCP 228ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇯🇵 Япония #826
+trojan://F3NzMNuYnG7akU2mSlBY@193.123.160.109:8443?security=tls&insecure=1&allowInsecure=1&fp=chrome&alpn=h2%2Chttp%2F1.1&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AF%F0%9F%87%B5%20%D0%AF%D0%BF%D0%BE%D0%BD%D0%B8%D1%8F%20%23826
+# [available] [TCP 229ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇯🇵 Япония #825
+trojan://F3NzMNuYnG7akU2mSlBY@193.123.160.109:8443?allowInsecure=1&insecure=1&type=tcp&security=tls#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AF%F0%9F%87%B5%20%D0%AF%D0%BF%D0%BE%D0%BD%D0%B8%D1%8F%20%23825
+# [available] [TCP 239ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇺🇸 США #846
+trojan://SvCfTrojanbcdd0a945ddc@proxy.csctvawtfagent.com:443?security=tls&sni=proxy.csctvawtfagent.com&type=ws&host=proxy.csctvawtfagent.com&path=%2Ftrojan-cf&fp=android#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%23846
+# [available] [TCP 241ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #834
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=hk.catxstar.com&host=/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AC%F0%9F%87%A7%20%D0%91%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%23834
+# [available] [TCP 246ms] 🇯🇵 JP | 144.48.80.235 | TROJAN [EA6A] | @ScDevNetwork
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@144.48.80.235:20003?allowInsecure=1&insecure=1&type=tcp&security=tls#%F0%9F%87%AF%F0%9F%87%B5%20JP%20%7C%20144.48.80.235%20%7C%20TROJAN%20%5BEA6A%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 261ms] 🌀 CYBERPORTAL | Shadowsocks All RU | 🇬🇧 Британия #1017
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&sni=sclass-c2.catcat321.com&insecure=1&allowInsecure=1&fp=chrome&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20Shadowsocks%20All%20RU%20%7C%20%F0%9F%87%AC%F0%9F%87%A7%20%D0%91%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%231017
+# [available] [TCP 336ms] 🇺🇸 US | www.biliimg.com | TROJAN [6724] | @ScDevNetwork
+trojan://da2ba9e8-dccd-44a5-ac80-dacbe128609c@op.bcv1.com:11000?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=www.biliimg.com#%F0%9F%87%BA%F0%9F%87%B8%20US%20%7C%20www.biliimg.com%20%7C%20TROJAN%20%5B6724%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 394ms] Generation-Liberty | 🇺🇸 United States
+trojan://humanity@www.gossipglove.com:443?path=%2Fassignment&security=tls&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=www.gossipglove.com#Generation-Liberty | 🇺🇸 United States
+# [available] [TCP 402ms] Generation-Liberty | 🇺🇸 United States
+trojan://humanity@chatgpt.com:443?path=%2Fassignment&security=tls&host=www.gossipglove.com&type=ws&sni=www.gossipglove.com#Generation-Liberty | 🇺🇸 United States
+# [available] [TCP 418ms] Generation-Liberty | 🇺🇸 United States
+trojan://humanity@www.multiplydose.com:443?allowInsecure=1&host=www.multiplydose.com&path=%2F%2Fassignment&type=ws#Generation-Liberty | 🇺🇸 United States
+# [available] [TCP 559ms] Generation-Liberty | 🇺🇸 United States
+trojan://de7d6444-a7a8-4b3a-bf26-bc6939bb0279@n1.chateditimage.com:443?security=tls&sni=n1.chateditimage.com#Generation-Liberty | 🇺🇸 United States
+# [available] [TCP 728ms] 🇸🇬 SG | www.biliimg.com | TROJAN [F406] | @ScDevNetwork
 trojan://90872b72-de10-4bd8-8a24-d7e69ed4c073@f01.fzvip1.com:27190?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=www.biliimg.com#%F0%9F%87%B8%F0%9F%87%AC%20SG%20%7C%20www.biliimg.com%20%7C%20TROJAN%20%5BF406%5D%20%7C%20%40ScDevNetwork
-# [available] [TCP 3263ms] 🌀 CYBERPORTAL | White Keys #562
-trojan://acb656ed-b958-493e-a86a-cf60960a8233@node1-vpn.hrzy.me:443?security=tls&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23562
-# [available] [TCP 3265ms] 🌀 CYBERPORTAL | White Keys #642
+# [available] [TCP 862ms] 🇩🇪 DE | t29.emnode.top | TROJAN [B732] | @ScDevNetwork
+trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t29.emnode.top:3232?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=t29.emnode.top&fp=chrome#%F0%9F%87%A9%F0%9F%87%AA%20DE%20%7C%20t29.emnode.top%20%7C%20TROJAN%20%5BB732%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 1030ms] 🇺🇸 US | www.biliimg.com | TROJAN [C847] | @ScDevNetwork
+trojan://38208e6f-9957-403d-a363-ab64e9664262@op.bcv1.com:11000?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=www.biliimg.com#%F0%9F%87%BA%F0%9F%87%B8%20US%20%7C%20www.biliimg.com%20%7C%20TROJAN%20%5BC847%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 1033ms] 🇸🇬 [TR] Сингапур #697 | РосТуннель t.me/rjsxrd
+trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@156.226.174.41:8773?security=tls&sni=t21.emnode.top&type=tcp&fp=firefox&allowInsecure=0#%F0%9F%87%B8%F0%9F%87%AC%20%5BTR%5D%20%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80%20%23697%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd
+# [available] [TCP 1168ms] 🇸🇬 SG | www.biliimg.com | TROJAN [6FC2] | @ScDevNetwork
+trojan://90872b72-de10-4bd8-8a24-d7e69ed4c073@f01.fzvip1.com:27120?allowInsecure=1&insecure=1&type=tcp&security=tls&sni=www.biliimg.com#%F0%9F%87%B8%F0%9F%87%AC%20SG%20%7C%20www.biliimg.com%20%7C%20TROJAN%20%5B6FC2%5D%20%7C%20%40ScDevNetwork
+# [available] [TCP 1236ms] 🌀 CYBERPORTAL | White Keys #716
+trojan://UX82473651@keen-mammal.otter826.click:443?security=tls&sni=keen-mammal.otter826.click&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23716
+# [available] [TCP 1312ms] 🇺🇸_美国 (27) t.me/rjsxrd
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&sni=hk.catxstar.com&fp=chrome&type=tcp&headerType=none#%F0%9F%87%BA%F0%9F%87%B8_%E7%BE%8E%E5%9B%BD%20%2827%29%20t.me%2Frjsxrd
+# [available] [TCP 1733ms] 🌀 CYBERPORTAL | White Keys #718
+trojan://002023c45d18bca3eba2757bb683309a@ja262.magiclampcloud.cn:59443?security=tls&sni=ja262.magiclampcloud.cn&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23718
+# [available] [TCP 2114ms] 1111 | 🌐 Unknown | TROJAN | TG: @YoutubeUnBlockRu
+trojan://UX82473651@inviting-serval.otter826.click:443?type=tcp&security=tls&fp=chrome&sni=inviting-serval.otter826.click#1111 | 🌐 Unknown | TROJAN | TG: @YoutubeUnBlockRu
+# [available] [TCP 3914ms] 🌀 CYBERPORTAL | White Keys #642
 trojan://UX82473651@superb-perch.otter826.click:443?security=tls&sni=superb-perch.otter826.click&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23642
-# [available] [TCP 3309ms] 🌀 CYBERPORTAL | White Keys #558
-trojan://UX82473651@loving-elf.otter826.click:443?security=tls&sni=loving-elf.otter826.click&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23558
-# [available] [TCP 3407ms] 🌀 CYBERPORTAL | White Keys #570
-trojan://humanity@www.speedtest.net:443?security=tls&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23570
-# [available] [TCP 3433ms] 🌀 CYBERPORTAL | White Keys #586
-trojan://UX82473651@inviting-serval.otter826.click:443?security=tls&sni=inviting-serval.otter826.click&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23586
-# [available] [TCP 3435ms] 🌀 CYBERPORTAL | White Keys #623
+# [available] [TCP 3920ms] 🌀 CYBERPORTAL | White Keys #662
+trojan://963A4918-A630-29DA-A873-093CDF8AD784@lingering-fire-1fe9.vpnetwork3567.workers.dev:443?security=tls&sni=lingering-fire-1fe9.vpnetwork3567.workers.dev&alpn=http/1.1&fp=&type=ws&path=/&host=lingering-fire-1fe9.vpnetwork3567.workers.dev#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23662
+# [available] [TCP 3926ms] 🌀 CYBERPORTAL | White Keys #694
+trojan://963A4918-A630-29DA-A873-093CDF8AD784@sg.foldandflyhigh.com:443?security=tls&sni=sg.foldandflyhigh.com&alpn=http/1.1&fp=&type=ws&path=/&host=sg.foldandflyhigh.com#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23694
+# [available] [TCP 4000ms] 🌀 CYBERPORTAL | White Keys #623
 trojan://UX82473651@precise-bream.otter826.click:443?security=tls&sni=precise-bream.otter826.click&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23623
-# [available] [TCP 3595ms] 🌀 CYBERPORTAL | White Keys #624
+# [available] [TCP 4056ms] 🌀 CYBERPORTAL | White Keys #586
+trojan://UX82473651@inviting-serval.otter826.click:443?security=tls&sni=inviting-serval.otter826.click&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23586
+# [available] [TCP 4397ms] 🌀 CYBERPORTAL | White Keys #624
 trojan://493b3d1b5d6a298a32eea1935463dc4d@tyy129.magiclampcloud.com:59443?security=tls&sni=tyy129.magiclampcloud.com&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23624
-# [available] [TCP 4182ms] 🌀 CYBERPORTAL | White Keys #553
-trojan://UX82473651@logical-kodiak.otter826.click:443?security=tls&sni=logical-kodiak.otter826.click&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23553
 # ===== 不可用节点 =====
 # [unavailable] [握手:TCP 握手超时] AetrisVPN White list ┃ ✅ SNI: www.icloud.com ┃ 🇪🇪 Эстония
 trojan://8qCNZU2XdtefT7uB4uPxgRR839btqMG8@ee01.botovod.space:510?type=xhttp&path=%2F&mode=auto&security=reality&sni=www.icloud.com&fp=chrome&pbk=KA8M8E0vMaIPkIEghc6Vcr0_mD84cGp4rcYWGhk2PhI&sid=4c7c#AetrisVPN White list ┃ ✅ SNI: www.icloud.com ┃ 🇪🇪 Эстония
@@ -459,17 +459,25 @@ trojan://aDCk5ndEP4BSB60oUsAJHzS-xuGY6BFR@static.24ip.me:443?security=tls&sni=st
 trojan://963A4918-A630-29DA-A873-093CDF8AD784@dry-snowflake-b29f.vpnetwork3567.workers.dev:443?security=tls&sni=dry-snowflake-b29f.vpnetwork3567.workers.dev&alpn=http/1.1&fp=&type=ws&path=/&host=dry-snowflake-b29f.vpnetwork3567.workers.dev#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23528
 # [unavailable] [握手:TCP 握手超时] 🌀 CYBERPORTAL | White Keys #548
 trojan://UX82473651@good-whippet.otter826.click:443?security=tls&sni=good-whippet.otter826.click&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23548
-# [unavailable] [握手:TCP 握手超时] Generation-Liberty | 🇺🇸 United States
-trojan://humanity@www.multiplydose.com:443?allowInsecure=1&host=www.multiplydose.com&path=%2F%2Fassignment&type=ws#Generation-Liberty | 🇺🇸 United States
-# [unavailable] [握手:TCP 握手超时] Generation-Liberty | 🇺🇸 United States
-trojan://humanity@www.gossipglove.com:443?path=%2Fassignment&security=tls&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=www.gossipglove.com#Generation-Liberty | 🇺🇸 United States
-# [unavailable] [握手:TCP 握手超时] Generation-Liberty | 🇺🇸 United States
-trojan://humanity@chatgpt.com:443?path=%2Fassignment&security=tls&host=www.gossipglove.com&type=ws&sni=www.gossipglove.com#Generation-Liberty | 🇺🇸 United States
-# [unavailable] [握手:TCP 握手超时] Generation-Liberty | 🇺🇸 United States
-trojan://de7d6444-a7a8-4b3a-bf26-bc6939bb0279@n1.chateditimage.com:443?security=tls&sni=n1.chateditimage.com#Generation-Liberty | 🇺🇸 United States
-# [unavailable] [握手:TCP 握手超时] 🇺🇸_美国 (27) t.me/rjsxrd
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&sni=hk.catxstar.com&fp=chrome&type=tcp&headerType=none#%F0%9F%87%BA%F0%9F%87%B8_%E7%BE%8E%E5%9B%BD%20%2827%29%20t.me%2Frjsxrd
+# [unavailable] [握手:TCP 握手超时] 🌀 CYBERPORTAL | White Keys #553
+trojan://UX82473651@logical-kodiak.otter826.click:443?security=tls&sni=logical-kodiak.otter826.click&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23553
+# [unavailable] [握手:TCP 握手超时] 🌀 CYBERPORTAL | White Keys #558
+trojan://UX82473651@loving-elf.otter826.click:443?security=tls&sni=loving-elf.otter826.click&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23558
+# [unavailable] [握手:TCP 握手超时] 🌀 CYBERPORTAL | White Keys #562
+trojan://acb656ed-b958-493e-a86a-cf60960a8233@node1-vpn.hrzy.me:443?security=tls&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23562
+# [unavailable] [握手:TCP 握手超时] 🌀 CYBERPORTAL | White Keys #570
+trojan://humanity@www.speedtest.net:443?security=tls&fp=&type=tcp#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23570
+# [unavailable] [握手:TCP 握手超时] 🇲🇾 Бункер 😻 | Malaysia | 363
+trojan://humanity@76.13.188.13:8443?security=tls&sni=www.cordweave.com&type=ws&host=www.cordweave.com&path=%2Fassignment#%F0%9F%87%B2%F0%9F%87%BE%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Malaysia%20%7C%20363
 # [unavailable] [握手:TCP 握手超时] 🇭🇰 Бункер 😻 | Hong Kong | 379
 trojan://humanity@207.57.132.189:8443?security=tls&sni=www.cordweave.com&type=ws&host=www.cordweave.com&path=%2Fassignment#%F0%9F%87%AD%F0%9F%87%B0%20%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%20%F0%9F%98%BB%20%7C%20Hong%20Kong%20%7C%20379
+# [unavailable] [握手:getaddrinfo ENOTFOUND Ippppp-286262626---------------101010101.kafsh-topakin.ir] 🇯🇵 [TR] Япония #1229 | РосТуннель t.me/rjsxrd
+trojan://ISq73BSHZr@Ippppp-286262626---------------101010101.kafsh-topakin.ir:48835?fp=firefox&pbk=-Cx9fNgQnh6qcukIl2dC7Spxk5dNt1JLDPd3FBhL6jk&security=reality&sid=2c91a4a626&sni=cf-pages.coingecko.com&type=tcp#%F0%9F%87%AF%F0%9F%87%B5%20%5BTR%5D%20%D0%AF%D0%BF%D0%BE%D0%BD%D0%B8%D1%8F%20%231229%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd
+# [unavailable] [握手:TCP 握手超时] Бесплатный VPN tg:VLESSFORU 🇩🇪
+trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t21.emnode.top:8773?type=tcp&security=tls&fp=chrome&sni=t21.emnode.top#Бесплатный VPN tg:VLESSFORU 🇩🇪
+# [unavailable] [握手:TCP 握手超时] 0927 | 🌐 Unknown | TROJAN | TG: @YoutubeUnBlockRu
+trojan://UX82473651@glad-mallard.otter826.click:443?sni=glad-mallard.otter826.click&mux=1#0927 | 🌐 Unknown | TROJAN | TG: @YoutubeUnBlockRu
+# [unavailable] [握手:TCP 握手超时] 1065 | 🌐 Unknown | TROJAN | TG: @YoutubeUnBlockRu
+trojan://UX82473651@liked-doe.otter826.click:443?type=tcp&security=tls&fp=chrome&sni=liked-doe.otter826.click#1065 | 🌐 Unknown | TROJAN | TG: @YoutubeUnBlockRu
 # ===== 待检测节点 =====
 

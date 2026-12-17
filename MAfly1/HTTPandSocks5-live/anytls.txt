@@ -2,20 +2,20 @@
 # https://www.maflya.com
 # MAFLYA 自动爬虫,自动生成
 # 每6-12小时自动测速 / 自动更新 GitHub 文件
-# 生成时间：2026-12-17 03:57:16 (UTC+8)
-# 节点总数：4 | 可用：3 | 不可用：1 | 待检测：0
-# type:anytls 可用:3 | 不可用:1 | 待检测:0
+# 生成时间：2026-12-17 10:03:07 (UTC+8)
+# 节点总数：4 | 可用：1 | 不可用：3 | 待检测：0
+# type:anytls 可用:1 | 不可用:3 | 待检测:0
 
 # 当前文件仅包含 type:anytls
 # ===== 可用节点 =====
-# [available] [TCP 2131ms] 1328 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
-anytls://2902c46c8493@ibsdsf.df6h451rh.xin:443?insecure=1&sni=docs.microsoft.com&fp=chrome#1328 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
-# [available] [TCP 2796ms] 1533 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
-anytls://2902c46c8493@rtifgjdr.df6h451rh.xin:443?insecure=1&sni=docs.microsoft.com#1533 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
-# [available] [TCP 3058ms] 1347 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
-anytls://0324fbc29561@5641sdds.df6h451rh.xin:443?insecure=1&sni=images.ctfassets.net#1347 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+# [available] [TCP 1699ms] 1098 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+anytls://2902c46c8493@rtifgjdr.df6h451rh.xin:443?insecure=1&sni=docs.microsoft.com#1098 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
 # ===== 不可用节点 =====
-# [unavailable] [握手:TCP 握手超时] 0083 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
-anytls://0324fbc29561@a54ge.df6h451rh.xin:443?insecure=1&sni=docs.microsoft.com&fp=chrome#0083 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+# [unavailable] [握手:TCP 握手超时] 0067 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+anytls://0324fbc29561@a54ge.df6h451rh.xin:443?insecure=1&sni=docs.microsoft.com&fp=chrome#0067 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+# [unavailable] [握手:TCP 握手超时] 0953 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+anytls://2902c46c8493@ibsdsf.df6h451rh.xin:443?insecure=1&sni=docs.microsoft.com&fp=chrome#0953 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+# [unavailable] [握手:TCP 握手超时] 0970 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
+anytls://0324fbc29561@5641sdds.df6h451rh.xin:443?insecure=1&sni=images.ctfassets.net#0970 | 🌐 Unknown | ANYTLS | TG: @YoutubeUnBlockRu
 # ===== 待检测节点 =====
 

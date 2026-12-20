@@ -2,26 +2,24 @@
 # https://www.maflya.com
 # MAFLYA 自动爬虫,自动生成
 # 每6-12小时自动测速 / 自动更新 GitHub 文件
-# 生成时间：2026-12-20 08:43:57 (UTC+8)
-# 节点总数：7 | 可用：0 | 不可用：0 | 待检测：7
-# type:hysteria 可用:0 | 不可用:0 | 待检测:7
+# 生成时间：2026-12-20 14:50:53 (UTC+8)
+# 节点总数：6 | 可用：0 | 不可用：0 | 待检测：6
+# type:hysteria 可用:0 | 不可用:0 | 待检测:6
 
 # 当前文件仅包含 type:hysteria
 # ===== 可用节点 =====
 # ===== 不可用节点 =====
 # ===== 待检测节点 =====
-# [pending] [握手:UDP 协议：未执行协议级 QUIC 握手] 0180 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
-hysteria://137.175.82.41:20022?alpn=h3&auth=dongtaiwang.com&downmbps=55&password=dongtaiwang.com&servername=bing.com&peer=bing.com&sub_tag=R002-260618&upmbps=11&x_toolall-mihomo=true&udp=true#0180 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
-# [pending] [握手:UDP 协议：未执行协议级 QUIC 握手] 0401 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
-hysteria://137.175.82.42:20022?alpn=h3&auth=dongtaiwang.com&downmbps=20&sub_tag=R002-260618&upmbps=20&x_toolall-mihomo=true&udp=true#0401 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
-# [pending] [握手:UDP 协议：未执行协议级 QUIC 握手] 0493 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
-hysteria://137.175.82.43:20022?alpn=h3&auth=dongtaiwang.com&downmbps=20&password=dongtaiwang.com&servername=bing.com&peer=bing.com&upmbps=20&udp=true#0493 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
-# [pending] [握手:UDP 协议：未执行协议级 QUIC 握手] 0561 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
-hysteria://137.175.82.43:20022?alpn=h3&auth=dongtaiwang.com&downmbps=20&protocol=udp&upmbps=20&x_toolall-mihomo=true#0561 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
-# [pending] [握手:UDP 协议：未执行协议级 QUIC 握手] 0741 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
-hysteria://137.175.82.42:20022?alpn=h3&auth=dongtaiwang.com&downmbps=20&upmbps=20&x_toolall-mihomo=true#0741 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
-# [pending] [握手:UDP 协议：未执行协议级 QUIC 握手] 0773 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
-hysteria://137.175.82.42:20022?alpn=h3&auth=dongtaiwang.com&downmbps=20&password=dongtaiwang.com&servername=bing.com&peer=bing.com&upmbps=20&udp=true#0773 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
-# [pending] [握手:UDP 协议：未执行协议级 QUIC 握手] 1069 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
-hysteria://137.175.82.41:20022?alpn=h3&auth=dongtaiwang.com&downmbps=55&protocol=udp&upmbps=11&x_toolall-mihomo=true#1069 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
+# [pending] [握手:UDP 协议：未执行协议级 QUIC 握手] 0161 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
+hysteria://137.175.82.41:20022?alpn=h3&auth=dongtaiwang.com&downmbps=55&password=dongtaiwang.com&servername=bing.com&peer=bing.com&sub_tag=R002-260618&upmbps=11&x_toolall-mihomo=true&udp=true#0161 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
+# [pending] [握手:UDP 协议：未执行协议级 QUIC 握手] 0369 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
+hysteria://137.175.82.42:20022?alpn=h3&auth=dongtaiwang.com&downmbps=20&sub_tag=R002-260618&upmbps=20&x_toolall-mihomo=true&udp=true#0369 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
+# [pending] [握手:UDP 协议：未执行协议级 QUIC 握手] 0460 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
+hysteria://137.175.82.43:20022?alpn=h3&auth=dongtaiwang.com&downmbps=20&password=dongtaiwang.com&servername=bing.com&peer=bing.com&upmbps=20&udp=true#0460 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
+# [pending] [握手:UDP 协议：未执行协议级 QUIC 握手] 0512 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
+hysteria://137.175.82.43:20022?alpn=h3&auth=dongtaiwang.com&downmbps=20&protocol=udp&upmbps=20&x_toolall-mihomo=true#0512 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
+# [pending] [握手:UDP 协议：未执行协议级 QUIC 握手] 0670 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
+hysteria://137.175.82.42:20022?alpn=h3&auth=dongtaiwang.com&downmbps=20&upmbps=20&x_toolall-mihomo=true#0670 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
+# [pending] [握手:UDP 协议：未执行协议级 QUIC 握手] 0977 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
+hysteria://137.175.82.41:20022?alpn=h3&auth=dongtaiwang.com&downmbps=55&protocol=udp&upmbps=11&x_toolall-mihomo=true#0977 | 🇺🇸 USA | HYSTERIA | 📺 YT | TG: @YoutubeUnBlockRu
 

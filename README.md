@@ -29,6 +29,10 @@ maflya 极速云盘
 
 https://r2.maflya.com/  
 
+bestcf优选 
+
+https://best.maflya.com/  
+
 可上传TXT等文本 然后进行外链
 
 资源大部分来自  裤佬网盘    

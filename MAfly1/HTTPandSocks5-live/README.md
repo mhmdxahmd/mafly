@@ -76,6 +76,20 @@ Cloudflare 优选采用 CFData-WEB 风格的候选 IP 直连 HTTPS 持续下载�
 - **YAML 宣传入口**：文件开头的三条宣传说明是注释，不是代理节点。机场官网、TG 和网站链接没有提供代理服务器地址、端口及认证参数，不能伪造成可连接节点；真实节点均保留原始地址、端口、协议、认证和测速排序。
 - **地区 OVPN**：`VPNGate.ovpn.zip` 同时包含 `ovpn/regions/` 地区汇总配置与 `ovpn/nodes/` 单节点配置。只有认证材料完全相同的节点才合并 remote；不同证书的节点分开输出。
 ### 本次 ZIP 实际生成的地区配置
-- 本次上传未包含地区 OVPN 汇总文件。
+- `ovpn/regions/Australia.ovpn`：Australia，1 个节点，认证配置分组 1 组。
+- `ovpn/regions/Germany.ovpn`：Germany，1 个节点，认证配置分组 1 组。
+- `ovpn/regions/Japan-01.ovpn`：Japan，47 个节点，认证配置分组 2 组。
+- `ovpn/regions/Japan-02.ovpn`：Japan，3 个节点，认证配置分组 2 组。
+- `ovpn/regions/Korea Republic of.ovpn`：Korea Republic of，32 个节点，认证配置分组 1 组。
+- `ovpn/regions/Mexico.ovpn`：Mexico，1 个节点，认证配置分组 1 组。
+- `ovpn/regions/Netherlands.ovpn`：Netherlands，1 个节点，认证配置分组 1 组。
+- `ovpn/regions/Philippines.ovpn`：Philippines，1 个节点，认证配置分组 1 组。
+- `ovpn/regions/Russian Federation.ovpn`：Russian Federation，1 个节点，认证配置分组 1 组。
+- `ovpn/regions/Taiwan.ovpn`：Taiwan，1 个节点，认证配置分组 1 组。
+- `ovpn/regions/Thailand-01.ovpn`：Thailand，1 个节点，认证配置分组 2 组。
+- `ovpn/regions/Thailand-02.ovpn`：Thailand，3 个节点，认证配置分组 2 组。
+- `ovpn/regions/United Kingdom.ovpn`：United Kingdom，1 个节点，认证配置分组 1 组。
+- `ovpn/regions/United States.ovpn`：United States，1 个节点，认证配置分组 1 组。
+- `ovpn/regions/Viet Nam.ovpn`：Viet Nam，2 个节点，认证配置分组 1 组。
 
 MAFLYA · https://www.maflya.com · Telegram @flymaf

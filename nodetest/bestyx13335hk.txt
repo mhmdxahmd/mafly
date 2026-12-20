@@ -1,0 +1,16 @@
+#CF优选香港三网默认443
+#server=="cloudflare" && asn=="13335" && port="443" && region="HK"
+#www.maflya.com
+#best优选 https://best.maflya.com/
+#TG频道 https://t.me/flymaf
+#TG聊天群 https://t.me/+vBTBjfJsag4xYmRk
+103.41.185.245
+43.230.144.242
+43.229.39.241
+43.230.144.242
+43.229.39.241
+43.229.39.241
+43.230.144.242
+103.41.185.245
+103.41.185.245
+43.229.39.241

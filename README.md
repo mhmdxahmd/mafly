@@ -124,6 +124,19 @@ Maflya-TVBOX解密加密
 
 https://tvboxjm.maflya.com/  
 
+-KITV-music  
+项目地址  
+
+https://github.com/florakiki/KITV-music  
+
+
+
+📢 KITV 影音交流群：  
+
+https://t.me/kitvchat  
+
+
+
 node公益订阅节点  
 ======  
 maflya-NODE  

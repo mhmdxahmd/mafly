@@ -1,0 +1,557 @@
+{
+  "updated_at": "2026-12-21T12:47:23+00:00",
+  "total_sources": 68,
+  "successful_sources": 67,
+  "failed_sources": 1,
+  "ipv4_count": 1714,
+  "ipv6_count": 80,
+  "before_dedup_count": 2497,
+  "after_dedup_count": 1794,
+  "data_source_note": "候选数据，不代表经过测速；可用/不可用状态仅由浏览器测速确认。",
+  "sources": [
+    {
+      "id": "wetest-v4",
+      "name": "WeTest IPv4",
+      "url": "https://bestcf.pages.dev/wetest/ipv4.txt",
+      "status": "success",
+      "valid_count": 32,
+      "error": ""
+    },
+    {
+      "id": "uouin-all",
+      "name": "UOUIN 全量",
+      "url": "https://bestcf.pages.dev/uouin/all.txt",
+      "status": "success",
+      "valid_count": 82,
+      "error": ""
+    },
+    {
+      "id": "mia-xinyitang3",
+      "name": "Mia IPv4",
+      "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
+      "status": "success",
+      "valid_count": 14,
+      "error": ""
+    },
+    {
+      "id": "lzj-all",
+      "name": "LZJ 全量",
+      "url": "https://bestcf.pages.dev/lzj/all.txt",
+      "status": "success",
+      "valid_count": 50,
+      "error": ""
+    },
+    {
+      "id": "cfyes-v4",
+      "name": "CFYes IPv4",
+      "url": "https://bestcf.pages.dev/cfyes/ipv4.txt",
+      "status": "success",
+      "valid_count": 22,
+      "error": ""
+    },
+    {
+      "id": "cfyes-v6",
+      "name": "CFYes IPv6",
+      "url": "https://bestcf.pages.dev/cfyes/ipv6.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "cfyes-cm-api",
+      "name": "CFYes 备用 CM API",
+      "url": "https://addressesapi.090227.xyz/CloudFlareYes",
+      "status": "success",
+      "valid_count": 10,
+      "error": ""
+    },
+    {
+      "id": "tiancheng5",
+      "name": "天诚 5",
+      "url": "https://api.soso.sryze.cc/AutoSubFBot.txt",
+      "status": "success",
+      "valid_count": 67,
+      "error": ""
+    },
+    {
+      "id": "tiancheng-all",
+      "name": "天诚 1 全量",
+      "url": "https://bestcf.pages.dev/tiancheng/all.txt",
+      "status": "success",
+      "valid_count": 72,
+      "error": ""
+    },
+    {
+      "id": "tiancheng-mini",
+      "name": "天诚 1 迷你",
+      "url": "https://bestcf.pages.dev/tiancheng/mini.txt",
+      "status": "success",
+      "valid_count": 23,
+      "error": ""
+    },
+    {
+      "id": "tiancheng-hk",
+      "name": "天诚 1 香港",
+      "url": "https://bestcf.pages.dev/tiancheng/hk.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "tiancheng-sg",
+      "name": "天诚 1 新加坡",
+      "url": "https://bestcf.pages.dev/tiancheng/sg.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "tiancheng-jp",
+      "name": "天诚 1 日本",
+      "url": "https://bestcf.pages.dev/tiancheng/jp.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "tiancheng-kr",
+      "name": "天诚 1 韩国",
+      "url": "https://bestcf.pages.dev/tiancheng/kr.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "tiancheng-us",
+      "name": "天诚 1 美国",
+      "url": "https://bestcf.pages.dev/tiancheng/us.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "tiancheng-tw",
+      "name": "天诚 1 台湾",
+      "url": "https://bestcf.pages.dev/tiancheng/tw.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "tiancheng2-all",
+      "name": "天诚 2 全量",
+      "url": "https://bestcf.pages.dev/tiancheng2/all.txt",
+      "status": "success",
+      "valid_count": 66,
+      "error": ""
+    },
+    {
+      "id": "tiancheng2-mini",
+      "name": "天诚 2 迷你",
+      "url": "https://bestcf.pages.dev/tiancheng2/mini.txt",
+      "status": "success",
+      "valid_count": 36,
+      "error": ""
+    },
+    {
+      "id": "tiancheng2-hk",
+      "name": "天诚 2 香港",
+      "url": "https://bestcf.pages.dev/tiancheng2/hk.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "tiancheng2-de",
+      "name": "天诚 2 德国",
+      "url": "https://bestcf.pages.dev/tiancheng2/de.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "tiancheng2-jp",
+      "name": "天诚 2 日本",
+      "url": "https://bestcf.pages.dev/tiancheng2/jp.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "tiancheng2-kr",
+      "name": "天诚 2 韩国",
+      "url": "https://bestcf.pages.dev/tiancheng2/kr.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "tiancheng2-sg",
+      "name": "天诚 2 新加坡",
+      "url": "https://bestcf.pages.dev/tiancheng2/sg.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "tiancheng2-us",
+      "name": "天诚 2 美国",
+      "url": "https://bestcf.pages.dev/tiancheng2/us.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "tiancheng2-tw",
+      "name": "天诚 2 台湾",
+      "url": "https://bestcf.pages.dev/tiancheng2/tw.txt",
+      "status": "success",
+      "valid_count": 6,
+      "error": ""
+    },
+    {
+      "id": "gslege-cfxyz",
+      "name": "Gslege 带测速合集",
+      "url": "https://bestcf.pages.dev/gslege/Cfxyz.txt",
+      "status": "success",
+      "valid_count": 22,
+      "error": ""
+    },
+    {
+      "id": "gslege-sg",
+      "name": "Gslege 新加坡",
+      "url": "https://bestcf.pages.dev/gslege/SG.txt",
+      "status": "success",
+      "valid_count": 42,
+      "error": ""
+    },
+    {
+      "id": "gslege-de",
+      "name": "Gslege 德国",
+      "url": "https://bestcf.pages.dev/gslege/DE.txt",
+      "status": "success",
+      "valid_count": 42,
+      "error": ""
+    },
+    {
+      "id": "gslege-us",
+      "name": "Gslege 美国",
+      "url": "https://bestcf.pages.dev/gslege/US.txt",
+      "status": "success",
+      "valid_count": 42,
+      "error": ""
+    },
+    {
+      "id": "mjz-cu",
+      "name": "MJZ 联通",
+      "url": "https://cf.junzhen.qzz.io/best_ips.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "mjz-ct",
+      "name": "MJZ 电信",
+      "url": "https://cf.junzhen.qzz.io/best_ips_bj.txt",
+      "status": "success",
+      "valid_count": 27,
+      "error": ""
+    },
+    {
+      "id": "ss-cm",
+      "name": "SS 移动",
+      "url": "https://raw.githubusercontent.com/svip-s/cloudflare_ip/refs/heads/main/best_ips.txt",
+      "status": "success",
+      "valid_count": 37,
+      "error": ""
+    },
+    {
+      "id": "lz-ct",
+      "name": "LZ 电信",
+      "url": "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/best_ips.txt",
+      "status": "success",
+      "valid_count": 3,
+      "error": ""
+    },
+    {
+      "id": "lz-cu",
+      "name": "LZ 联通",
+      "url": "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/ubest_ips.txt",
+      "status": "success",
+      "valid_count": 10,
+      "error": ""
+    },
+    {
+      "id": "zhixuan-v4",
+      "name": "ZhiXuan IPv4",
+      "url": "https://bestcf.pages.dev/zhixuanwang/ipv4-onlyip.txt",
+      "status": "success",
+      "valid_count": 10,
+      "error": ""
+    },
+    {
+      "id": "zhixuan-backup",
+      "name": "ZhiXuan 备用 API",
+      "url": "https://addressesapi.090227.xyz/ip.164746.xyz",
+      "status": "success",
+      "valid_count": 10,
+      "error": ""
+    },
+    {
+      "id": "vvhan-v4",
+      "name": "vvHan IPv4",
+      "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
+      "status": "success",
+      "valid_count": 62,
+      "error": ""
+    },
+    {
+      "id": "vvhan-v6",
+      "name": "vvHan IPv6",
+      "url": "https://bestcf.pages.dev/vvhan/ipv6.txt",
+      "status": "success",
+      "valid_count": 22,
+      "error": ""
+    },
+    {
+      "id": "mingyu-v4",
+      "name": "MingYu IPv4",
+      "url": "https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestCF/bestcfv4.txt",
+      "status": "success",
+      "valid_count": 10,
+      "error": ""
+    },
+    {
+      "id": "mingyu-v6",
+      "name": "MingYu IPv6",
+      "url": "https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestCF/bestcfv6.txt",
+      "status": "success",
+      "valid_count": 4,
+      "error": ""
+    },
+    {
+      "id": "yuanxiawan-cfipv4db",
+      "name": "Yuanxiawan cfipv4db",
+      "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/refs/heads/main/cfip.txt",
+      "status": "success",
+      "valid_count": 15,
+      "error": ""
+    },
+    {
+      "id": "yuanxiawan-ipscan",
+      "name": "Yuanxiawan ipscan-pages",
+      "url": "https://raw.githubusercontent.com/yuanxiawan/ipscan-pages/refs/heads/main/output/ips.txt",
+      "status": "success",
+      "valid_count": 20,
+      "error": ""
+    },
+    {
+      "id": "cmliu-all",
+      "name": "CM Liu 全量",
+      "url": "https://bestcf.pages.dev/cmliu/all.txt",
+      "status": "success",
+      "valid_count": 32,
+      "error": ""
+    },
+    {
+      "id": "cmliu-addresses",
+      "name": "CM Liu addressesapi",
+      "url": "https://raw.githubusercontent.com/cmliu/WorkerVless2sub/refs/heads/main/addressesapi.txt",
+      "status": "success",
+      "valid_count": 4,
+      "error": ""
+    },
+    {
+      "id": "lancelot-top20",
+      "name": "LancelotRar TOP20",
+      "url": "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top20.txt",
+      "status": "success",
+      "valid_count": 20,
+      "error": ""
+    },
+    {
+      "id": "lancelot-top50",
+      "name": "LancelotRar TOP50",
+      "url": "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top50.txt",
+      "status": "success",
+      "valid_count": 50,
+      "error": ""
+    },
+    {
+      "id": "lancelot-top100",
+      "name": "LancelotRar TOP100",
+      "url": "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top100.txt",
+      "status": "success",
+      "valid_count": 100,
+      "error": ""
+    },
+    {
+      "id": "lancelot-top200",
+      "name": "LancelotRar TOP200",
+      "url": "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top200.txt",
+      "status": "success",
+      "valid_count": 200,
+      "error": ""
+    },
+    {
+      "id": "lancelot-top400",
+      "name": "LancelotRar TOP400",
+      "url": "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top400.txt",
+      "status": "success",
+      "valid_count": 400,
+      "error": ""
+    },
+    {
+      "id": "joname-v4",
+      "name": "Joname IPv4",
+      "url": "https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv4.txt",
+      "status": "success",
+      "valid_count": 108,
+      "error": ""
+    },
+    {
+      "id": "joname-v6",
+      "name": "Joname IPv6",
+      "url": "https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv6.txt",
+      "status": "success",
+      "valid_count": 41,
+      "error": ""
+    },
+    {
+      "id": "ahang-all",
+      "name": "Ahang 全量",
+      "url": "https://raw.githubusercontent.com/ahang39/router/refs/heads/main/all.txt",
+      "status": "success",
+      "valid_count": 10,
+      "error": ""
+    },
+    {
+      "id": "einsitang-fast",
+      "name": "Einsitang 单 IP 快速列表",
+      "url": "https://raw.githubusercontent.com/einsitang/my-fast-cf-ip/refs/heads/master/fastips.txt",
+      "status": "success",
+      "valid_count": 20,
+      "error": ""
+    },
+    {
+      "id": "hubbylei-bestcf",
+      "name": "Hubbylei 单 IP 列表",
+      "url": "https://raw.githubusercontent.com/hubbylei/bestcf/refs/heads/main/bestcf.txt",
+      "status": "success",
+      "valid_count": 10,
+      "error": ""
+    },
+    {
+      "id": "tiancheng4-wetest",
+      "name": "天诚 4 WeTest",
+      "url": "https://raw.githubusercontent.com/gshtwy/CF-DNS-Clone/refs/heads/main/wetest-cloudflare-v4.txt",
+      "status": "success",
+      "valid_count": 75,
+      "error": ""
+    },
+    {
+      "id": "jiechaocc",
+      "name": "JieChaoCC",
+      "url": "https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "nirevil-v4",
+      "name": "NiREvil IPv4",
+      "url": "https://bestcf.pages.dev/nirevil/ipv4.txt",
+      "status": "success",
+      "valid_count": 72,
+      "error": ""
+    },
+    {
+      "id": "nirevil-v6",
+      "name": "NiREvil IPv6",
+      "url": "https://bestcf.pages.dev/nirevil/ipv6.txt",
+      "status": "success",
+      "valid_count": 7,
+      "error": ""
+    },
+    {
+      "id": "screener-clean",
+      "name": "cf-ip-screener 清洗列表",
+      "url": "https://raw.githubusercontent.com/200111226011qw-debug/cf-ip-screener/refs/heads/main/result/clean-ips.txt",
+      "status": "success",
+      "valid_count": 50,
+      "error": ""
+    },
+    {
+      "id": "meishero-ct",
+      "name": "Meishero 电信",
+      "url": "https://raw.githubusercontent.com/meishero/cf-bestip/refs/heads/main/best_ip_dianxin.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "meishero-cm",
+      "name": "Meishero 移动",
+      "url": "https://raw.githubusercontent.com/meishero/cf-bestip/refs/heads/main/best_ip_yidong.txt",
+      "status": "success",
+      "valid_count": 12,
+      "error": ""
+    },
+    {
+      "id": "cdngogo",
+      "name": "Cdngogo",
+      "url": "https://raw.githubusercontent.com/cdngogo/CFIP/refs/heads/main/best_ips.txt",
+      "status": "failed",
+      "valid_count": 0,
+      "error": "ValueError: 未找到有效 IP/CIDR 数据"
+    },
+    {
+      "id": "burylove-asia",
+      "name": "Burylove 亚洲列表",
+      "url": "https://raw.githubusercontent.com/burylove-baby/cf-ips/refs/heads/main/asia.txt",
+      "status": "success",
+      "valid_count": 8,
+      "error": ""
+    },
+    {
+      "id": "bigshark",
+      "name": "Bigshark",
+      "url": "https://raw.githubusercontent.com/bigshark1024/cfip/refs/heads/main/best_ips.txt",
+      "status": "success",
+      "valid_count": 35,
+      "error": ""
+    },
+    {
+      "id": "romaluo",
+      "name": "Romaluo",
+      "url": "https://raw.githubusercontent.com/Romaluo/cf-ip/refs/heads/main/IP.txt",
+      "status": "success",
+      "valid_count": 50,
+      "error": ""
+    },
+    {
+      "id": "xianyuyimu",
+      "name": "Xianyuyimu",
+      "url": "https://raw.githubusercontent.com/xianyuyimu/cfip/refs/heads/main/results/ip.txt",
+      "status": "success",
+      "valid_count": 62,
+      "error": ""
+    },
+    {
+      "id": "pazzxb-residential",
+      "name": "PAzzxb 家宽验证",
+      "url": "https://raw.githubusercontent.com/PAzzxb/cf-residential-ips/refs/heads/main/%E5%AE%B6%E5%AE%BD%E5%85%A5%E5%8F%A3_%E5%B7%B2%E9%AA%8C%E8%AF%8121.txt",
+      "status": "success",
+      "valid_count": 21,
+      "error": ""
+    },
+    {
+      "id": "wshdliu-add",
+      "name": "Wshdliu 增补列表",
+      "url": "https://raw.githubusercontent.com/wshdliu/cf-us-residential-edgetunnel/refs/heads/main/output/add.txt",
+      "status": "success",
+      "valid_count": 60,
+      "error": ""
+    }
+  ]
+}

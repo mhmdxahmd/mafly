@@ -2,8 +2,8 @@
 # https://www.maflya.com
 # MAFLYA HTTP / SOCKS5 Mihomo 标准配置
 # 每6小时自动测速 / 自动生成 YAML / 自动更新 GitHub
-# 生成时间：2026-12-21 16:52:18 (UTC+8)
-# 节点总数：29 | HTTP/HTTPS：9 | SOCKS5：20
+# 生成时间：2026-12-21 22:54:13 (UTC+8)
+# 节点总数：28 | HTTP/HTTPS：8 | SOCKS5：20
 # HTTP 与 SOCKS5 各自按延迟排名，将各自前三个真实节点显示为三条广告名称；不添加假节点。
 port: 7890
 socks-port: 7891
@@ -18,88 +18,70 @@ proxies:
     port: 9002
     tls: true
     skip-cert-verify: true
-    # 延迟：114 ms
+    # 延迟：533 ms
   - name: "关注TG: @flymaf"
     type: http
     server: "82.66.235.221"
     port: 443
     tls: true
     skip-cert-verify: true
-    # 延迟：136 ms
+    # 延迟：597 ms
   - name: "https://www.maflya.com"
     type: http
     server: "87.106.223.158"
     port: 443
     tls: true
     skip-cert-verify: true
-    # 延迟：187 ms
+    # 延迟：601 ms
+  - name: "2元/月机场 https://fo.maflya.com（SOCKS5）"
+    type: socks5
+    server: "94.194.166.52"
+    port: 42000
+    username: "userLRgK"
+    password: "KsPAxZGn"
+    udp: true
+    # 延迟：805 ms
+  - name: "US美国 04"
+    type: http
+    server: "16.174.124.173"
+    port: 13910
+    # 延迟：941 ms
+  - name: "关注TG: @flymaf（SOCKS5）"
+    type: socks5
+    server: "87.84.49.245"
+    port: 62000
+    username: "ks878449260d"
+    password: "YlRoWvE0dL_cUqS94wPeKnA4"
+    udp: true
+    # 延迟：967 ms
   - name: "US美国2"
     type: http
     server: "137.175.22.88"
     port: 443
     tls: true
     skip-cert-verify: true
-    # 延迟：614 ms
-  - name: "US美国"
-    type: http
-    server: "fan.226278.xyz"
-    port: 443
-    tls: true
-    # 延迟：843 ms
-  - name: "2元/月机场 https://fo.maflya.com（SOCKS5）"
-    type: socks5
-    server: "198.87.102.86"
-    port: 62000
-    username: "Q7rN4d2S"
-    password: "KzL82W3E"
-    udp: true
-    # 延迟：857 ms
-  - name: "关注TG: @flymaf（SOCKS5）"
-    type: socks5
-    server: "198.87.102.86"
-    port: 62000
-    username: "Q7rN4d2S"
-    password: "KzL82W3E"
-    udp: true
-    # 延迟：873 ms
-  - name: "HK香港"
-    type: http
-    server: "fan.240104.xyz"
-    port: 443
-    tls: true
-    # 延迟：920 ms
+    # 延迟：1057 ms
   - name: "https://www.maflya.com（SOCKS5）"
     type: socks5
-    server: "87.81.70.254"
-    port: 42000
-    username: "user2523"
-    password: "Ksnervw2"
-    udp: true
-    # 延迟：944 ms
-  - name: "泰国-曼谷-22【家宽】"
-    type: socks5
-    server: "87.81.70.239"
-    port: 42000
-    username: "user2523"
-    password: "Ksnervw2"
-    udp: true
-    # 延迟：949 ms
-  - name: "泰国-曼谷-07【家宽】"
-    type: socks5
-    server: "109.66.135.179"
+    server: "87.84.49.140"
     port: 62000
-    username: "BKE6uict"
-    password: "iPCfwOuw"
+    username: "ks878449260d"
+    password: "YlRoWvE0dL_cUqS94wPeKnA4"
     udp: true
-    # 延迟：953 ms
-  - name: "泰国-曼谷-19【家宽】"
+    # 延迟：1063 ms
+  - name: "US美国 06"
+    type: http
+    server: "16.174.124.173"
+    port: 26037
+    # 延迟：1084 ms
+  - name: "TH泰国"
     type: socks5
-    server: "87.81.71.89"
-    port: 42000
-    username: "user9353"
-    password: "KsIJdV2U"
+    server: "87.84.49.140"
+    port: 62000
+    username: "ks878449260d"
+    password: "YlRoWvE0dL_cUqS94wPeKnA4"
     udp: true
-    # 延迟：960 ms
+    # 延迟：1110 ms
   - name: "泰国-曼谷-12【家宽】"
     type: socks5
     server: "87.81.70.159"
@@ -107,15 +89,7 @@ proxies:
     username: "user2523"
     password: "Ksnervw2"
     udp: true
-    # 延迟：967 ms
-  - name: "TH泰国"
-    type: socks5
-    server: "87.84.49.245"
-    port: 62000
-    username: "ks878449260d"
-    password: "YlRoWvE0dL_cUqS94wPeKnA4"
-    udp: true
-    # 延迟：969 ms
+    # 延迟：1112 ms
   - name: "泰国-曼谷-21【家宽】"
     type: socks5
     server: "87.84.49.206"
@@ -123,84 +97,7 @@ proxies:
     username: "ks878449260d"
     password: "YlRoWvE0dL_cUqS94wPeKnA4"
     udp: true
-    # 延迟：970 ms
-  - name: "泰国-曼谷-13【家宽】"
-    type: socks5
-    server: "87.81.70.250"
-    port: 42000
-    username: "user2523"
-    password: "Ksnervw2"
-    udp: true
-    # 延迟：987 ms
-  - name: "泰国-曼谷-29【家宽】"
-    type: socks5
-    server: "87.84.49.245"
-    port: 62000
-    username: "ks878449260d"
-    password: "YlRoWvE0dL_cUqS94wPeKnA4"
-    udp: true
-    # 延迟：1023 ms
-  - name: "JP日本"
-    type: socks5
-    server: "101.36.104.239"
-    port: 10808
-    udp: true
-    # 延迟：1024 ms
-  - name: "US美国 07"
-    type: http
-    server: "98.94.14.234"
-    port: 27469
-    # 延迟：1141 ms
-  - name: "喀麦隆-02【家宽】"
-    type: http
-    server: "102.244.78.61"
-    port: 8086
-    # 延迟：1222 ms
-  - name: "印度尼西亚-雅加达-05【家宽】"
-    type: socks5
-    server: "202.155.99.119"
-    port: 62000
-    username: "gebHTLF6"
-    password: "APJ7RmY9"
-    udp: true
-    # 延迟：1258 ms
-  - name: "墨西哥-墨西哥城-13【家宽】"
-    type: socks5
-    server: "94.194.166.52"
-    port: 42000
-    username: "userLRgK"
-    password: "KsPAxZGn"
-    udp: true
-    # 延迟：1277 ms
-  - name: "印度尼西亚-雅加达-07【家宽】"
-    type: socks5
-    server: "202.155.99.222"
-    port: 62000
-    username: "gebHTLF6"
-    password: "APJ7RmY9"
-    udp: true
-    # 延迟：1288 ms
-  - name: "TH泰国 (2)"
-    type: socks5
-    server: "87.84.49.140"
-    port: 62000
-    username: "ks878449260d"
-    password: "YlRoWvE0dL_cUqS94wPeKnA4"
-    udp: true
-    # 延迟：1328 ms
-  - name: "菲律宾"
-    type: socks5
-    server: "103.18.230.167"
-    port: 42000
-    username: "upnti4lz"
-    password: "1ivrel5u"
-    udp: true
-    # 延迟：1351 ms
-  - name: "US美国 09"
-    type: http
-    server: "16.174.124.173"
-    port: 54887
-    # 延迟：1440 ms
+    # 延迟：1113 ms
   - name: "泰国-曼谷-15【家宽】"
     type: socks5
     server: "87.83.236.228"
@@ -208,21 +105,121 @@ proxies:
     username: "ks8783236c597"
     password: "-D3s0GRfhYcd9Z4vaBy04ina"
     udp: true
-    # 延迟：2199 ms
-  - name: "泰国-曼谷-16【家宽】"
+    # 延迟：1116 ms
+  - name: "泰国-曼谷-07【家宽】"
     type: socks5
-    server: "87.84.49.140"
+    server: "109.66.135.179"
+    port: 62000
+    username: "BKE6uict"
+    password: "iPCfwOuw"
+    udp: true
+    # 延迟：1117 ms
+  - name: "泰国-曼谷-20【家宽】"
+    type: socks5
+    server: "87.83.236.186"
+    port: 62000
+    username: "ks8783236c597"
+    password: "-D3s0GRfhYcd9Z4vaBy04ina"
+    udp: true
+    # 延迟：1119 ms
+  - name: "泰国-曼谷-13【家宽】"
+    type: socks5
+    server: "87.81.70.250"
+    port: 42000
+    username: "user2523"
+    password: "Ksnervw2"
+    udp: true
+    # 延迟：1123 ms
+  - name: "泰国-曼谷-22【家宽】"
+    type: socks5
+    server: "87.81.70.239"
+    port: 42000
+    username: "user2523"
+    password: "Ksnervw2"
+    udp: true
+    # 延迟：1124 ms
+  - name: "泰国-曼谷-19【家宽】"
+    type: socks5
+    server: "87.81.71.89"
+    port: 42000
+    username: "user9353"
+    password: "KsIJdV2U"
+    udp: true
+    # 延迟：1124 ms
+  - name: "TH泰国 (2)"
+    type: socks5
+    server: "87.84.49.245"
     port: 62000
     username: "ks878449260d"
     password: "YlRoWvE0dL_cUqS94wPeKnA4"
     udp: true
-    # 延迟：2797 ms
-  - name: "US美国 20"
+    # 延迟：1127 ms
+  - name: "泰国-曼谷-14【家宽】"
     type: socks5
-    server: "69.87.204.55"
-    port: 20079
+    server: "87.81.70.254"
+    port: 42000
+    username: "user2523"
+    password: "Ksnervw2"
     udp: true
-    # 延迟：8817 ms
+    # 延迟：1128 ms
+  - name: "US美国"
+    type: http
+    server: "fan.226278.xyz"
+    port: 443
+    tls: true
+    # 延迟：1128 ms
+  - name: "HK香港"
+    type: http
+    server: "fan.240104.xyz"
+    port: 443
+    tls: true
+    # 延迟：1136 ms
+  - name: "印度尼西亚"
+    type: socks5
+    server: "198.87.102.86"
+    port: 62000
+    username: "Q7rN4d2S"
+    password: "KzL82W3E"
+    udp: true
+    # 延迟：1208 ms
+  - name: "印度尼西亚-雅加达-06【家宽】"
+    type: socks5
+    server: "198.87.102.86"
+    port: 62000
+    username: "Q7rN4d2S"
+    password: "KzL82W3E"
+    udp: true
+    # 延迟：1208 ms
+  - name: "印度尼西亚-雅加达-07【家宽】"
+    type: socks5
+    server: "202.155.99.222"
+    port: 62000
+    username: "gebHTLF6"
+    password: "APJ7RmY9"
+    udp: true
+    # 延迟：1427 ms
+  - name: "印度尼西亚-雅加达-05【家宽】"
+    type: socks5
+    server: "202.155.99.119"
+    port: 62000
+    username: "gebHTLF6"
+    password: "APJ7RmY9"
+    udp: true
+    # 延迟：1429 ms
+  - name: "菲律宾"
+    type: socks5
+    server: "103.18.230.167"
+    port: 42000
+    username: "upnti4lz"
+    password: "1ivrel5u"
+    udp: true
+    # 延迟：1448 ms
+  - name: "JP日本"
+    type: socks5
+    server: "101.36.104.239"
+    port: 10808
+    udp: true
+    # 延迟：2216 ms
 proxy-groups:
   - name: "PROXY"
     type: select
@@ -237,12 +234,11 @@ proxy-groups:
       - "2元/月机场 https://fo.maflya.com"
       - "关注TG: @flymaf"
       - "https://www.maflya.com"
+      - "US美国 04"
       - "US美国2"
+      - "US美国 06"
       - "US美国"
       - "HK香港"
-      - "US美国 07"
-      - "喀麦隆-02【家宽】"
-      - "US美国 09"
   - name: "HTTP-自动选择"
     type: url-test
     url: "https://www.gstatic.com/generate_204"
@@ -252,35 +248,34 @@ proxy-groups:
       - "2元/月机场 https://fo.maflya.com"
       - "关注TG: @flymaf"
       - "https://www.maflya.com"
+      - "US美国 04"
       - "US美国2"
+      - "US美国 06"
       - "US美国"
       - "HK香港"
-      - "US美国 07"
-      - "喀麦隆-02【家宽】"
-      - "US美国 09"
   - name: "SOCKS5-手动选择"
     type: select
     proxies:
       - "2元/月机场 https://fo.maflya.com（SOCKS5）"
       - "关注TG: @flymaf（SOCKS5）"
       - "https://www.maflya.com（SOCKS5）"
-      - "泰国-曼谷-22【家宽】"
-      - "泰国-曼谷-07【家宽】"
-      - "泰国-曼谷-19【家宽】"
-      - "泰国-曼谷-12【家宽】"
       - "TH泰国"
+      - "泰国-曼谷-12【家宽】"
       - "泰国-曼谷-21【家宽】"
-      - "泰国-曼谷-13【家宽】"
-      - "泰国-曼谷-29【家宽】"
-      - "JP日本"
-      - "印度尼西亚-雅加达-05【家宽】"
-      - "墨西哥-墨西哥城-13【家宽】"
-      - "印度尼西亚-雅加达-07【家宽】"
-      - "TH泰国 (2)"
-      - "菲律宾"
       - "泰国-曼谷-15【家宽】"
-      - "泰国-曼谷-16【家宽】"
-      - "US美国 20"
+      - "泰国-曼谷-07【家宽】"
+      - "泰国-曼谷-20【家宽】"
+      - "泰国-曼谷-13【家宽】"
+      - "泰国-曼谷-22【家宽】"
+      - "泰国-曼谷-19【家宽】"
+      - "TH泰国 (2)"
+      - "泰国-曼谷-14【家宽】"
+      - "印度尼西亚"
+      - "印度尼西亚-雅加达-06【家宽】"
+      - "印度尼西亚-雅加达-07【家宽】"
+      - "印度尼西亚-雅加达-05【家宽】"
+      - "菲律宾"
+      - "JP日本"
   - name: "SOCKS5-自动选择"
     type: url-test
     url: "https://www.gstatic.com/generate_204"
@@ -290,22 +285,22 @@ proxy-groups:
       - "2元/月机场 https://fo.maflya.com（SOCKS5）"
       - "关注TG: @flymaf（SOCKS5）"
       - "https://www.maflya.com（SOCKS5）"
-      - "泰国-曼谷-22【家宽】"
-      - "泰国-曼谷-07【家宽】"
-      - "泰国-曼谷-19【家宽】"
-      - "泰国-曼谷-12【家宽】"
       - "TH泰国"
+      - "泰国-曼谷-12【家宽】"
       - "泰国-曼谷-21【家宽】"
-      - "泰国-曼谷-13【家宽】"
-      - "泰国-曼谷-29【家宽】"
-      - "JP日本"
-      - "印度尼西亚-雅加达-05【家宽】"
-      - "墨西哥-墨西哥城-13【家宽】"
-      - "印度尼西亚-雅加达-07【家宽】"
-      - "TH泰国 (2)"
-      - "菲律宾"
       - "泰国-曼谷-15【家宽】"
-      - "泰国-曼谷-16【家宽】"
-      - "US美国 20"
+      - "泰国-曼谷-07【家宽】"
+      - "泰国-曼谷-20【家宽】"
+      - "泰国-曼谷-13【家宽】"
+      - "泰国-曼谷-22【家宽】"
+      - "泰国-曼谷-19【家宽】"
+      - "TH泰国 (2)"
+      - "泰国-曼谷-14【家宽】"
+      - "印度尼西亚"
+      - "印度尼西亚-雅加达-06【家宽】"
+      - "印度尼西亚-雅加达-07【家宽】"
+      - "印度尼西亚-雅加达-05【家宽】"
+      - "菲律宾"
+      - "JP日本"
 rules:
   - MATCH,PROXY

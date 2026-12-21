@@ -216,21 +216,42 @@ MAFLYA-TV电视
 https://tvtest.maflya.com  
 
 
-TG内置代理  1128
+TG内置代理
 ======  
 @mas5_bot       
 👆TG机器人  
 TG内置代理  
 TG内打开  
 
-菲律宾IP
-https://t.me/socks?server=103.18.230.166&port=42000&user=um3v8zkl&pass=jpmqsctc    
+Maflya在线优选bestcf  
+======   
+
+集域名优选，优选IP，预置多个地址进行优选 根据你自己的环境自动筛选适合你的  
+
+https://best.maflya.com/  
 
 
-泰国IP
-https://t.me/socks?server=87.84.49.140&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4  
+同时  
+集合各家的优选IP  
+每6小时自动更细各家的最新优选Ipo  
 
-https://t.me/socks?server=87.84.49.245&port=62000&user=ks878449260d&pass=YlRoWvE0dL_cUqS94wPeKnA4  
+可以当成你的 目标源  
+
+优选IPV4集合所有目前公开的优选二次筛选  
+
+https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/MAfly1/BestCF/output/ipv4.txt  
+
+
+优选IPV6集合所有目前公开的优选二次筛选  
+
+https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/MAfly1/BestCF/output/ipv6.txt  
+
+集合各家优选IP  
+
+项目地址  
+https://github.com/mhmdxahmd/mafly/tree/main/MAfly1/BestCF  
+
+感谢所有开源的作者 ，  
 
 影视APP  
 ==  
@@ -241,10 +262,12 @@ https://t.me/fongmi_official
 免责声明  
 🚫 本仓库仅作收集分享，所有资源版权归原作者，禁止用于商业用途！  
 
-觉得OK 提供对您有价值
 
-灵感来自以下之复制粘贴一 thans
-===  
+
+
+
+
+
 
 裤佬 
 ==  

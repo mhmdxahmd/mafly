@@ -24,12 +24,12 @@ jobs:
         with:
           python-version: '3.x'
       - name: Fetch, validate and back up candidate IP data
-        run: python BestCF/sync-ip-sources.py
+        run: python MAfly1/BestCF/sync-ip-sources.py
       - name: Commit changed snapshots and outputs
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add BestCF/snapshots BestCF/output
+          git add MAfly1/BestCF/snapshots MAfly1/BestCF/output
           if git diff --cached --quiet; then
             echo 'No IP data changes to commit.'
           else

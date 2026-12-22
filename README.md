@@ -21,6 +21,10 @@ https://t.me/flymaf
 TG群聊:  
 https://t.me/+vBTBjfJsag4xYmRk  
 
+自动发卡网  
+
+https://f.maflya.com  
+
 web网站导航页：  
 
 https://www.maflya.com  

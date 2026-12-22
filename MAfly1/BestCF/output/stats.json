@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-22T13:42:47+00:00",
+  "updated_at": "2026-12-22T14:17:52+00:00",
   "total_sources": 68,
-  "successful_sources": 68,
-  "failed_sources": 0,
-  "ipv4_count": 1709,
+  "successful_sources": 65,
+  "failed_sources": 3,
+  "ipv4_count": 1724,
   "ipv6_count": 85,
-  "before_dedup_count": 2482,
-  "after_dedup_count": 1794,
+  "before_dedup_count": 2470,
+  "after_dedup_count": 1809,
   "data_source_note": "候选数据，不代表经过测速；可用/不可用状态仅由浏览器测速确认。",
   "sources": [
     {
@@ -61,9 +61,9 @@
       "id": "cfyes-cm-api",
       "name": "CFYes 备用 CM API",
       "url": "https://addressesapi.090227.xyz/CloudFlareYes",
-      "status": "success",
-      "valid_count": 10,
-      "error": ""
+      "status": "failed",
+      "valid_count": 0,
+      "error": "HTTPError: HTTP Error 404: Not Found"
     },
     {
       "id": "tiancheng5",
@@ -293,9 +293,9 @@
       "id": "zhixuan-backup",
       "name": "ZhiXuan 备用 API",
       "url": "https://addressesapi.090227.xyz/ip.164746.xyz",
-      "status": "success",
-      "valid_count": 1,
-      "error": ""
+      "status": "failed",
+      "valid_count": 0,
+      "error": "HTTPError: HTTP Error 404: Not Found"
     },
     {
       "id": "vvhan-v4",
@@ -501,9 +501,9 @@
       "id": "cdngogo",
       "name": "Cdngogo",
       "url": "https://raw.githubusercontent.com/cdngogo/CFIP/refs/heads/main/best_ips.txt",
-      "status": "success",
-      "valid_count": 1,
-      "error": ""
+      "status": "failed",
+      "valid_count": 0,
+      "error": "ValueError: 未找到有效 IP/CIDR 数据"
     },
     {
       "id": "burylove-asia",

@@ -261,6 +261,12 @@ https://github.com/mhmdxahmd/mafly/tree/main/MAfly1/BestCF
 ==  
 https://t.me/fongmi_official  
 
+下载地址
+Shizuku 13.6.0 — Android 17 闪退修复
+下载编译好的 直接把旧的删除再安装  据可以正常再谷歌手机上打电话了
+
+
+https://github.com/mhmdxahmd/Shizuku-Mafly/releases
 
 -------------------------------------------------------------------------------------------  
 免责声明  

@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-23T13:57:43+00:00",
+  "updated_at": "2026-12-23T14:00:49+00:00",
   "total_sources": 68,
-  "successful_sources": 65,
-  "failed_sources": 3,
+  "successful_sources": 66,
+  "failed_sources": 2,
   "ipv4_count": 1708,
   "ipv6_count": 82,
-  "before_dedup_count": 2439,
+  "before_dedup_count": 2440,
   "after_dedup_count": 1790,
   "data_source_note": "候选数据，不代表经过测速；可用/不可用状态仅由浏览器测速确认。",
   "sources": [
@@ -501,9 +501,9 @@
       "id": "cdngogo",
       "name": "Cdngogo",
       "url": "https://raw.githubusercontent.com/cdngogo/CFIP/refs/heads/main/best_ips.txt",
-      "status": "failed",
-      "valid_count": 0,
-      "error": "ValueError: 未找到有效 IP/CIDR 数据"
+      "status": "success",
+      "valid_count": 1,
+      "error": ""
     },
     {
       "id": "burylove-asia",

@@ -28,7 +28,7 @@
 8.39.125.12:2083 # sources=tiancheng-all,tiancheng-sg
 8.39.125.12:2096 # sources=tiancheng-all,tiancheng-mini,tiancheng-sg
 8.39.214.83:443 # sources=romaluo
-8.148.151.180:8443 # sources=ss-cm
+8.148.151.180:8443 # sources=cdngogo,ss-cm
 8.209.211.17:8443 # sources=tiancheng5
 8.209.253.101:34237 # sources=cmliu-all
 8.211.133.100:443 # sources=tiancheng-all,tiancheng-jp,tiancheng-mini

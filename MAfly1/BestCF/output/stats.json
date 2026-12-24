@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-23T23:12:02+00:00",
+  "updated_at": "2026-12-24T06:20:05+00:00",
   "total_sources": 68,
-  "successful_sources": 66,
-  "failed_sources": 2,
-  "ipv4_count": 1737,
-  "ipv6_count": 80,
-  "before_dedup_count": 2471,
-  "after_dedup_count": 1817,
+  "successful_sources": 68,
+  "failed_sources": 0,
+  "ipv4_count": 1727,
+  "ipv6_count": 86,
+  "before_dedup_count": 2520,
+  "after_dedup_count": 1813,
   "data_source_note": "候选数据，不代表经过测速；可用/不可用状态仅由浏览器测速确认。",
   "sources": [
     {
@@ -30,7 +30,7 @@
       "name": "Mia IPv4",
       "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
       "status": "success",
-      "valid_count": 18,
+      "valid_count": 16,
       "error": ""
     },
     {
@@ -61,9 +61,9 @@
       "id": "cfyes-cm-api",
       "name": "CFYes 备用 CM API",
       "url": "https://addressesapi.090227.xyz/CloudFlareYes",
-      "status": "failed",
-      "valid_count": 0,
-      "error": "HTTPError: HTTP Error 404: Not Found"
+      "status": "success",
+      "valid_count": 10,
+      "error": ""
     },
     {
       "id": "tiancheng5",
@@ -214,7 +214,7 @@
       "name": "Gslege 带测速合集",
       "url": "https://bestcf.pages.dev/gslege/Cfxyz.txt",
       "status": "success",
-      "valid_count": 4,
+      "valid_count": 22,
       "error": ""
     },
     {
@@ -278,7 +278,7 @@
       "name": "LZ 联通",
       "url": "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/ubest_ips.txt",
       "status": "success",
-      "valid_count": 17,
+      "valid_count": 13,
       "error": ""
     },
     {
@@ -293,9 +293,9 @@
       "id": "zhixuan-backup",
       "name": "ZhiXuan 备用 API",
       "url": "https://addressesapi.090227.xyz/ip.164746.xyz",
-      "status": "failed",
-      "valid_count": 0,
-      "error": "HTTPError: HTTP Error 404: Not Found"
+      "status": "success",
+      "valid_count": 10,
+      "error": ""
     },
     {
       "id": "vvhan-v4",
@@ -406,7 +406,7 @@
       "name": "Joname IPv4",
       "url": "https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv4.txt",
       "status": "success",
-      "valid_count": 99,
+      "valid_count": 109,
       "error": ""
     },
     {
@@ -414,7 +414,7 @@
       "name": "Joname IPv6",
       "url": "https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv6.txt",
       "status": "success",
-      "valid_count": 35,
+      "valid_count": 41,
       "error": ""
     },
     {
@@ -454,7 +454,7 @@
       "name": "JieChaoCC",
       "url": "https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt",
       "status": "success",
-      "valid_count": 8,
+      "valid_count": 10,
       "error": ""
     },
     {
@@ -510,7 +510,7 @@
       "name": "Burylove 亚洲列表",
       "url": "https://raw.githubusercontent.com/burylove-baby/cf-ips/refs/heads/main/asia.txt",
       "status": "success",
-      "valid_count": 9,
+      "valid_count": 8,
       "error": ""
     },
     {

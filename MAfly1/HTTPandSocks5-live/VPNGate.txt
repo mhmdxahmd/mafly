@@ -3,7 +3,7 @@
 # https://www.maflya.com
 # MAFLYA openvpn自动获取自动生成
 # 每6小时自动获取节点 / 自动更新 GitHub 文件（服务器不进行连接测速）
-# 生成时间：2026-12-24 23:18:30 UTC+8
+# 生成时间：2026-12-25 05:20:50 UTC+8
 # 获取到openvpn节点总数：94
 # VPNGate OpenVPN 节点原始清单（仅获取，不进行连接检测）
 #HostName,IP,Score,Ping,Speed,CountryLong,CountryShort,NumVpnSessions,UpTime,TotalUsers,TotalTraffic,LogType,Operator,Message,OpenVPN_ConfigData_Base64

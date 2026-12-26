@@ -1,13 +1,13 @@
 # Cloudflare IP 优选结果（分布式自动测速）
 
 > ☁️ **MAFLYA · BestCF**　|　自动优选结果
-> 🕒 2026-12-26 20:06:43 CST　 ·  今日第 **3** 次　 ·  累计 **15** 次　 ·  耗时 **401.0 秒**
+> 🕒 2026-12-26 23:55:39 CST　 ·  今日第 **4** 次　 ·  累计 **16** 次　 ·  耗时 **419.2 秒**
 
 | 📊 本轮统计 | 数值 | 📡 测试统计 | 数值 |
 |---|---:|---|---:|
-| 来源成功 | 66/68 | 唯一候选 | 1562 |
-| 延迟合格 | 97 | 测速合格 | 27 |
-| 覆盖地区 | 6 | 端口种类 | 2 |
+| 来源成功 | 64/68 | 唯一候选 | 1542 |
+| 延迟合格 | 89 | 测速合格 | 6 |
+| 覆盖地区 | 2 | 端口种类 | 3 |
 
 <details><summary>🔎 筛选标准</summary>
 
@@ -20,132 +20,61 @@
 
 | 地区 | 合格节点 | 排行榜 | 原始结果 |
 |:---:|---:|:---:|:---:|
-| **DE** | 2 | [查看本地区榜](#de-地区榜) | [RAW ↗](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/DE.txt) |
-| **GB** | 1 | [查看本地区榜](#gb-地区榜) | [RAW ↗](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/GB.txt) |
-| **HK** | 3 | [查看本地区榜](#hk-地区榜) | [RAW ↗](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/HK.txt) |
-| **KR** | 2 | [查看本地区榜](#kr-地区榜) | [RAW ↗](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/KR.txt) |
-| **SG** | 3 | [查看本地区榜](#sg-地区榜) | [RAW ↗](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/SG.txt) |
-| **US** | 16 | [查看本地区榜](#us-地区榜) | [RAW ↗](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/US.txt) |
+| **HK** | 2 | [查看本地区榜](#hk-地区榜) | [RAW ↗](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/HK.txt) |
+| **US** | 4 | [查看本地区榜](#us-地区榜) | [RAW ↗](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/US.txt) |
 
 ## 🏆 总榜 · Top 6
 
 | 排名 | IP:端口（可复制） | 延迟 | 速度 |
 |---:|---|---:|---:|
-| 1 | `43.168.16.67:443` | 378 ms | **78.22 Mbps** |
-| 2 | `45.221.115.20:443` | 360 ms | **65.81 Mbps** |
-| 3 | `43.254.164.45:8443` | 554 ms | **58.03 Mbps** |
-| 4 | `152.69.227.76:8443` | 321 ms | **57.37 Mbps** |
-| 5 | `23.252.104.58:443` | 946 ms | **42.80 Mbps** |
-| 6 | `70.39.195.166:8443` | 531 ms | **41.00 Mbps** |
-
-<details><summary>更多结果（全部 27 条）</summary>
-
-| 排名 | IP:端口（可复制） | 延迟 | 速度 |
-|---:|---|---:|---:|
-| 7 | `154.44.21.122:443` | 729 ms | **40.61 Mbps** |
-| 8 | `64.64.241.130:443` | 488 ms | **39.72 Mbps** |
-| 9 | `139.180.146.83:443` | 614 ms | **28.83 Mbps** |
-| 10 | `168.107.24.181:443` | 366 ms | **28.64 Mbps** |
-| 11 | `163.61.44.174:443` | 693 ms | **27.00 Mbps** |
-| 12 | `216.36.126.163:443` | 929 ms | **25.15 Mbps** |
-| 13 | `118.39.0.173:443` | 614 ms | **22.07 Mbps** |
-| 14 | `172.67.202.210:443` | 787 ms | **18.87 Mbps** |
-| 15 | `154.21.206.231:443` | 1944 ms | **18.13 Mbps** |
-| 16 | `91.107.188.224:8443` | 990 ms | **15.97 Mbps** |
-| 17 | `172.64.86.171:443` | 862 ms | **14.63 Mbps** |
-| 18 | `163.192.54.175:443` | 832 ms | **14.13 Mbps** |
-| 19 | `104.21.227.109:443` | 616 ms | **13.61 Mbps** |
-| 20 | `172.64.77.100:443` | 845 ms | **13.45 Mbps** |
-| 21 | `189.24.82.192:443` | 588 ms | **13.23 Mbps** |
-| 22 | `8.35.211.54:8443` | 923 ms | **12.25 Mbps** |
-| 23 | `8.6.112.141:443` | 877 ms | **12.08 Mbps** |
-| 24 | `188.114.97.183:443` | 671 ms | **11.72 Mbps** |
-| 25 | `216.167.124.95:443` | 1093 ms | **11.45 Mbps** |
-| 26 | `188.239.19.57:443` | 601 ms | **11.33 Mbps** |
-| 27 | `104.21.42.3:443` | 1688 ms | **10.89 Mbps** |
-
-</details>
+| 1 | `70.39.195.166:8443` | 581 ms | **32.89 Mbps** |
+| 2 | `43.168.16.67:443` | 1003 ms | **30.02 Mbps** |
+| 3 | `131.143.251.154:443` | 540 ms | **23.38 Mbps** |
+| 4 | `23.252.104.58:443` | 699 ms | **23.25 Mbps** |
+| 5 | `172.93.188.142:2053` | 339 ms | **22.60 Mbps** |
+| 6 | `38.76.147.231:443` | 1193 ms | **16.09 Mbps** |
 
 [查看该榜全部结果 · RAW ↗](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/cfyxip.txt)
-
-## 🏆 DE 地区榜 · Top 6
-
-| 排名 | IP:端口（可复制） | 延迟 | 速度 |
-|---:|---|---:|---:|
-| 1 | `91.107.188.224:8443` | 990 ms | **15.97 Mbps** |
-| 2 | `189.24.82.192:443` | 588 ms | **13.23 Mbps** |
-
-[查看该榜全部结果 · RAW ↗](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/DE.txt)
-
-## 🏆 GB 地区榜 · Top 6
-
-| 排名 | IP:端口（可复制） | 延迟 | 速度 |
-|---:|---|---:|---:|
-| 1 | `172.67.202.210:443` | 787 ms | **18.87 Mbps** |
-
-[查看该榜全部结果 · RAW ↗](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/GB.txt)
 
 ## 🏆 HK 地区榜 · Top 6
 
 | 排名 | IP:端口（可复制） | 延迟 | 速度 |
 |---:|---|---:|---:|
-| 1 | `43.168.16.67:443` | 378 ms | **78.22 Mbps** |
-| 2 | `45.221.115.20:443` | 360 ms | **65.81 Mbps** |
-| 3 | `43.254.164.45:8443` | 554 ms | **58.03 Mbps** |
+| 1 | `43.168.16.67:443` | 1003 ms | **30.02 Mbps** |
+| 2 | `172.93.188.142:2053` | 339 ms | **22.60 Mbps** |
 
 [查看该榜全部结果 · RAW ↗](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/HK.txt)
-
-## 🏆 KR 地区榜 · Top 6
-
-| 排名 | IP:端口（可复制） | 延迟 | 速度 |
-|---:|---|---:|---:|
-| 1 | `152.69.227.76:8443` | 321 ms | **57.37 Mbps** |
-| 2 | `168.107.24.181:443` | 366 ms | **28.64 Mbps** |
-
-[查看该榜全部结果 · RAW ↗](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/KR.txt)
-
-## 🏆 SG 地区榜 · Top 6
-
-| 排名 | IP:端口（可复制） | 延迟 | 速度 |
-|---:|---|---:|---:|
-| 1 | `139.180.146.83:443` | 614 ms | **28.83 Mbps** |
-| 2 | `163.61.44.174:443` | 693 ms | **27.00 Mbps** |
-| 3 | `188.239.19.57:443` | 601 ms | **11.33 Mbps** |
-
-[查看该榜全部结果 · RAW ↗](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/SG.txt)
 
 ## 🏆 US 地区榜 · Top 6
 
 | 排名 | IP:端口（可复制） | 延迟 | 速度 |
 |---:|---|---:|---:|
-| 1 | `23.252.104.58:443` | 946 ms | **42.80 Mbps** |
-| 2 | `70.39.195.166:8443` | 531 ms | **41.00 Mbps** |
-| 3 | `154.44.21.122:443` | 729 ms | **40.61 Mbps** |
-| 4 | `64.64.241.130:443` | 488 ms | **39.72 Mbps** |
-| 5 | `216.36.126.163:443` | 929 ms | **25.15 Mbps** |
-| 6 | `118.39.0.173:443` | 614 ms | **22.07 Mbps** |
-
-<details><summary>更多结果（全部 16 条）</summary>
-
-| 排名 | IP:端口（可复制） | 延迟 | 速度 |
-|---:|---|---:|---:|
-| 7 | `154.21.206.231:443` | 1944 ms | **18.13 Mbps** |
-| 8 | `172.64.86.171:443` | 862 ms | **14.63 Mbps** |
-| 9 | `163.192.54.175:443` | 832 ms | **14.13 Mbps** |
-| 10 | `104.21.227.109:443` | 616 ms | **13.61 Mbps** |
-| 11 | `172.64.77.100:443` | 845 ms | **13.45 Mbps** |
-| 12 | `8.35.211.54:8443` | 923 ms | **12.25 Mbps** |
-| 13 | `8.6.112.141:443` | 877 ms | **12.08 Mbps** |
-| 14 | `188.114.97.183:443` | 671 ms | **11.72 Mbps** |
-| 15 | `216.167.124.95:443` | 1093 ms | **11.45 Mbps** |
-| 16 | `104.21.42.3:443` | 1688 ms | **10.89 Mbps** |
-
-</details>
+| 1 | `70.39.195.166:8443` | 581 ms | **32.89 Mbps** |
+| 2 | `131.143.251.154:443` | 540 ms | **23.38 Mbps** |
+| 3 | `23.252.104.58:443` | 699 ms | **23.25 Mbps** |
+| 4 | `38.76.147.231:443` | 1193 ms | **16.09 Mbps** |
 
 [查看该榜全部结果 · RAW ↗](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/US.txt)
 
+## 🗂️ 定时归档（UTC+8）
+
+- [07:00 时段最新结果（cfyxip-07.txt）](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/cfyxip-07.txt)：每天 07:00 任务成功后更新，下一天同一时段覆盖。
+- [13:00 时段最新结果（cfyxip-13.txt）](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/cfyxip-13.txt)：每天 13:00 任务成功后更新，下一天同一时段覆盖。
+- [20:00 时段最新结果（cfyxip-20.txt）](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/cfyxip-20.txt)：每天 20:00 任务成功后更新，下一天同一时段覆盖。
+- `cfyxip.txt` 始终覆盖为本次最新结果；定时归档只保存延迟和测速均合格的节点，不另存测速未通过的候选。
+- 每次运行都按 Asia/Shanghai 本地时间归入最近的 07:00、13:00 或 20:00 时段；与两个时段等距时归入接下来最近的时段。
+
+## 🔗 快捷入口（与 Telegram 按钮一致）
+
+[⚡ 最新结果 cfyxip.txt](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/cfyxip.txt)　 ·　[🌐 BestCF 优选网站](https://best.maflya.com/)
+[📝 优选报告（Markdown）](https://github.com/mhmdxahmd/mafly/blob/main/CF%E4%BC%98%E9%80%89%E7%BB%93%E6%9E%9C.md)　 ·　[🤖 可破甲 AI](https://t.me/zakadeep_bot?start=ref_w3yw4BXw)
+[🐱 Kitty Network 2元机场](https://kitty.fo/register?invite=NOWP3LB4)　 ·　[🛒 自动发卡网](https://f.maflya.com)
+[🧭 导航发布页](https://www.maflya.com)　 ·　[💬 Maflya 聊天群](https://t.me/+vBTBjfJsag4xYmRk)
+[☁️ CF自建](https://f.maflya.com/product/prd_1ea42e6b8dd4461b939831a6dbd5e655)　 ·　[💻 GitHub](https://github.com/mhmdxahmd/mafly)
+[🧰 软件站](https://r2.maflya.com)　 ·　[📧 EMAIL 邮局](https://f4m.cc.cd)
+[📺 KITV 影音交流群](https://t.me/kitvchat)　 ·　[🍯 蜂巢影视资源交流群](https://t.me/fctvapp)
+
 ---
 
-📄 [全集 TXT（RAW）](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/cfyxip.txt)　 ·　 📝 [本报告 RAW](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/CF%E4%BC%98%E9%80%89%E7%BB%93%E6%9E%9C.md)
-🤖 [可破甲 AI](https://t.me/zakadeep_bot?start=ref_w3yw4BXw)　 ·　 🌐 [BestCF 优选网站](https://best.maflya.com/)
+📄 [全集 TXT（RAW）](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/cfyxip.txt)　 ·　 [最新 cfyxip.txt](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/cfyxip.txt)　 ·　 📝 [本报告 RAW](https://raw.githubusercontent.com/mhmdxahmd/mafly/main/CF%E4%BC%98%E9%80%89%E7%BB%93%E6%9E%9C.md)
 ⏭️ 下次计划运行：**2026-12-27 07:00 CST**（07:00、13:00、20:00）。

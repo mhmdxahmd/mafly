@@ -136,6 +136,7 @@
 集合域名优选、优选 IP，并预置多个地址，根据网络环境自动筛选。页面也汇集多家优选 IP 数据，可作为目标源使用。
 
 - [在线优选入口](https://best.maflya.com/)
+- [Cloudflare IP 优选结果（分布式自动测速）](https://github.com/mhmdxahmd/mafly/blob/main/CF%E4%BC%98%E9%80%89%E7%BB%93%E6%9E%9C.md) — 自动更新的优选结果
 - [Cloudflare EDT 导航](https://bestcf.pages.dev/)
 - [利群 · Cloudflare 优选 IP API](https://github.com/LancelotRar/best-cf-ips)
 - [MAFly BestCF 项目目录](https://github.com/mhmdxahmd/mafly/tree/main/MAfly1/BestCF)
@@ -171,7 +172,10 @@
 
 ## 🙏 致谢
 
-感谢所有开源项目作者与社区贡献者。
+感谢所有开源项目作者与社区贡献者，也感谢 **裤佬** 的资源分享：
+
+- [裤佬 · Telegram](https://t.me/stymei)
+- [裤佬资源站](https://jsnzkpg.com/)
 
 ## ⚠️ 免责声明
 

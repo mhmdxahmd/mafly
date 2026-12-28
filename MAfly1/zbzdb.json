@@ -1,0 +1,84 @@
+[
+        {
+            "name": "⭐MaflyaTV直播",
+            "type": 1,
+            "url": "https://gh-proxy.org/https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/MAfly1/mafly1"
+        },
+        
+        {
+            "name": "⭐Maflya-YOUTUBE专区-免翻",
+            "type": 1,
+            "url": "https://x.maflya.com/api/proxy?target=https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/youtube.m3u"
+        },
+        {
+            "key": "⭐Maflya-油管实时固定频道",
+            "name": "⭐Maflya YouTube丨免翻实时固定频道",
+            "type": 3,
+            "api": "https://x.maflya.com/api/proxy?target=https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/MAfly1/youtube.py"
+       },
+      {
+            "key": "⭐Maflya聚合体育直播线路1",
+            "name": "⭐Maflya聚合体育直播线路1",
+            "type": 3,
+            "api": "http://seep.eu.org/https://raw.githubusercontent.com/mhmdxahmd/mafly/refs/heads/main/MAfly1/pe.py"
+       },
+        {
+            "name": "🍿斗鱼TV直播",
+            "type": 1,
+            "url": "http://nn.7x9d.cn/xz/斗鱼.php"
+        },
+        {
+            "name": "潇雨TV直播",
+            "type": 1,
+            "url": "https://0701.tv1288.xyz"
+        },
+        {
+            "name": "日后TV直播",
+            "type": 0,
+            "url": "http://rihou.cc:555/gggg.nzk"
+        },
+        {
+            "name": "涛涛TV直播",
+            "type": 1,
+            "url": "https://gh-proxy.org/https://raw.githubusercontent.com/taoBox2620/taoBox2620/refs/heads/main/log.png"
+        },
+        {
+            "name": "咪咕TV直播",
+            "type": 0,
+            "url": "https://seep.eu.org/develop202.github.io/migu_video/interface.txt"
+        },
+        {
+            "name": "宫殿TV直播",
+            "type": 0,
+            "url": "https://gongdian.top/tv/iptv"
+        },
+        {
+            "name": "虎牙TV直播",
+            "type": 1,
+            "url": "https://yg.ygbox.de5.net/huya.php"
+        },
+        {
+            "name": "🍿歪歪TV直播",
+            "type": 1,
+            "url": "http://nn.7x9d.cn/xz/yy.php"
+        },
+        {
+            "name": "🍿俄罗斯TV直播",
+            "type": 0,
+            "url": "https://ilook.epg.one/5CM5SY98BF24PL/2"
+        },
+        {
+            "name": "JackTV直播{翻}",
+            "url": "https://php.946985.filegear-sg.me/jackTV.m3u"
+        },
+        {
+            "name": "台湾TV直播{翻}",
+            "type": 0,
+            "url": "https://ha.msbot.dpdns.org/4gtv_api.php"
+        },
+        {
+            "name": "👖全球TV直播{翻}",
+            "type": 0,
+            "url": "https://seep.eu.org/iptv-org.github.io/iptv/index.m3u"
+        }
+]

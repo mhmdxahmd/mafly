@@ -14,8 +14,25 @@
 
 ![MAFly](./MAfly1/pic/alien_converted-1M.gif)
 
+## ⭐ 重点推荐
+
+### 🎫 自动发卡网
+
+**[立即访问 f.maflya.com](https://f.maflya.com)**
+
+### ✈️ 服务推荐
+
+- **[Kitty Network](https://kitty.fo/register?invite=NOWP3LB4)** — 28 条线路，主打性价比
+- **[追云加速机场](https://zhuiyun.shop/#/register?code=ItNiRvGw)** — 运营时间较长
+- **[一分机场](https://xn--4gqx1hgtfdmt.com/#/register?code=D81bORl8)** — 线路资源较多
+- **[机场·哆啦A梦](https://web1.yyds2-doraemon.site/login/register?invite_code=X18o7ktk)** — 广州、上海中转线路
+- **[🍃 枫叶机场](https://8.217.21.218/#/register?invite_code=2MVvY9a9)** — 多协议，支持 AI 等流媒体
+
+> 以上为个人使用体验与邀请链接，仅供参考；服务可用性、价格和线路以服务商页面为准。
+
 ## 🧭 快速导航
 
+- [重点推荐](#-重点推荐)
 - [项目与常用站点](#-项目与常用站点)
 - [节点资源](#-节点资源)
 - [服务推荐](#-服务推荐)
@@ -80,7 +97,7 @@
 
 ## ✈️ 服务推荐
 
-> 以下为个人使用体验与邀请链接，仅供参考；服务可用性、价格和线路以服务商页面为准。
+> 本节服务链接也已放在页面顶部“重点推荐”区，方便快速访问。服务可用性、价格和线路以服务商页面为准。
 
 | 服务 | 简介 | 注册入口 |
 | --- | --- | --- |

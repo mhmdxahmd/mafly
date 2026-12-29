@@ -2,25 +2,23 @@
 # https://www.maflya.com
 # MAFLYA 可用 HTTP / HTTPS 节点
 # 仅包含最近测速通过且结果仍有效的节点
-# 生成时间：2026-12-29 06:31:31 (UTC+8)
-# 可用 HTTP/HTTPS 节点：8
+# 生成时间：2026-12-29 12:34:45 (UTC+8)
+# 可用 HTTP/HTTPS 节点：7
 
 #tag 1 2元/月机场 https://fo.maflya.com
-# 1. 3091 ms | NL荷兰
-https://84.17.47.125:9002#NL荷兰
-#tag 2 关注TG: @flymaf
-# 2. 3093 ms | Fr法国1
+# 1. 2004 ms | Fr法国1
 https://82.66.235.221:443#Fr法国1
+#tag 2 关注TG: @flymaf
+# 2. 2083 ms | NL荷兰
+https://84.17.47.125:9002#NL荷兰
 #tag 3 https://www.maflya.com
-# 3. 3098 ms | NL荷兰
+# 3. 2090 ms | NL荷兰
 https://87.106.223.158:443#NL荷兰
-# 4. 3486 ms | US美国2
+# 4. 2687 ms | US美国2
 https://137.175.22.88:443#US美国2
-# 5. 3493 ms | US美国
-https://fan.226278.xyz:443#US美国
-# 6. 3498 ms | HK香港
-https://fan.240104.xyz:443#HK香港
-# 7. 3504 ms | 喀麦隆-02【家宽】
+# 5. 2696 ms | 喀麦隆-02【家宽】
 http://102.244.78.61:8086#喀麦隆-02【家宽】
-# 8. 4690 ms | US美国 08
-http://78.14.19.3:14850#US美国 08
+# 6. 3507 ms | HK香港
+https://fan.240104.xyz:443#HK香港
+# 7. 3586 ms | US美国
+https://fan.226278.xyz:443#US美国

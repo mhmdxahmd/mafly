@@ -619,6 +619,91 @@
         body.banner-closed .header-area {
             margin-top: 0;
         }
+
+        /* ZIP 主题：米色网格纸 + 红色强调 + 方形硬边卡片 */
+        :root { color-scheme: light; --paper:#f0e9da; --card:#faf5e9; --ink:#251e17; --muted:#65584b; --line:#867663; --red:#b91d2a; --red-dark:#941320; }
+        html { background:#f0e9da; scroll-behavior:smooth; }
+        body { color:var(--ink); background-color:var(--paper); background-image:linear-gradient(to right,#47331e12 1px,transparent 1px),linear-gradient(to bottom,#47331e12 1px,transparent 1px); background-size:24px 24px; padding-top:28px; }
+        body.dark { color:var(--ink); }
+        .bg-ambient,.bg-noise { display:none; }
+        .container { max-width:610px; }
+        .theme-toggle-corner { background:var(--card); border:2px solid var(--ink); border-radius:0; box-shadow:3px 3px var(--ink); color:var(--ink); backdrop-filter:none; -webkit-backdrop-filter:none; }
+        body.dark .theme-toggle-corner { background:var(--card); border-color:var(--ink); }
+        h1,body.dark h1 { color:var(--ink); text-shadow:none; font-family:ui-monospace,"Cascadia Mono",Consolas,"Microsoft YaHei",monospace; }
+        .subtitle,body.dark .subtitle { color:var(--muted); }
+        .social-btn,.link-item a,.bookmark,.ios-card,.marquee-wrapper,.banner-card { color:var(--ink); background:var(--card); border:2px solid var(--ink); border-radius:0; box-shadow:4px 4px var(--ink); backdrop-filter:none; -webkit-backdrop-filter:none; }
+        body.dark .social-btn,body.dark .link-item a,body.dark .bookmark,body.dark .ios-card,body.dark .marquee-wrapper,body.dark .banner-card { color:var(--ink); background:var(--card); border-color:var(--ink); box-shadow:4px 4px var(--ink); }
+        .social-btn { min-height:40px; }
+        .bookmark-wrapper { padding:12px 12px 6px; }
+        .bookmark { padding:14px; }
+        .bookmark-title,.column-title,body.dark .bookmark-title,body.dark .column-title { color:var(--ink); }
+        .column-title { border-color:var(--line); }
+        .link-item a { border-radius:0; font-weight:750; }
+        .banner-card { margin-bottom:12px; padding:12px; }
+        .banner-title,body.dark .banner-title { color:var(--red-dark); font-size:13px; }
+        .banner-desc,body.dark .banner-desc { color:var(--muted); font-size:11px; }
+        .banner-buy-btn { background:var(--red); border:1px solid var(--red-dark); border-radius:0; box-shadow:2px 2px var(--ink); padding:6px 10px; }
+        .banner-close { border:1px solid var(--ink); border-radius:0; background:transparent; }
+        .marquee-track a,body.dark .marquee-track a { background:none; -webkit-text-fill-color:var(--red-dark); color:var(--red-dark); }
+        .footer-text,body.dark .footer-text { color:var(--muted); }
+        .toast-notification { border:1px solid var(--ink); border-radius:0; background:var(--ink); }
+        .ads-live { display:grid; gap:8px; width:100%; }
+        .ads-live[hidden] { display:none !important; }
+        .ads-label { color:var(--red-dark); font:800 11px/1.3 ui-monospace,Consolas,monospace; letter-spacing:.06em; }
+        .ads-notice { display:block; width:100%; padding:9px 10px; color:var(--ink); text-align:left; background:var(--card); border:1px solid var(--ink); font-family:inherit; font-size:12px; font-weight:600; line-height:1.45; cursor:pointer; }
+        .ads-notice strong { color:var(--red-dark); }
+        .ads-stage { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .ads-card { display:flex; align-items:center; min-width:0; gap:9px; padding:9px; color:var(--ink); text-decoration:none; background:var(--card); border:1px solid var(--ink); box-shadow:2px 2px var(--ink); }
+        .ads-card img { width:42px; height:42px; object-fit:cover; border:1px solid var(--ink); }
+        .ads-copy { min-width:0; display:grid; gap:2px; }
+        .ads-copy strong,.ads-copy small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .ads-copy strong { color:var(--red-dark); font-size:12px; }
+        .ads-copy small { color:var(--muted); font-size:10px; }
+        @media (max-width:480px) { .ads-stage { grid-template-columns:1fr; } .container { max-width:610px; } }
+
+
+
+        /* 公告布局与 BestCF 一致：标题固定，只有正文在独立裁切窗内慢速滚动 */
+        .ads-announcement { display:flex; align-items:center; gap:8px; width:100%; min-width:0; padding:8px 10px; overflow:hidden; color:var(--ink); background:var(--card); border:1px solid var(--ink); text-align:left; cursor:pointer; appearance:none; -webkit-appearance:none; }
+        .ads-announcement-title { flex:0 0 auto; max-width:34%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--red-dark); font-size:12px; font-weight:800; }
+        .ads-announcement-sep { flex:0 0 auto; opacity:.65; }
+        .ads-ticker { position:relative; display:block; flex:1 1 0%; min-width:0; height:1.6em; overflow:hidden; white-space:nowrap; }
+        .ads-ticker-text { position:absolute; left:100%; top:0; display:inline-block; width:max-content; max-width:none; white-space:nowrap; will-change:transform; font-size:12px; font-weight:650; }
+        .ads-announcement:hover .ads-ticker-text { animation-play-state:paused !important; }
+        @keyframes adsAnnouncementMove { from { transform:translateX(0); } to { transform:translateX(calc(-1 * var(--ticker-distance, 100vw))); } }
+        body.dark .ads-announcement-title { color:#ff7e83; }
+        body.dark .ads-announcement-sep { color:#c0b5a5; }
+        body.dark .ads-ticker-text { color:#f2ede3; }
+        @media (prefers-reduced-motion: reduce) { .ads-ticker-text { left:0; position:static; white-space:normal; } .ads-ticker { height:auto; } }
+        body.dark .ads-announcement { color:#f2ede3; background:#24211c; border-color:#c4b49b; }
+        body.dark .ads-announcement-label { color:#ff7e83; border-color:#594d3d; }
+        @media (prefers-reduced-motion: reduce) { .ads-ticker-track { animation:none; } }
+
+        /* 具有足够对比度的深色主题（通过右上角按钮切换，并记住用户选择） */
+        body.dark { color:#f2ede3; background-color:#171512; background-image:linear-gradient(to right,#e9d9c012 1px,transparent 1px),linear-gradient(to bottom,#e9d9c012 1px,transparent 1px); }
+        body.dark .theme-toggle-corner { background:#28231d; color:#fff5e4; border-color:#e7d9c5; box-shadow:3px 3px #e7d9c5; }
+        body.dark h1,body.dark .bookmark-title,body.dark .column-title { color:#f2ede3; }
+        body.dark .subtitle,body.dark .banner-desc,body.dark .footer-text { color:#c0b5a5; }
+        body.dark .social-btn,body.dark .link-item a,body.dark .bookmark,body.dark .ios-card,body.dark .marquee-wrapper,body.dark .banner-card,body.dark .ads-notice,body.dark .ads-card { color:#f2ede3; background:#24211c; border-color:#c4b49b; box-shadow:3px 3px #080706; }
+        body.dark .column-title { border-color:#594d3d; }
+        body.dark .banner-title,body.dark .ads-label,body.dark .ads-notice strong,body.dark .ads-copy strong { color:#ff7e83; }
+        body.dark .ads-copy small { color:#c0b5a5; }
+        body.dark .marquee-track a { -webkit-text-fill-color:#f2ede3; color:#f2ede3; }
+        body.dark .banner-buy-btn { background:#c52b38; color:#fff8ed; border-color:#ff7e83; }
+        body.dark .banner-close { color:#e9dfd1; border-color:#c4b49b; background:#302a23; }
+        .theme-toggle-corner { padding:0; appearance:none; -webkit-appearance:none; }
+        .ads-modal-overlay { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; padding:20px; background:rgba(20,16,12,.62); }
+        .ads-dialog { width:min(100%,520px); max-height:min(78vh,680px); overflow:auto; padding:18px; color:var(--ink); background:var(--card); border:2px solid var(--ink); box-shadow:6px 6px var(--ink); }
+        .ads-dialog-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; padding-bottom:10px; border-bottom:1px solid var(--line); }
+        .ads-dialog-head h2 { color:var(--red-dark); font-size:20px; line-height:1.35; overflow-wrap:anywhere; }
+        .ads-dialog-close { flex:none; min-width:58px; padding:6px 9px; color:var(--card); background:var(--red); border:1px solid var(--red-dark); font-family:inherit; font-size:13px; font-weight:700; line-height:1.3; cursor:pointer; }
+        .ads-dialog-body { padding-top:14px; white-space:pre-wrap; overflow-wrap:anywhere; font-size:14px; line-height:1.75; }
+        body.dark .ads-dialog { color:#f2ede3; background:#24211c; border-color:#e7d9c5; box-shadow:6px 6px #080706; }
+        body.dark .ads-dialog-head { border-color:#594d3d; }
+        body.dark .ads-dialog-head h2 { color:#ff858a; }
+        body.dark .ads-dialog-close { color:#fff8ed; background:#c52b38; border-color:#ff858a; }
+        @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+
     </style>
     <!-- Google 统计 / Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5XBD48TM"></script>
@@ -639,9 +724,9 @@
     <div class="bg-noise"></div>
 
     <!-- 主题切换按钮 —— 移出 container，避免被 perspective 影响定位 -->
-    <div class="theme-toggle-corner" id="themeToggleCorner">
+    <button type="button" class="theme-toggle-corner" id="themeToggleCorner" aria-label="切换到深色模式" aria-pressed="false">
         <span class="toggle-icon" id="themeIcon">☀️</span>
-    </div>
+    </button>
 
     <!-- 背景音乐 -->
     <audio id="bg-music" loop>
@@ -658,15 +743,12 @@
                 <div class="banner-desc">1000G 流量 · 不限速 · 解锁 Gemini/ChatGPT/奈飞</div>
             </div>
             <div class="banner-actions">
-                <a href="https://kitty.fo/register?invite=NOWP3LB4" target="_blank" rel="noopener" class="banner-buy-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 12h14M13 6l6 6-6 6"/>
-                    </svg>
-                    立即购买
-                </a>
+                <a href="https://kitty.fo/register?invite=NOWP3LB4" target="_blank" rel="noopener noreferrer" class="banner-buy-btn">立即购买</a>
                 <button class="banner-close" id="closeBannerBtn" aria-label="关闭横幅">×</button>
             </div>
         </div>
+        <section class="ads-live" id="maflyaAds" aria-live="polite" aria-label="实时公告与推广" hidden></section>
+        <div id="adFallback" hidden></div>
 
         <div class="marquee-wrapper">
             <div class="marquee-track">
@@ -789,7 +871,11 @@
                 function setTheme(theme) {
                     const isDark = theme === 'dark';
                     document.body.classList.toggle(DARK_CLASS, isDark);
-                    if (themeIconSpan) themeIconSpan.textContent = isDark ? '🌙' : '☀️';
+                    if (themeIconSpan) themeIconSpan.textContent = isDark ? '☀️' : '🌙';
+                    if (themeToggle) {
+                        themeToggle.setAttribute('aria-pressed', String(isDark));
+                        themeToggle.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
+                    }
                     safeSet('kulao_theme', theme);
                 }
 
@@ -965,6 +1051,70 @@
             }
             initializeBookmarks();
         })();
+
+        // MAFLYA 实时公告/推广：与 ZIP 中相同的 storefront API 和广告位。
+        (function loadMaflyaAds(){
+            const API='https://ad.maflya.com', SITE='fhlj.pages.dev', PLACEMENT='bestcf-domain';
+            const root=document.getElementById('maflyaAds');
+            if(!root)return;
+            const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+            const track=(card,id)=>{
+                if(!('IntersectionObserver' in window))return;
+                let sent=false,timer;
+                const observer=new IntersectionObserver(entries=>{const e=entries[0];clearTimeout(timer);if(e.isIntersecting&&e.intersectionRatio>=.5&&document.visibilityState==='visible'&&!sent){timer=setTimeout(()=>{if(!card.isConnected||document.visibilityState!=='visible')return;sent=true;observer.disconnect();fetch(API+'/api/track/impression',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({promotion_id:id,source_site:SITE,placement:PLACEMENT,event_id:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random()}),keepalive:true}).catch(()=>{});},1000);}}, {threshold:[0,.5]});observer.observe(card);
+            };
+            const details=item=>{
+                const overlay=make('div','ads-modal-overlay'),dialog=make('section','ads-dialog');
+                dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-labelledby','adsDialogTitle');
+                const head=make('div','ads-dialog-head'),title=make('h2','',item.title||'公告'),close=make('button','ads-dialog-close','关闭');
+                title.id='adsDialogTitle';close.type='button';close.setAttribute('aria-label','关闭公告详情');
+                const body=make('p','ads-dialog-body',item.body||'暂无公告详情');
+                head.append(title,close);dialog.append(head,body);overlay.append(dialog);document.body.append(overlay);
+                const remove=()=>{document.removeEventListener('keydown',onKey);overlay.remove();};
+                const onKey=e=>{if(e.key==='Escape')remove();};
+                close.addEventListener('click',remove);overlay.addEventListener('click',e=>{if(e.target===overlay)remove();});
+                document.addEventListener('keydown',onKey);close.focus();
+            };
+            function render(data){
+                const announcements=Array.isArray(data.announcements)?data.announcements:[], promotions=Array.isArray(data.promotions)?data.promotions:[];
+                root.replaceChildren();
+                if(!announcements.length&&!promotions.length){root.hidden=true;return;}
+                root.hidden=false;
+                if(announcements.length){
+                    const section=make('div','ads-group'),heading=make('div','ads-label','公告'),bar=make('button','ads-announcement'),title=make('strong','ads-announcement-title'),sep=make('span','ads-announcement-sep','|'),ticker=make('span','ads-ticker'),tickerText=make('span','ads-ticker-text');
+                    bar.type='button';bar.setAttribute('aria-label','查看当前公告详情');
+                    ticker.setAttribute('aria-live','off');bar.append(title,sep,ticker);ticker.append(tickerText);section.append(heading,bar);root.append(section);
+                    let index=0,timer=null,animation=null;
+                    bar.addEventListener('click',()=>details(announcements[index]));
+                    const showAnnouncement=()=>{
+                        if(!bar.isConnected)return;
+                        const item=announcements[index];
+                        title.textContent=item.title||'公告';
+                        if(/^#[0-9a-f]{6}$/i.test(item.title_color||''))title.style.color=item.title_color;else title.style.removeProperty('color');
+                        tickerText.textContent=item.body||'暂无公告内容';
+                        animation?.cancel();animation=null;
+                        requestAnimationFrame(()=>{
+                            if(!ticker.isConnected)return;
+                            const distance=ticker.clientWidth+tickerText.scrollWidth;
+                            const duration=Math.max(22000,Math.min(90000,distance/24*1000));
+                            if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&distance>0){
+                                if(tickerText.animate)animation=tickerText.animate([{transform:'translateX(0)'},{transform:'translateX(-'+distance+'px)'}],{duration,easing:'linear',iterations:1});
+                                else {tickerText.style.setProperty('--ticker-distance',distance+'px');tickerText.style.animation='adsAnnouncementMove '+duration+'ms linear forwards';}
+                            }
+                            clearTimeout(timer);
+                            timer=setTimeout(()=>{index=(index+1)%announcements.length;showAnnouncement();},Math.max(20000,duration));
+                        });
+                    };
+                    showAnnouncement();
+                    window.addEventListener('resize',()=>{if(bar.isConnected)showAnnouncement();});
+                }
+                if(promotions.length){const section=make('div','ads-group'),label=make('div','ads-label','推广 / 推荐'),stage=make('div','ads-stage');section.append(label,stage);root.append(section);const pageSize=()=>matchMedia('(max-width:600px)').matches?1:2;let page=0,size=pageSize();const draw=()=>{stage.replaceChildren();const pages=Math.max(1,Math.ceil(promotions.length/size));page=(page+pages)%pages;for(const item of promotions.slice(page*size,(page+1)*size)){const a=make('a','ads-card');const dest=new URL('/go/'+encodeURIComponent(item.id),API);dest.search=new URLSearchParams({site:SITE,placement:PLACEMENT});a.href=dest.href;a.target='_blank';a.rel='noopener noreferrer';if(item.image_url){try{const u=new URL(item.image_url);if(u.protocol==='https:'){const img=make('img');img.src=u.href;img.alt='';img.loading='lazy';a.append(img);}}catch{}}const copy=make('span','ads-copy');copy.append(make('strong','',item.title||'推广'));if(item.description)copy.append(make('small','',item.description));a.append(copy);stage.append(a);track(a,item.id);}};draw();if(promotions.length>size)setInterval(()=>{if(document.visibilityState==='visible'){page++;draw();}},8000);window.addEventListener('resize',()=>{const next=pageSize();if(next!==size){size=next;page=0;draw();}});}
+            }
+            function load(){fetch(API+'/api/storefront?'+new URLSearchParams({site:SITE,placement:PLACEMENT}),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(render).catch(error=>{console.warn('MAFLYA storefront load failed',error);root.hidden=true;});}
+            load();setInterval(load,60000);
+        })();
     </script>
 </body>
 </html>
+
+

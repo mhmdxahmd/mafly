@@ -1,0 +1,621 @@
+{
+  "schema_version": 1,
+  "name": "MAFLYA BestCF IP Sources",
+  "description": "来源目录采集清单。来源数据是第三方公开内容，必须先解析、去重、校验，再进入可测速候选池；不可直接视为可用节点。",
+  "source_page": "https://bestcf.pages.dev/#yxym",
+  "generated_at": "2026-12-21",
+  "sources": [
+    {
+      "id": "wetest-v4",
+      "name": "WeTest IPv4",
+      "family": "IPv4",
+      "update": "每半小时更新/分三网",
+      "url": "https://bestcf.pages.dev/wetest/ipv4.txt",
+      "note": "BestCF 导航聚合镜像",
+      "enabled": true
+    },
+    {
+      "id": "uouin-all",
+      "name": "UOUIN 全量",
+      "family": "IPv4/IPv6",
+      "update": "每半小时更新/三网测速",
+      "url": "https://bestcf.pages.dev/uouin/all.txt",
+      "note": "全量合集",
+      "enabled": true
+    },
+    {
+      "id": "mia-xinyitang3",
+      "name": "Mia IPv4",
+      "family": "IPv4",
+      "update": "每半小时更新",
+      "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
+      "note": "Mia 来源镜像",
+      "enabled": true
+    },
+    {
+      "id": "lzj-all",
+      "name": "LZJ 全量",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/lzj/all.txt",
+      "note": "含 IPv6",
+      "enabled": true
+    },
+    {
+      "id": "cfyes-v4",
+      "name": "CFYes IPv4",
+      "family": "IPv4",
+      "update": "每半小时更新/分三网",
+      "url": "https://bestcf.pages.dev/cfyes/ipv4.txt",
+      "note": "IPv4",
+      "enabled": true
+    },
+    {
+      "id": "cfyes-v6",
+      "name": "CFYes IPv6",
+      "family": "IPv6",
+      "update": "每半小时更新/分三网",
+      "url": "https://bestcf.pages.dev/cfyes/ipv6.txt",
+      "note": "IPv6",
+      "enabled": true
+    },
+    {
+      "id": "cfyes-cm-api",
+      "name": "CFYes 备用 CM API",
+      "family": "IPv4/IPv6",
+      "update": "备用 API",
+      "url": "https://addressesapi.090227.xyz/CloudFlareYes",
+      "note": "API",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng5",
+      "name": "天诚 5",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://api.soso.sryze.cc/AutoSubFBot.txt",
+      "note": "混合节点文本，导入前需格式校验",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng-all",
+      "name": "天诚 1 全量",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng/all.txt",
+      "note": "多地区全量",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng-mini",
+      "name": "天诚 1 迷你",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng/mini.txt",
+      "note": "多地区迷你",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng-hk",
+      "name": "天诚 1 香港",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng/hk.txt",
+      "note": "地区 HK",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng-sg",
+      "name": "天诚 1 新加坡",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng/sg.txt",
+      "note": "地区 SG",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng-jp",
+      "name": "天诚 1 日本",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng/jp.txt",
+      "note": "地区 JP",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng-kr",
+      "name": "天诚 1 韩国",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng/kr.txt",
+      "note": "地区 KR",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng-us",
+      "name": "天诚 1 美国",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng/us.txt",
+      "note": "地区 US",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng-tw",
+      "name": "天诚 1 台湾",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng/tw.txt",
+      "note": "地区 TW",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng2-all",
+      "name": "天诚 2 全量",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng2/all.txt",
+      "note": "多地区全量",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng2-mini",
+      "name": "天诚 2 迷你",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng2/mini.txt",
+      "note": "多地区迷你",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng2-hk",
+      "name": "天诚 2 香港",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng2/hk.txt",
+      "note": "地区 HK",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng2-de",
+      "name": "天诚 2 德国",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng2/de.txt",
+      "note": "地区 DE",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng2-jp",
+      "name": "天诚 2 日本",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng2/jp.txt",
+      "note": "地区 JP",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng2-kr",
+      "name": "天诚 2 韩国",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng2/kr.txt",
+      "note": "地区 KR",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng2-sg",
+      "name": "天诚 2 新加坡",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng2/sg.txt",
+      "note": "地区 SG",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng2-us",
+      "name": "天诚 2 美国",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng2/us.txt",
+      "note": "地区 US",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng2-tw",
+      "name": "天诚 2 台湾",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/tiancheng2/tw.txt",
+      "note": "地区 TW",
+      "enabled": true
+    },
+    {
+      "id": "gslege-cfxyz",
+      "name": "Gslege 带测速合集",
+      "family": "IPv4/IPv6",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/gslege/Cfxyz.txt",
+      "note": "带测速",
+      "enabled": true
+    },
+    {
+      "id": "gslege-sg",
+      "name": "Gslege 新加坡",
+      "family": "IPv4",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/gslege/SG.txt",
+      "note": "地区 SG",
+      "enabled": true
+    },
+    {
+      "id": "gslege-de",
+      "name": "Gslege 德国",
+      "family": "IPv4",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/gslege/DE.txt",
+      "note": "地区 DE",
+      "enabled": true
+    },
+    {
+      "id": "gslege-us",
+      "name": "Gslege 美国",
+      "family": "IPv4",
+      "update": "早中晚更新",
+      "url": "https://bestcf.pages.dev/gslege/US.txt",
+      "note": "地区 US",
+      "enabled": true
+    },
+    {
+      "id": "mjz-cu",
+      "name": "MJZ 联通",
+      "family": "IPv4",
+      "update": "每45分钟更新",
+      "url": "https://cf.junzhen.qzz.io/best_ips.txt",
+      "note": "联通",
+      "enabled": true
+    },
+    {
+      "id": "mjz-ct",
+      "name": "MJZ 电信",
+      "family": "IPv4",
+      "update": "每45分钟更新",
+      "url": "https://cf.junzhen.qzz.io/best_ips_bj.txt",
+      "note": "电信",
+      "enabled": true
+    },
+    {
+      "id": "ss-cm",
+      "name": "SS 移动",
+      "family": "IPv4",
+      "update": "下午更新",
+      "url": "https://raw.githubusercontent.com/svip-s/cloudflare_ip/refs/heads/main/best_ips.txt",
+      "note": "移动",
+      "enabled": true
+    },
+    {
+      "id": "lz-ct",
+      "name": "LZ 电信",
+      "family": "IPv4",
+      "update": "每2小时更新",
+      "url": "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/best_ips.txt",
+      "note": "电信",
+      "enabled": true
+    },
+    {
+      "id": "lz-cu",
+      "name": "LZ 联通",
+      "family": "IPv4",
+      "update": "每2小时更新",
+      "url": "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/ubest_ips.txt",
+      "note": "联通",
+      "enabled": true
+    },
+    {
+      "id": "zhixuan-v4",
+      "name": "ZhiXuan IPv4",
+      "family": "IPv4",
+      "update": "每小时更新",
+      "url": "https://bestcf.pages.dev/zhixuanwang/ipv4-onlyip.txt",
+      "note": "精选单 IP",
+      "enabled": true
+    },
+    {
+      "id": "zhixuan-backup",
+      "name": "ZhiXuan 备用 API",
+      "family": "IPv4/IPv6",
+      "update": "备用 API",
+      "url": "https://addressesapi.090227.xyz/ip.164746.xyz",
+      "note": "备用",
+      "enabled": true
+    },
+    {
+      "id": "vvhan-v4",
+      "name": "vvHan IPv4",
+      "family": "IPv4",
+      "update": "每半小时更新/分三网",
+      "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
+      "note": "IPv4",
+      "enabled": true
+    },
+    {
+      "id": "vvhan-v6",
+      "name": "vvHan IPv6",
+      "family": "IPv6",
+      "update": "每半小时更新/分三网",
+      "url": "https://bestcf.pages.dev/vvhan/ipv6.txt",
+      "note": "IPv6",
+      "enabled": true
+    },
+    {
+      "id": "mingyu-v4",
+      "name": "MingYu IPv4",
+      "family": "IPv4",
+      "update": "每小时更新",
+      "url": "https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestCF/bestcfv4.txt",
+      "note": "IPDB",
+      "enabled": true
+    },
+    {
+      "id": "mingyu-v6",
+      "name": "MingYu IPv6",
+      "family": "IPv6",
+      "update": "每小时更新",
+      "url": "https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestCF/bestcfv6.txt",
+      "note": "IPDB",
+      "enabled": true
+    },
+    {
+      "id": "yuanxiawan-cfipv4db",
+      "name": "Yuanxiawan cfipv4db",
+      "family": "IPv4",
+      "update": "每半小时更新",
+      "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/refs/heads/main/cfip.txt",
+      "note": "原始 GitHub",
+      "enabled": true
+    },
+    {
+      "id": "yuanxiawan-ipscan",
+      "name": "Yuanxiawan ipscan-pages",
+      "family": "IPv4",
+      "update": "每半小时更新",
+      "url": "https://raw.githubusercontent.com/yuanxiawan/ipscan-pages/refs/heads/main/output/ips.txt",
+      "note": "原始 GitHub",
+      "enabled": true
+    },
+    {
+      "id": "cmliu-all",
+      "name": "CM Liu 全量",
+      "family": "IPv4/IPv6",
+      "update": "每半小时更新",
+      "url": "https://bestcf.pages.dev/cmliu/all.txt",
+      "note": "镜像",
+      "enabled": true
+    },
+    {
+      "id": "cmliu-addresses",
+      "name": "CM Liu addressesapi",
+      "family": "IPv4/IPv6",
+      "update": "每日更新",
+      "url": "https://raw.githubusercontent.com/cmliu/WorkerVless2sub/refs/heads/main/addressesapi.txt",
+      "note": "原始 GitHub",
+      "enabled": true
+    },
+    {
+      "id": "lancelot-top20",
+      "name": "LancelotRar TOP20",
+      "family": "IPv4",
+      "update": "每3小时更新/采集聚合",
+      "url": "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top20.txt",
+      "note": "TOP20",
+      "enabled": true
+    },
+    {
+      "id": "lancelot-top50",
+      "name": "LancelotRar TOP50",
+      "family": "IPv4",
+      "update": "每3小时更新/采集聚合",
+      "url": "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top50.txt",
+      "note": "TOP50",
+      "enabled": true
+    },
+    {
+      "id": "lancelot-top100",
+      "name": "LancelotRar TOP100",
+      "family": "IPv4",
+      "update": "每3小时更新/采集聚合",
+      "url": "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top100.txt",
+      "note": "TOP100",
+      "enabled": true
+    },
+    {
+      "id": "lancelot-top200",
+      "name": "LancelotRar TOP200",
+      "family": "IPv4",
+      "update": "每3小时更新/采集聚合",
+      "url": "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top200.txt",
+      "note": "TOP200",
+      "enabled": true
+    },
+    {
+      "id": "lancelot-top400",
+      "name": "LancelotRar TOP400",
+      "family": "IPv4",
+      "update": "每3小时更新/采集聚合",
+      "url": "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top400.txt",
+      "note": "TOP400",
+      "enabled": true
+    },
+    {
+      "id": "joname-v4",
+      "name": "Joname IPv4",
+      "family": "IPv4",
+      "update": "每4小时更新/采集聚合",
+      "url": "https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv4.txt",
+      "note": "原始 GitHub",
+      "enabled": true
+    },
+    {
+      "id": "joname-v6",
+      "name": "Joname IPv6",
+      "family": "IPv6",
+      "update": "每4小时更新/采集聚合",
+      "url": "https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv6.txt",
+      "note": "原始 GitHub",
+      "enabled": true
+    },
+    {
+      "id": "ahang-all",
+      "name": "Ahang 全量",
+      "family": "IPv4/IPv6",
+      "update": "每日更新",
+      "url": "https://raw.githubusercontent.com/ahang39/router/refs/heads/main/all.txt",
+      "note": "原始 GitHub",
+      "enabled": true
+    },
+    {
+      "id": "einsitang-fast",
+      "name": "Einsitang 单 IP 快速列表",
+      "family": "IPv4",
+      "update": "每小时更新",
+      "url": "https://raw.githubusercontent.com/einsitang/my-fast-cf-ip/refs/heads/master/fastips.txt",
+      "note": "单 IP",
+      "enabled": true
+    },
+    {
+      "id": "hubbylei-bestcf",
+      "name": "Hubbylei 单 IP 列表",
+      "family": "IPv4",
+      "update": "每小时更新",
+      "url": "https://raw.githubusercontent.com/hubbylei/bestcf/refs/heads/main/bestcf.txt",
+      "note": "单 IP",
+      "enabled": true
+    },
+    {
+      "id": "tiancheng4-wetest",
+      "name": "天诚 4 WeTest",
+      "family": "IPv4",
+      "update": "每2小时更新",
+      "url": "https://raw.githubusercontent.com/gshtwy/CF-DNS-Clone/refs/heads/main/wetest-cloudflare-v4.txt",
+      "note": "WeTest",
+      "enabled": true
+    },
+    {
+      "id": "jiechaocc",
+      "name": "JieChaoCC",
+      "family": "IPv4",
+      "update": "每2小时更新",
+      "url": "https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt",
+      "note": "原始 GitHub",
+      "enabled": true
+    },
+    {
+      "id": "nirevil-v4",
+      "name": "NiREvil IPv4",
+      "family": "IPv4",
+      "update": "每天下午更新/分三网",
+      "url": "https://bestcf.pages.dev/nirevil/ipv4.txt",
+      "note": "IPv4",
+      "enabled": true
+    },
+    {
+      "id": "nirevil-v6",
+      "name": "NiREvil IPv6",
+      "family": "IPv6",
+      "update": "每天下午更新/分三网",
+      "url": "https://bestcf.pages.dev/nirevil/ipv6.txt",
+      "note": "IPv6",
+      "enabled": true
+    },
+    {
+      "id": "screener-clean",
+      "name": "cf-ip-screener 清洗列表",
+      "family": "IPv4",
+      "update": "早晚更新",
+      "url": "https://raw.githubusercontent.com/200111226011qw-debug/cf-ip-screener/refs/heads/main/result/clean-ips.txt",
+      "note": "清洗结果",
+      "enabled": true
+    },
+    {
+      "id": "meishero-ct",
+      "name": "Meishero 电信",
+      "family": "IPv4",
+      "update": "每小时更新",
+      "url": "https://raw.githubusercontent.com/meishero/cf-bestip/refs/heads/main/best_ip_dianxin.txt",
+      "note": "电信",
+      "enabled": true
+    },
+    {
+      "id": "meishero-cm",
+      "name": "Meishero 移动",
+      "family": "IPv4",
+      "update": "每小时更新",
+      "url": "https://raw.githubusercontent.com/meishero/cf-bestip/refs/heads/main/best_ip_yidong.txt",
+      "note": "移动",
+      "enabled": true
+    },
+    {
+      "id": "cdngogo",
+      "name": "Cdngogo",
+      "family": "IPv4",
+      "update": "每小时更新",
+      "url": "https://raw.githubusercontent.com/cdngogo/CFIP/refs/heads/main/best_ips.txt",
+      "note": "原始 GitHub",
+      "enabled": true
+    },
+    {
+      "id": "burylove-asia",
+      "name": "Burylove 亚洲列表",
+      "family": "IPv4",
+      "update": "每6小时更新",
+      "url": "https://raw.githubusercontent.com/burylove-baby/cf-ips/refs/heads/main/asia.txt",
+      "note": "亚洲 IP",
+      "enabled": true
+    },
+    {
+      "id": "bigshark",
+      "name": "Bigshark",
+      "family": "IPv4",
+      "update": "每12小时更新",
+      "url": "https://raw.githubusercontent.com/bigshark1024/cfip/refs/heads/main/best_ips.txt",
+      "note": "原始 GitHub",
+      "enabled": true
+    },
+    {
+      "id": "romaluo",
+      "name": "Romaluo",
+      "family": "IPv4",
+      "update": "每12小时更新",
+      "url": "https://raw.githubusercontent.com/Romaluo/cf-ip/refs/heads/main/IP.txt",
+      "note": "原始 GitHub",
+      "enabled": true
+    },
+    {
+      "id": "xianyuyimu",
+      "name": "Xianyuyimu",
+      "family": "IPv4",
+      "update": "每12小时更新",
+      "url": "https://raw.githubusercontent.com/xianyuyimu/cfip/refs/heads/main/results/ip.txt",
+      "note": "原始 GitHub",
+      "enabled": true
+    },
+    {
+      "id": "pazzxb-residential",
+      "name": "PAzzxb 家宽验证",
+      "family": "IPv4",
+      "update": "更新频率未标注",
+      "url": "https://raw.githubusercontent.com/PAzzxb/cf-residential-ips/refs/heads/main/%E5%AE%B6%E5%AE%BD%E5%85%A5%E5%8F%A3_%E5%B7%B2%E9%AA%8C%E8%AF%8121.txt",
+      "note": "家宽入口，需额外核验",
+      "enabled": true
+    },
+    {
+      "id": "wshdliu-add",
+      "name": "Wshdliu 增补列表",
+      "family": "IPv4",
+      "update": "每4小时更新",
+      "url": "https://raw.githubusercontent.com/wshdliu/cf-us-residential-edgetunnel/refs/heads/main/output/add.txt",
+      "note": "原始 GitHub",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+# MAFLYA BestCF IP 来源目录
+# 源页面：https://bestcf.pages.dev/#yxym
+# 本文件只记录来源地址，不代表 IP 当前可用。导入前必须解析、去重、校验并测速。
+# 来源数量：68
+
+## WeTest IPv4 [IPv4] — 每半小时更新/分三网
+https://bestcf.pages.dev/wetest/ipv4.txt
+# BestCF 导航聚合镜像
+
+## UOUIN 全量 [IPv4/IPv6] — 每半小时更新/三网测速
+https://bestcf.pages.dev/uouin/all.txt
+# 全量合集
+
+## Mia IPv4 [IPv4] — 每半小时更新
+https://bestcf.pages.dev/xinyitang3/ipv4.txt
+# Mia 来源镜像
+
+## LZJ 全量 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/lzj/all.txt
+# 含 IPv6
+
+## CFYes IPv4 [IPv4] — 每半小时更新/分三网
+https://bestcf.pages.dev/cfyes/ipv4.txt
+# IPv4
+
+## CFYes IPv6 [IPv6] — 每半小时更新/分三网
+https://bestcf.pages.dev/cfyes/ipv6.txt
+# IPv6
+
+## CFYes 备用 CM API [IPv4/IPv6] — 备用 API
+https://addressesapi.090227.xyz/CloudFlareYes
+# API
+
+## 天诚 5 [IPv4/IPv6] — 早中晚更新
+https://api.soso.sryze.cc/AutoSubFBot.txt
+# 混合节点文本，导入前需格式校验
+
+## 天诚 1 全量 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng/all.txt
+# 多地区全量
+
+## 天诚 1 迷你 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng/mini.txt
+# 多地区迷你
+
+## 天诚 1 香港 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng/hk.txt
+# 地区 HK
+
+## 天诚 1 新加坡 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng/sg.txt
+# 地区 SG
+
+## 天诚 1 日本 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng/jp.txt
+# 地区 JP
+
+## 天诚 1 韩国 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng/kr.txt
+# 地区 KR
+
+## 天诚 1 美国 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng/us.txt
+# 地区 US
+
+## 天诚 1 台湾 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng/tw.txt
+# 地区 TW
+
+## 天诚 2 全量 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng2/all.txt
+# 多地区全量
+
+## 天诚 2 迷你 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng2/mini.txt
+# 多地区迷你
+
+## 天诚 2 香港 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng2/hk.txt
+# 地区 HK
+
+## 天诚 2 德国 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng2/de.txt
+# 地区 DE
+
+## 天诚 2 日本 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng2/jp.txt
+# 地区 JP
+
+## 天诚 2 韩国 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng2/kr.txt
+# 地区 KR
+
+## 天诚 2 新加坡 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng2/sg.txt
+# 地区 SG
+
+## 天诚 2 美国 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng2/us.txt
+# 地区 US
+
+## 天诚 2 台湾 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/tiancheng2/tw.txt
+# 地区 TW
+
+## Gslege 带测速合集 [IPv4/IPv6] — 早中晚更新
+https://bestcf.pages.dev/gslege/Cfxyz.txt
+# 带测速
+
+## Gslege 新加坡 [IPv4] — 早中晚更新
+https://bestcf.pages.dev/gslege/SG.txt
+# 地区 SG
+
+## Gslege 德国 [IPv4] — 早中晚更新
+https://bestcf.pages.dev/gslege/DE.txt
+# 地区 DE
+
+## Gslege 美国 [IPv4] — 早中晚更新
+https://bestcf.pages.dev/gslege/US.txt
+# 地区 US
+
+## MJZ 联通 [IPv4] — 每45分钟更新
+https://cf.junzhen.qzz.io/best_ips.txt
+# 联通
+
+## MJZ 电信 [IPv4] — 每45分钟更新
+https://cf.junzhen.qzz.io/best_ips_bj.txt
+# 电信
+
+## SS 移动 [IPv4] — 下午更新
+https://raw.githubusercontent.com/svip-s/cloudflare_ip/refs/heads/main/best_ips.txt
+# 移动
+
+## LZ 电信 [IPv4] — 每2小时更新
+https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/best_ips.txt
+# 电信
+
+## LZ 联通 [IPv4] — 每2小时更新
+https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/ubest_ips.txt
+# 联通
+
+## ZhiXuan IPv4 [IPv4] — 每小时更新
+https://bestcf.pages.dev/zhixuanwang/ipv4-onlyip.txt
+# 精选单 IP
+
+## ZhiXuan 备用 API [IPv4/IPv6] — 备用 API
+https://addressesapi.090227.xyz/ip.164746.xyz
+# 备用
+
+## vvHan IPv4 [IPv4] — 每半小时更新/分三网
+https://bestcf.pages.dev/vvhan/ipv4.txt
+# IPv4
+
+## vvHan IPv6 [IPv6] — 每半小时更新/分三网
+https://bestcf.pages.dev/vvhan/ipv6.txt
+# IPv6
+
+## MingYu IPv4 [IPv4] — 每小时更新
+https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestCF/bestcfv4.txt
+# IPDB
+
+## MingYu IPv6 [IPv6] — 每小时更新
+https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestCF/bestcfv6.txt
+# IPDB
+
+## Yuanxiawan cfipv4db [IPv4] — 每半小时更新
+https://raw.githubusercontent.com/yuanxiawan/cfipv4db/refs/heads/main/cfip.txt
+# 原始 GitHub
+
+## Yuanxiawan ipscan-pages [IPv4] — 每半小时更新
+https://raw.githubusercontent.com/yuanxiawan/ipscan-pages/refs/heads/main/output/ips.txt
+# 原始 GitHub
+
+## CM Liu 全量 [IPv4/IPv6] — 每半小时更新
+https://bestcf.pages.dev/cmliu/all.txt
+# 镜像
+
+## CM Liu addressesapi [IPv4/IPv6] — 每日更新
+https://raw.githubusercontent.com/cmliu/WorkerVless2sub/refs/heads/main/addressesapi.txt
+# 原始 GitHub
+
+## LancelotRar TOP20 [IPv4] — 每3小时更新/采集聚合
+https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top20.txt
+# TOP20
+
+## LancelotRar TOP50 [IPv4] — 每3小时更新/采集聚合
+https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top50.txt
+# TOP50
+
+## LancelotRar TOP100 [IPv4] — 每3小时更新/采集聚合
+https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top100.txt
+# TOP100
+
+## LancelotRar TOP200 [IPv4] — 每3小时更新/采集聚合
+https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top200.txt
+# TOP200
+
+## LancelotRar TOP400 [IPv4] — 每3小时更新/采集聚合
+https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top400.txt
+# TOP400
+
+## Joname IPv4 [IPv4] — 每4小时更新/采集聚合
+https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv4.txt
+# 原始 GitHub
+
+## Joname IPv6 [IPv6] — 每4小时更新/采集聚合
+https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv6.txt
+# 原始 GitHub
+
+## Ahang 全量 [IPv4/IPv6] — 每日更新
+https://raw.githubusercontent.com/ahang39/router/refs/heads/main/all.txt
+# 原始 GitHub
+
+## Einsitang 单 IP 快速列表 [IPv4] — 每小时更新
+https://raw.githubusercontent.com/einsitang/my-fast-cf-ip/refs/heads/master/fastips.txt
+# 单 IP
+
+## Hubbylei 单 IP 列表 [IPv4] — 每小时更新
+https://raw.githubusercontent.com/hubbylei/bestcf/refs/heads/main/bestcf.txt
+# 单 IP
+
+## 天诚 4 WeTest [IPv4] — 每2小时更新
+https://raw.githubusercontent.com/gshtwy/CF-DNS-Clone/refs/heads/main/wetest-cloudflare-v4.txt
+# WeTest
+
+## JieChaoCC [IPv4] — 每2小时更新
+https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt
+# 原始 GitHub
+
+## NiREvil IPv4 [IPv4] — 每天下午更新/分三网
+https://bestcf.pages.dev/nirevil/ipv4.txt
+# IPv4
+
+## NiREvil IPv6 [IPv6] — 每天下午更新/分三网
+https://bestcf.pages.dev/nirevil/ipv6.txt
+# IPv6
+
+## cf-ip-screener 清洗列表 [IPv4] — 早晚更新
+https://raw.githubusercontent.com/200111226011qw-debug/cf-ip-screener/refs/heads/main/result/clean-ips.txt
+# 清洗结果
+
+## Meishero 电信 [IPv4] — 每小时更新
+https://raw.githubusercontent.com/meishero/cf-bestip/refs/heads/main/best_ip_dianxin.txt
+# 电信
+
+## Meishero 移动 [IPv4] — 每小时更新
+https://raw.githubusercontent.com/meishero/cf-bestip/refs/heads/main/best_ip_yidong.txt
+# 移动
+
+## Cdngogo [IPv4] — 每小时更新
+https://raw.githubusercontent.com/cdngogo/CFIP/refs/heads/main/best_ips.txt
+# 原始 GitHub
+
+## Burylove 亚洲列表 [IPv4] — 每6小时更新
+https://raw.githubusercontent.com/burylove-baby/cf-ips/refs/heads/main/asia.txt
+# 亚洲 IP
+
+## Bigshark [IPv4] — 每12小时更新
+https://raw.githubusercontent.com/bigshark1024/cfip/refs/heads/main/best_ips.txt
+# 原始 GitHub
+
+## Romaluo [IPv4] — 每12小时更新
+https://raw.githubusercontent.com/Romaluo/cf-ip/refs/heads/main/IP.txt
+# 原始 GitHub
+
+## Xianyuyimu [IPv4] — 每12小时更新
+https://raw.githubusercontent.com/xianyuyimu/cfip/refs/heads/main/results/ip.txt
+# 原始 GitHub
+
+## PAzzxb 家宽验证 [IPv4] — 更新频率未标注
+https://raw.githubusercontent.com/PAzzxb/cf-residential-ips/refs/heads/main/%E5%AE%B6%E5%AE%BD%E5%85%A5%E5%8F%A3_%E5%B7%B2%E9%AA%8C%E8%AF%8121.txt
+# 家宽入口，需额外核验
+
+## Wshdliu 增补列表 [IPv4] — 每4小时更新
+https://raw.githubusercontent.com/wshdliu/cf-us-residential-edgetunnel/refs/heads/main/output/add.txt
+# 原始 GitHub

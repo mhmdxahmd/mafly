@@ -1,0 +1,19 @@
+{
+  "mode": "http-proxy-exit",
+  "time": "2027-01-01T00:49:52.269387+08:00",
+  "note": "仅测试 PROXY_LIST 当前代理出口；未切换或验证各 CF 候选 IP。",
+  "bytes": 1048576,
+  "min_mbps": 5.0,
+  "results": [
+    {
+      "proxy_index": 1,
+      "status": "below-threshold",
+      "video": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "mbps": 3.42
+    }
+  ],
+  "status": "completed",
+  "measured": 1,
+  "passed": 0,
+  "summary": "HTTP 代理出口测试：有效下载 1/1，达到 5.00 Mbps 门槛 0；详情见 YT代理出口测速.json。这不是逐 CF IP 测试，未更新 YTCFYX.TXT，旧列表不代表本轮验证。"
+}

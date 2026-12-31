@@ -1,1 +1,2 @@
-94.183.187.190:443#FR-698ms-15.02Mbps-01-关注TG:@flymaf-网址:best.maflya.com
+217.60.37.137:443#FR-669ms-15.69Mbps-01-关注TG:@flymaf
+94.183.187.190:443#FR-760ms-15.03Mbps-02-日期:2027-01-01-网址:best.maflya.com

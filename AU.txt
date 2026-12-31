@@ -1,2 +1,1 @@
-192.9.162.124:8443#AU-507ms-21.58Mbps-01-关注TG:@flymaf
-3.27.159.64:443#AU-735ms-20.27Mbps-02-日期:2027-01-01-网址:best.maflya.com
+54.253.246.242:8443#AU-524ms-50.59Mbps-01-关注TG:@flymaf-网址:best.maflya.com

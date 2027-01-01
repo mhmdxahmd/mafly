@@ -1,6 +1,6 @@
 {
   "mode": "http-proxy-exit",
-  "time": "2027-01-01T07:13:14.761854+08:00",
+  "time": "2027-01-01T13:19:28.815033+08:00",
   "note": "仅测试 PROXY_LIST 当前代理出口；未切换或验证各 CF 候选 IP。",
   "bytes": 1048576,
   "min_mbps": 5.0,
@@ -8,8 +8,8 @@
     {
       "proxy_index": 1,
       "status": "below-threshold",
-      "video": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-      "mbps": 0.43
+      "video": "https://www.youtube.com/watch?v=R6MlUcmOul8",
+      "mbps": 3.02
     }
   ],
   "status": "completed",

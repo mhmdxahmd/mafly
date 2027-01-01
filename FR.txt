@@ -1,2 +1,1 @@
-46.225.161.15:8443#FR-705ms-45.14Mbps-01-关注TG:@flymaf
-107.161.160.91:443#FR-1002ms-38.07Mbps-02-日期:2027-01-01-网址:best.maflya.com
+146.70.37.253:443#FR-1264ms-29.14Mbps-01-关注TG:@flymaf-网址:best.maflya.com

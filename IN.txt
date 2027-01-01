@@ -1,1 +1,2 @@
-139.84.135.130:443#IN-387ms-17.26Mbps-01-关注TG:@flymaf-网址:best.maflya.com
+139.84.135.130:443#IN-344ms-40.46Mbps-01-关注TG:@flymaf
+152.70.76.104:46000#IN-878ms-21.50Mbps-02-日期:2027-01-02-网址:best.maflya.com

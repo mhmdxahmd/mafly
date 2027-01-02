@@ -1,2 +1,1 @@
-5.255.127.101:8443#NL-699ms-19.23Mbps-01-关注TG:@flymaf
-109.248.42.251:443#NL-745ms-14.14Mbps-02-日期:2027-01-02-网址:best.maflya.com
+212.34.131.164:8443#NL-908ms-17.80Mbps-01-关注TG:@flymaf-网址:best.maflya.com

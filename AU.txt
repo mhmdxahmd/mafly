@@ -1,2 +1,1 @@
-170.64.135.128:443#AU-523ms-39.82Mbps-01-关注TG:@flymaf
-207.148.81.4:443#AU-518ms-36.40Mbps-02-日期:2027-01-02-网址:best.maflya.com
+207.148.81.4:443#AU-520ms-26.19Mbps-01-关注TG:@flymaf-网址:best.maflya.com
